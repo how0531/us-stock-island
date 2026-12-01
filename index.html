@@ -1,35 +1,246 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23172439'/%3E%3Cpath d='m20 4 3 6-3 2-3-2z' fill='%23DAA360'/%3E%3Cpath d='m20 10 8 12h-4l7 10H9l7-10h-4z' fill='%2393b9ae'/%3E%3C/svg%3E">
-<title>美股介紹模擬島｜聖誕市集場景預覽</title>
-<style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#172439;color:#f7f2e9;font-family:system-ui,"Microsoft JhengHei",sans-serif}main{max-width:1152px;margin:auto;padding:clamp(20px,4vw,56px)}header{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}h1{font-size:clamp(28px,5vw,56px);letter-spacing:.06em;margin:3px 0 0;line-height:1.3}p{margin:0;color:#d4dfed;line-height:1.7}.brand{color:#f1bf82;letter-spacing:.12em;font-weight:650;font-size:14px}figure{margin:0;border:1px solid #526681;border-radius:22px;overflow:hidden;background:#152137}svg{display:block;width:100%;height:clamp(360px,62vh,660px)}figcaption{padding:11px 18px;background:#25364d;border-top:1px solid #415570;color:#e4e9f4;font-size:15px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}button{appearance:none;background:#273b53;color:#f5f1eb;border:1px solid #697e95;border-radius:2em;padding:10px 18px;font:inherit;font-weight:650;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:#f1c78b;border-color:#f1c78b;color:#172439}button:focus-visible{outline:3px solid #e4e9f4;outline-offset:3px}@media(max-width:600px){main{padding:18px 12px}header{display:block}header>p{margin-top:6px;font-size:14px}svg{height:53svh}button{flex:auto;padding:8px 12px}figcaption{padding:10px 12px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172439">
+  <title>美股聖誕市集｜永豐金證券</title>
+  <meta name="description" content="逛四座雪夜市集攤位，了解美股交易時間、股票、ETF 與交割成本，再用虛構資料練習填寫一筆限價委託。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23172439'/%3E%3Cpath d='m20 4 3 10 10 1-8 7 3 11-8-6-8 6 3-11-8-7 10-1z' fill='%23DAA360'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="christmas-village.webp">
+  <style>
+    :root{color-scheme:light;--ink:#172439;--steel:#3f5372;--wine:#88343b;--paper:#fcf7eb;--cream:#fffaf0;--gold:#daa360;--line:#cebfa3;--serif:"Baskervville","Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Source Sans 3","PingFang TC","Microsoft JhengHei",sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 var(--sans)}
+    [hidden]{display:none!important}
+    button,input,select{font:inherit}button{color:inherit;cursor:pointer}a{color:var(--wine);text-underline-offset:.2em}
+    :is(button,a,input,select):focus-visible{outline:3px solid #326998;outline-offset:3px}
+    #marketApp :is(h1,h2,h3,p,figure),#visitDialog :is(h2,h3,p){margin:0}
+    #marketApp :is(h1,h2,h3),#visitDialog :is(h2,h3){font-family:var(--serif);line-height:1.22}
+    .wrap{width:min(1360px,100%);margin:auto;padding-inline:clamp(14px,3vw,48px)}
+    .ribbon{height:5px;background:repeating-linear-gradient(115deg,#8a3439 0 15px,#f5e5c7 15px 24px,#405653 24px 36px,#f5e5c7 36px 48px)}
+    .mast{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:.07em}
+    .brand svg{width:27px;height:36px;flex:none;color:var(--wine)}
+    .brand small{border-left:1px solid var(--line);margin-left:6px;padding-left:14px;color:var(--steel);font-size:13px;letter-spacing:.04em}
+    .modes{display:flex;flex-wrap:wrap;gap:3px}.mode,.text-btn{min-height:44px;background:none;border:0;font-weight:700}
+    .mode{border-bottom:2px solid transparent;padding:7px 15px}.mode[aria-pressed=true]{color:var(--wine);border-color:var(--wine)}.mode:hover{background:#f3e9d6}
+    .market{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.55fr);align-items:stretch;overflow:hidden;margin-block:20px 0;border-radius:12px;background:var(--ink);box-shadow:0 2px 4px #17243914}
+    .intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#fff8e9;padding:clamp(23px,3vw,52px);background:radial-gradient(ellipse at 0 0,#334157 0,transparent 69%),#172439}
+    .intro h1{font-size:clamp(36px,3.9vw,67px);letter-spacing:.02em;text-wrap:balance}
+    .intro .ask{max-width:21em;margin-top:17px!important;color:#e7e9e6;font-size:clamp(16px,1.25vw,19px);line-height:1.7}
+    .intro .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:25px}
+    .cta,.secondary,.card-action{min-height:46px;padding:9px 16px;border-radius:5px;text-align:center;font-weight:750}
+    .cta{background:#f0ca96;color:var(--ink);border:1px solid #f0ca96}.cta:hover{background:#ffe0ae}
+    .secondary{background:transparent;color:#fffaf0;border:1px solid #abbccf}.secondary:hover{background:#334157}
+    .intro .simulation-note{margin-top:12px!important;font-size:13px;color:#d6dfe9}
+    .display{min-width:0;align-self:stretch;background:#fffbf2}
+    #mapPanel{height:100%;display:grid;align-content:center;background:#202d3d}
+    .landscape{position:relative;width:100%;aspect-ratio:1.5}
+    .landscape>.art{display:block;width:100%;height:100%;object-fit:cover}
+    .pin{position:absolute;left:var(--px);top:var(--py);transform:translate(-50%,-50%);min-width:44px;min-height:46px;padding:0;display:grid;place-content:center;background:transparent;border:0;touch-action:manipulation}
+    .pin span{display:block;border:1px solid #fae8c3;color:#fff8eb;background:#792f37f5;box-shadow:0 2px 8px #17243978;border-radius:2em;padding:4px 10px;white-space:nowrap;font-weight:750;font-size:clamp(13px,1.15vw,17px)}
+    .pin:hover span,.pin:focus-visible span{background:#172439;box-shadow:0 0 0 2px #daa360}
+    .market-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--steel)}
+    .market-foot .text-btn{color:var(--wine);text-align:left;padding:0 3px;text-decoration:underline;text-underline-offset:.22em}
+    .panel{padding:clamp(20px,3.5vw,50px);height:100%;display:flex;flex-direction:column;justify-content:center}
+    .panel h2{color:var(--wine);font-size:clamp(25px,2.6vw,39px);margin-bottom:15px!important}
+    .listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .listing{display:flex;gap:10px;align-items:center;text-align:left;padding:9px;background:#f8efdf;border:1px solid #d4c5a9;border-radius:5px}
+    .listing:hover{border-color:var(--wine)}.thumb{display:block;flex:none;width:clamp(38px,5vw,75px);aspect-ratio:1;overflow:hidden;border-radius:3px}
+    .crop{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y);transform:scale(var(--zoom));transform-origin:var(--x) var(--y)}
+    .listing b,.listing small{display:block}.listing b{font-family:var(--serif);font-size:17px;line-height:1.35}.listing small{color:var(--steel);font-size:13px;line-height:1.45}
+    .clocks{display:flex;flex-wrap:wrap;gap:12px 30px;margin-block:4px 18px}.clocks time,.clocks b{display:block}.clocks time{font-size:clamp(21px,2.3vw,32px);font-variant-numeric:tabular-nums}
+    #timePanel .text-btn{align-self:start;padding-inline:0;color:var(--wine);text-decoration:underline}
+    .fineprint{padding-block:21px 28px;color:var(--steel);font-size:13px}.fineprint p+p{margin-top:5px!important}
+    #visitDialog{width:min(850px,calc(100% - 30px));max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:0;border:1px solid #ad9271;border-radius:12px;background:var(--cream);color:var(--ink);box-shadow:0 18px 75px #101a2c65}
+    #visitDialog::backdrop{background:#111d30bd}body:has(dialog[open]){overflow:hidden}
+    .postcard{display:grid;grid-template-columns:39% minmax(0,1fr);position:relative}
+    .picture{position:relative;overflow:hidden;min-height:320px}.picture .crop{position:absolute;inset:0}
+    .card-copy{padding:35px 27px 24px}.step{color:var(--steel);font-size:13px;font-weight:750}.card-copy h2{font-size:clamp(25px,3vw,39px);color:var(--wine);margin:5px 38px 15px 0!important}
+    .card-copy h3{font-size:20px;margin:4px 0 10px!important}.card-copy p+p{margin-top:10px!important}
+    .card-copy .source-note{font-size:13px;color:var(--steel);margin-top:12px!important}
+    .source{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+    .close{position:absolute;z-index:1;top:7px;right:7px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-size:23px;line-height:1}
+    .card-action{background:var(--paper);border:1px solid #b9a586;color:var(--ink)}
+    .turn{background:var(--wine);color:#fff;border-color:var(--wine);margin-top:12px}
+    .card-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
+    .card-nav .text-btn{color:var(--steel)}.card-nav [data-open-practice]{background:var(--wine);border-color:var(--wine);color:#fff}
+    @media(prefers-reduced-motion:no-preference){#visitDialog[open]{animation:arrive .22s ease-out}.card-face:not([hidden]){animation:arrive .17s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
+    @media(max-width:960px) and (min-width:761px){.market{grid-template-columns:minmax(230px,.68fr) 1.3fr}.intro .actions{margin-top:17px}.panel{padding:18px}.listing{display:block}.thumb{display:none}}
+    @media(max-width:760px){.mast{padding-block:8px}.brand small{display:none}.mode{padding:5px 9px;font-size:14px}.market{display:flex;flex-direction:column;margin-top:13px;border-radius:8px}.intro{padding:18px 20px}.intro h1{font-size:33px}.intro .ask{max-width:40em;margin-top:6px!important;font-size:15px;line-height:1.55}.intro .actions{margin-top:12px}.cta,.secondary{padding:7px 12px;min-height:44px}.intro .simulation-note{margin-top:6px!important}.market-foot{padding:8px 0;gap:5px;flex-wrap:wrap}.fineprint{padding-top:14px}.panel{min-height:225px}.postcard{display:block}.picture{height:clamp(88px,21dvh,165px);min-height:0}.card-copy{padding:14px 19px}.card-copy h2{margin:4px 0 10px!important}.card-nav{padding:8px 11px}}
+    @media(max-width:480px){.wrap{padding-inline:10px}.brand{gap:4px;font-size:15px}.brand svg{width:20px;height:28px}.modes{gap:0}.pin span{font-size:12px;padding:3px 7px}.pin{min-height:44px}.listings{grid-template-columns:1fr}.thumb{width:44px}.listing{padding:5px 8px}.market-foot{font-size:13px}.market-foot .text-btn{margin-inline-start:auto}.panel{padding:18px}.intro .actions{gap:7px}}
+  </style>
 </head>
-<body><main>
-<header><div><p class="brand">美股介紹模擬島</p><h1>聖誕市集</h1></div><p>互動場景預覽</p></header>
-<figure>
-<svg id="scene" viewBox="380 115 440 310" role="img" aria-labelledby="scene-title"><title id="scene-title">雪島市集中央的大聖誕樹，周圍有三座攤位和逛街的人</title><image href="assets/christmas-market.svg" x="0" y="0" width="1200" height="720"/></svg>
-<figcaption id="caption" aria-live="polite">抬頭看樹頂的金星，樹下的禮物已經擺好了。</figcaption>
-</figure>
-<nav aria-label="切換場景視角">
-<button type="button" aria-pressed="true" data-box="380 115 440 310" data-caption="抬頭看樹頂的金星，樹下的禮物已經擺好了。">中央聖誕樹</button>
-<button type="button" aria-pressed="false" data-box="440 255 145 125" data-caption="玫瑰色棚下有熱可可，旁邊的麵包攤剛出爐。">可可與麵包攤</button>
-<button type="button" aria-pressed="false" data-box="625 252 150 135" data-caption="到藍綠色的玩具攤找小熊，看看誰正提著禮物逛街。">玩具攤與人群</button>
-<button type="button" aria-pressed="false" data-box="65 65 1070 600" data-caption="從碼頭到燈塔，沿著雪地看看整座島。">雪島全景</button>
-</nav></main>
+<body>
+<div id="marketApp">
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="mast">
+      <div class="brand"><svg viewBox="0 0 28 38" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M14 11V5c0-3 5-4 5-1M10 10h8v4h-8z"/><path fill="currentColor" d="M14 13C2 14-1 26 14 36c15-10 12-22 0-23Z"/><path fill="#f4d394" d="m14 16 2 5 5 2-5 2-2 6-2-6-5-2 5-2z"/></svg>美股模擬島<small>永豐金證券</small></div>
+      <nav class="modes" aria-label="市集檢視">
+        <button class="mode" id="mapMode" aria-controls="mapPanel" aria-pressed="true">全景</button>
+        <button class="mode" id="listMode" aria-controls="listPanel" aria-pressed="false">清單</button>
+        <button class="mode" id="timeMode" aria-controls="timePanel" aria-pressed="false">時間</button>
+      </nav>
+    </header>
+    <main>
+      <section class="market" aria-labelledby="marketTitle">
+        <div class="intro">
+          <h1 id="marketTitle">美股聖誕市集</h1>
+          <p class="ask">假設每股限價 25.10 美元，買進 3 股的價金是多少？逛四個攤位，或直接試填，再改股數看看。</p>
+          <div class="actions">
+            <button class="cta" id="heroPractice" data-open-practice aria-haspopup="dialog">試填一筆限價單</button>
+            <button class="secondary" id="guideMode" aria-haspopup="dialog">逛市集</button>
+          </div>
+          <p class="simulation-note">免登入，練習不會送出交易。</p>
+        </div>
+        <div class="display">
+          <figure id="mapPanel" aria-label="聖誕市集地圖">
+            <div class="landscape" id="landscape">
+              <img class="art" src="christmas-village.webp" width="1536" height="1024" fetchpriority="high" alt="暖燈圍繞廣場中央的大聖誕樹。左側攤主端出熱可可與薑餅，右側遊客聚在玩具木屋前。">
+            </div>
+          </figure>
+          <section id="listPanel" class="panel" aria-labelledby="listTitle" hidden><h2 id="listTitle">今天想先了解什麼？</h2><div class="listings" id="listings"></div></section>
+          <section id="timePanel" class="panel" aria-labelledby="timeTitle" hidden>
+            <h2 id="timeTitle">紐約與台北的現在時間</h2>
+            <div class="clocks"><div><b>紐約</b><time id="nyClock"></time></div><div><b>台北</b><time id="twClock"></time></div></div>
+            <p>時鐘會隨當地時區換算。想確認當天有沒有休市或提早收盤，請查交易所行事曆。</p>
+            <button class="text-btn" data-stop="tree">到聖誕樹廣場看交易時間</button>
+          </section>
+        </div>
+      </section>
+      <div class="market-foot"><p id="mapHint">點選插畫上的主題，翻開攤主的美股明信片。</p><button class="text-btn" id="bottomGuide" aria-haspopup="dialog">從第一站導覽</button></div>
+    </main>
+    <footer class="fineprint">
+      <p>本頁提供美股複委託投資教育與虛構資料練習。<strong>投資涉及價格波動及匯率風險，可能損失本金。</strong>內容不構成投資建議或有價證券之推介。</p>
+      <p>永豐金證券股份有限公司｜台北市重慶南路一段二號 7、18、20 樓｜客服 <a href="tel:0800038123">0800-038-123</a>｜115 年金管證總字第 0061 號</p>
+    </footer>
+    <noscript>請開啟 JavaScript 以體驗互動攤位與模擬練習。也可以直接<a href="https://www.sinotrade.com.tw/richclub/invest/guide/us-stock-account" target="_blank" rel="noopener noreferrer">閱讀永豐金證券複委託開戶、換匯與下單教學（另開視窗）</a>。</noscript>
+  </div>
+</div>
+<dialog id="visitDialog" aria-labelledby="visitName">
+  <div class="postcard">
+    <button class="close" id="closeVisit" aria-label="關閉明信片">×</button>
+    <div class="picture"><img id="detailArt" class="crop" src="christmas-village.webp" alt=""></div>
+    <div class="card-copy">
+      <div class="step" id="stepLabel"></div><h2 id="visitName" tabindex="-1" aria-describedby="stepLabel"></h2>
+      <div class="card-face" id="cardFront"><p id="sceneNote"></p></div>
+      <div class="card-face" id="cardBack" hidden><h3 id="lesson" tabindex="-1"></h3><p id="definition"></p><p class="source-note" id="externalNotice"></p><a class="source" id="officialLink" target="_blank" rel="noopener noreferrer" aria-describedby="externalNotice"></a></div>
+      <button class="card-action turn" id="flipCard" aria-controls="cardBack" aria-expanded="false">翻開明信片</button>
+    </div>
+  </div>
+  <div class="card-nav"><button class="text-btn" id="backMap">回到全景</button><button class="card-action" id="nextStop" hidden>下一站</button><button class="card-action" id="visitPractice" data-open-practice aria-haspopup="dialog" hidden>去試填一筆限價單</button></div>
+</dialog>
 <script>
-const scene = document.getElementById('scene');
-const caption = document.getElementById('caption');
-const views = document.querySelectorAll('button[data-box]');
-for (const view of views) {
-  view.addEventListener('click', () => {
-    scene.setAttribute('viewBox', view.dataset.box);
-    caption.textContent = view.dataset.caption;
-    for (const option of views) option.setAttribute('aria-pressed', String(option === view));
-  });
-}
-</script></body></html>
+(() => {
+  'use strict';
+  const stops = [
+    {id:'tree',name:'聖誕樹廣場',short:'交易時間',point:[51,34],focus:[50,24,1.42],scene:'樹頂的金星亮了。台北入夜時，紐約已經開盤了嗎？',topic:'台灣幾點能看一般盤？',fact:'紐約證券交易所一般股票的核心交易時段是美東時間 9:30 至 16:00。換算台灣時間，紐約夏令時間為 21:30 至翌日 4:00，標準時間為 22:30 至翌日 5:00。遇休市或提早收盤，請查當日行事曆。',label:'查交易時段與休市日（NYSE）',url:'https://www.nyse.com/trade/hours-calendars'},
+    {id:'cocoa',name:'熱可可攤',short:'股票',point:[21,44],focus:[17,45,2.25],scene:'你買一杯可可，拿到的是飲料。如果你買一家公司的股票，拿到的是什麼？',topic:'買一股，持有什麼？',fact:'一股股票代表公司所有權的一部分。公司的營運和市場變化都可能影響股價。如果股價下跌，賣出時可能拿回比買入成本更少的金額。',label:'認識股票（Investor.gov）',url:'https://www.investor.gov/introduction-investing/investing-basics/glossary/stock'},
+    {id:'ginger',name:'薑餅麵包攤',short:'ETF',point:[13,69],focus:[7,59,2.55],scene:'禮盒裝了不同餅乾，也可能整盒都是同一種口味。一檔 ETF 裡面又裝了什麼？',topic:'一籃子資產，風險分散了嗎？',fact:'ETF 匯集投資人的資金，持有股票、債券或其他資產。基金份額可在交易所買賣。即使持有多項資產，如果集中在同一產業，價格仍可能一起下跌。先看基金的投資範圍與持有內容。',label:'認識 ETF（Investor.gov）',url:'https://www.investor.gov/introduction-investing/investing-basics/glossary/exchange-traded-fund-etf'},
+    {id:'toys',name:'木屋玩具攤',short:'匯率與費用',point:[82,55],focus:[88,49,2.15],scene:'玩具木屋用美元標價。回到自己的帳戶，看到的美元金額，會等於最後要準備的台幣嗎？',topic:'股價乘以股數後，還要查什麼？',fact:'美元計價的成交價乘以股數，是交易價款。請另確認交割幣別、適用手續費及其他費用。若涉及台幣與美元兌換，匯率也會影響實際台幣成本。正式交易前請以自己的帳戶條件與最新公告核對。',label:'看交割與換匯說明（永豐金證券）',url:'https://www.sinotrade.com.tw/richclub/invest/guide/us-stock-account'}
+  ];
+  const el = id => document.getElementById(id);
+  const dialog = el('visitDialog');
+  const sections = ['map','list','time'];
+  let index = 0;
+  let guided = false;
+  let opener;
+  function setCrop(image,stop) {
+    image.style.setProperty('--x',stop.focus[0]+'%');
+    image.style.setProperty('--y',stop.focus[1]+'%');
+    image.style.setProperty('--zoom',stop.focus[2]);
+  }
+  for (const stop of stops) {
+    const pin = document.createElement('button');
+    pin.className='pin';
+    pin.dataset.stop=stop.id;
+    pin.setAttribute('aria-label',stop.name+'，'+stop.topic);
+    pin.setAttribute('aria-haspopup','dialog');
+    pin.style.setProperty('--px',stop.point[0]+'%');
+    pin.style.setProperty('--py',stop.point[1]+'%');
+    const title = document.createElement('span');
+    title.textContent=stop.short;
+    pin.append(title);
+    el('landscape').append(pin);
+    const listing = document.createElement('button');
+    listing.className='listing';
+    listing.dataset.stop=stop.id;
+    listing.setAttribute('aria-haspopup','dialog');
+    const thumb = document.createElement('span');
+    thumb.className='thumb';
+    const image = new Image();
+    image.className='crop';image.src='christmas-village.webp';image.alt='';
+    setCrop(image,stop);
+    thumb.append(image);
+    const words = document.createElement('span');
+    const name = document.createElement('b');
+    const topic = document.createElement('small');
+    name.textContent=stop.topic;topic.textContent=stop.name;
+    words.append(name,topic);
+    listing.append(thumb,words);
+    el('listings').append(listing);
+  }
+  const clocks = [['nyClock','America/New_York'],['twClock','Asia/Taipei']].map(([id,timeZone]) => [el(id),new Intl.DateTimeFormat('zh-TW',{timeZone,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})]);
+  function tick() {
+    const now = new Date();
+    for (const [clock,formatter] of clocks) {
+      clock.dateTime=now.toISOString();
+      clock.textContent=formatter.format(now);
+    }
+  }
+  const hints = {map:'點選插畫上的主題，翻開攤主的美股明信片。',list:'點選你有興趣的問題，從其中一站開始。',time:'兩地時鐘顯示你裝置的目前時間。'};
+  function view(which) {
+    for (const section of sections) {
+      el(section+'Panel').hidden=section!==which;
+      el(section+'Mode').setAttribute('aria-pressed',String(section===which));
+    }
+    el('mapHint').textContent=hints[which];
+    if(which==='time') tick();
+  }
+  function flip(open,focus) {
+    el('cardBack').hidden=!open;
+    el('cardFront').hidden=open;
+    el('flipCard').setAttribute('aria-expanded',String(open));
+    el('flipCard').textContent=open?'翻回正面':'翻開明信片';
+    if(focus) el(open?'lesson':'visitName').focus();
+  }
+  function showStop() {
+    const stop = stops[index];
+    el('stepLabel').textContent=guided?'市集導覽　第 '+(index+1)+' 站，共 '+stops.length+' 站':'市集明信片';
+    el('visitName').textContent=stop.name;
+    el('sceneNote').textContent=stop.scene;
+    el('lesson').textContent=stop.topic;
+    el('definition').textContent=stop.fact;
+    el('officialLink').textContent=stop.label;
+    el('officialLink').href=stop.url;
+    el('externalNotice').textContent=stop.id==='toys'?'永豐金證券官方網站，另開視窗。':'以下連結前往第三方英文官方網站，另開視窗。內容由該網站提供。';
+    setCrop(el('detailArt'),stop);
+    el('nextStop').hidden=!guided || index===stops.length-1;
+    el('visitPractice').hidden=index!==stops.length-1;
+    dialog.scrollTop=0;
+    flip(false,false);
+  }
+  function openStop(i,asGuide,source) {
+    index=i;guided=asGuide;opener=source;
+    showStop();dialog.showModal();
+    el('visitName').focus();
+  }
+  document.querySelectorAll('#marketApp [data-stop]').forEach(button=>button.addEventListener('click',()=>{
+    openStop(stops.findIndex(stop=>stop.id===button.dataset.stop),false,button);
+  }));
+  for(const section of sections) el(section+'Mode').addEventListener('click',()=>view(section));
+  for(const id of ['guideMode','bottomGuide']) el(id).addEventListener('click',()=>openStop(0,true,el(id)));
+  el('closeVisit').addEventListener('click',()=>dialog.close());
+  el('backMap').addEventListener('click',()=>{view('map');opener=el('mapMode');dialog.close();});
+  el('flipCard').addEventListener('click',()=>flip(el('cardBack').hidden,true));
+  el('nextStop').addEventListener('click',()=>{index++;showStop();el('visitName').focus();});
+  el('visitPractice').addEventListener('click',()=>{opener=null;dialog.close();},true);
+  dialog.addEventListener('close',()=>{if(opener) opener.focus({preventScroll:true});opener=null;});
+  setInterval(()=>{if(!el('timePanel').hidden) tick();},10000);
+})();
+</script>
+<script src="practice.js" defer></script>
+</body>
+</html>
