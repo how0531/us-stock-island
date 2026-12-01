@@ -576,6 +576,165 @@ button:focus-visible,[tabindex]:focus-visible,a:focus-visible,input:focus-visibl
   color:var(--bluegrey);
 }
 
+/* 下一步引導 */
+.next-step{
+  margin-top:6px;
+  padding:14px;
+  border-radius:12px;
+  background:var(--navy);
+  color:var(--ice);
+  border:1px solid rgba(218,163,96,0.55);
+}
+.next-step h3{
+  margin:0 0 6px;
+  font-size:14px;
+  color:var(--gold);
+}
+.next-step p{
+  margin:0 0 10px;
+  font-size:12.5px;
+  line-height:1.6;
+  color:var(--bluegrey);
+}
+.next-step .ns-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.ns-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+  border:1px solid transparent;
+}
+.ns-btn.primary{
+  background:var(--red);
+  color:var(--white);
+}
+.ns-btn.primary:hover{
+  background:#A92F20;
+}
+.ns-btn.ghost{
+  background:transparent;
+  color:var(--gold);
+  border-color:var(--gold);
+}
+.ns-btn.ghost:hover{
+  background:var(--gold-soft);
+}
+.ns-note{
+  display:block;
+  margin-top:8px;
+  font-size:11px;
+  color:var(--bluegrey);
+}
+
+/* 九區完成畫面 */
+.done-overlay{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:rgba(11,18,31,0.72);
+}
+.done-overlay.show{
+  display:flex;
+}
+.done-card{
+  width:min(520px,100%);
+  max-height:calc(100vh - 32px);
+  overflow-y:auto;
+  background:var(--navy);
+  color:var(--ice);
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:22px 22px 18px;
+  box-shadow:0 24px 60px rgba(8,14,24,0.6);
+}
+.done-ribbon{
+  display:inline-block;
+  padding:3px 12px;
+  border-radius:999px;
+  background:var(--red);
+  color:var(--white);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.done-card h2{
+  margin:10px 0 6px;
+  font-size:22px;
+  color:var(--white);
+}
+.done-card .done-lead{
+  margin:0 0 14px;
+  font-size:13.5px;
+  line-height:1.65;
+  color:var(--bluegrey);
+}
+.done-list{
+  list-style:none;
+  margin:0 0 16px;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px 12px;
+}
+.done-list li{
+  position:relative;
+  padding-left:16px;
+  font-size:13px;
+  color:var(--ice);
+}
+.done-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:6px;
+  width:8px;
+  height:8px;
+  border-radius:2px;
+  background:var(--gold);
+  transform:rotate(45deg);
+}
+.done-next{
+  border-top:1px solid rgba(171,188,207,0.3);
+  padding-top:14px;
+}
+.done-next h3{
+  margin:0 0 6px;
+  font-size:14px;
+  color:var(--gold);
+}
+.done-next ol{
+  margin:0 0 12px;
+  padding-left:20px;
+  font-size:13px;
+  line-height:1.7;
+  color:var(--ice);
+}
+.done-disc{
+  margin:12px 0 0;
+  font-size:11px;
+  line-height:1.6;
+  color:var(--bluegrey);
+}
+@media (max-width:480px){
+  .done-list{
+    grid-template-columns:1fr;
+  }
+}
+
 /* 右側浮動質感卡片抽屜 */
 .scrim{
   position:fixed;
@@ -1088,6 +1247,28 @@ body.reduced-motion .wave-fill{
 </main>
 
 <div class="scrim" id="scrim"></div>
+<div class="done-overlay" id="doneOverlay" role="dialog" aria-modal="true" aria-labelledby="doneTitle" aria-hidden="true">
+  <div class="done-card">
+    <span class="done-ribbon">探索完成</span>
+    <h2 id="doneTitle">九個產業區都逛完了</h2>
+    <p class="done-lead">你已經看過美股從晶片設計、製造到平台、太空，再到 ETF 與槓桿風險的整條產業地圖。</p>
+    <ul class="done-list" id="doneList"></ul>
+    <div class="done-next">
+      <h3>下一步：從「了解」走到「會下單」</h3>
+      <ol>
+        <li>看懂複委託：台灣投資人買美股的管道，怎麼委託、怎麼交割。</li>
+        <li>確認交易時段：冬令台灣時間 22:30 開盤，夏令 21:30。</li>
+        <li>先想清楚風險：匯率、市場波動與槓桿型 ETF 的耗損。</li>
+      </ol>
+      <div class="ns-actions">
+        <a class="ns-btn primary" id="doneOfficial" href="https://www.sinotrade.com.tw/inside/pages/foreign-stocks-intro/product.html" target="_blank" rel="noopener noreferrer">了解複委託下單方式</a>
+        <button type="button" class="ns-btn ghost" id="doneBack">回到地圖</button>
+      </div>
+      <span class="ns-note">連到永豐金證券官方網站「海外證券投資產品介紹」，另開視窗。</span>
+    </div>
+    <p class="done-disc">本頁內容為產業介紹，所列標的僅為說明，非投資建議。美股屬複委託業務，投資涉及匯率、市場、流動性與稅務風險，可能損失本金。</p>
+  </div>
+</div>
 
 <footer>
   <div class="disclaimer-box" id="disclaimer">
@@ -1490,6 +1671,7 @@ body.reduced-motion .wave-fill{
     waveDay1: 10,
     waveDay2: -10,
     reducedMotion: false,
+    doneShown: false,
     rafId: 0
   };
 
@@ -1784,6 +1966,7 @@ body.reduced-motion .wave-fill{
         buildTickerCard(t, body);
       });
     }
+    buildNextStep(z.id, body);
 
     document.body.classList.add("drawer-open");
     var dr = must("drawer");
@@ -1801,11 +1984,70 @@ body.reduced-motion .wave-fill{
     updateZoneVisualState();
   }
 
+  function nextUnvisited(fromId) {
+    var start = 0;
+    for (var i = 0; i < ZONES.length; i++) {
+      if (ZONES[i].id === fromId) { start = i + 1; break; }
+    }
+    for (var k = 0; k < ZONES.length; k++) {
+      var z = ZONES[(start + k) % ZONES.length];
+      if (!state.visited[z.id]) return z;
+    }
+    return null;
+  }
+
+  function allVisited() {
+    return Object.keys(state.visited).length >= ZONES.length;
+  }
+
+  function buildNextStep(zoneId, parent) {
+    var box = el("section", { className: "next-step", id: "nextStep" }, null, parent);
+    var actions;
+    if (allVisited()) {
+      el("h3", null, "九區都逛完了", box);
+      el("p", null, "看完產業地圖，下一步是了解複委託怎麼下單美股。", box);
+      actions = el("div", { className: "ns-actions" }, null, box);
+      var showBtn = el("button", { type: "button", className: "ns-btn primary", id: "nsShowDone" }, "查看探索完成畫面", actions);
+      showBtn.addEventListener("click", function () {
+        state.doneShown = true;
+        closeDrawer();
+        showDoneOverlay();
+      });
+    } else {
+      var nz = nextUnvisited(zoneId);
+      el("h3", null, "下一步", box);
+      el("p", null, "還有 " + (ZONES.length - Object.keys(state.visited).length) + " 區沒逛。下一站：" + nz.name + "（" + nz.sub + "）。", box);
+      actions = el("div", { className: "ns-actions" }, null, box);
+      var goBtn = el("button", { type: "button", className: "ns-btn primary", id: "nsNextZone", "data-next-zone": nz.id }, "前往" + nz.name, actions);
+      goBtn.addEventListener("click", function () { openZone(nz.id); });
+    }
+    el("a", { className: "ns-btn ghost", href: "https://www.sinotrade.com.tw/inside/pages/foreign-stocks-intro/product.html", target: "_blank", rel: "noopener noreferrer" }, "認識複委託下單", actions);
+    el("span", { className: "ns-note" }, "官方網站「海外證券投資產品介紹」，另開視窗。", box);
+  }
+
+  function showDoneOverlay() {
+    var list = must("doneList");
+    list.textContent = "";
+    ZONES.forEach(function (z) { el("li", null, z.name, list); });
+    var ov = must("doneOverlay");
+    ov.classList.add("show");
+    ov.setAttribute("aria-hidden", "false");
+    state.doneShown = true;
+    must("doneOfficial").focus();
+  }
+
+  function hideDoneOverlay() {
+    var ov = must("doneOverlay");
+    ov.classList.remove("show");
+    ov.setAttribute("aria-hidden", "true");
+  }
+
   function closeDrawer() {
     document.body.classList.remove("drawer-open");
     must("drawer").setAttribute("aria-hidden", "true");
     state.selectedZone = null;
     updateZoneVisualState();
+    if (allVisited() && !state.doneShown) showDoneOverlay();
   }
 
   function setMode(mode) {
@@ -1936,7 +2178,13 @@ body.reduced-motion .wave-fill{
     must("drawerClose").addEventListener("click", closeDrawer);
     must("scrim").addEventListener("click", closeDrawer);
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeDrawer();
+      if (e.key !== "Escape") return;
+      if (must("doneOverlay").classList.contains("show")) { hideDoneOverlay(); return; }
+      closeDrawer();
+    });
+    must("doneBack").addEventListener("click", hideDoneOverlay);
+    must("doneOverlay").addEventListener("click", function (e) {
+      if (e.target === this) hideDoneOverlay();
     });
 
     must("btnWinter").addEventListener("click", function () {
