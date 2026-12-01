@@ -844,6 +844,138 @@ button:focus-visible,[tabindex]:focus-visible,a:focus-visible,input:focus-visibl
   text-underline-offset:2px;
 }
 
+/* v4：大圖少字版（ELI5） */
+.eli5{
+  margin:10px 0 8px;
+}
+.eli5-pic{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:4px;
+  padding:14px 6px 10px;
+  border-radius:12px;
+  background:var(--ice);
+}
+.eli5-fig{
+  flex:1 1 0;
+  min-width:0;
+  max-width:150px;
+  margin:0;
+  text-align:center;
+}
+.eli5-fig svg{
+  display:block;
+  width:72px;
+  max-width:100%;
+  height:72px;
+  margin:0 auto;
+}
+.eli5-fig figcaption{
+  margin-top:5px;
+  font-size:12.5px;
+  line-height:1.35;
+  font-weight:700;
+  color:var(--navy);
+  text-wrap:balance;
+}
+.eli5-sep{
+  flex:0 0 auto;
+  align-self:flex-start;
+  margin-top:20px;
+  font-size:24px;
+  line-height:32px;
+  font-weight:800;
+  color:var(--gold);
+}
+.eli5-head{
+  margin:12px 0 8px;
+  font-size:20px;
+  line-height:1.35;
+  font-weight:800;
+  color:var(--navy);
+}
+.eli5-row{
+  margin:0 0 8px;
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--navy);
+}
+.eli5-k{
+  display:inline-block;
+  margin-right:7px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--navy);
+  color:var(--white);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.7;
+  vertical-align:1px;
+}
+.eli5-row.like .eli5-k{
+  background:var(--gold);
+  color:var(--navy);
+}
+.eli5-row.care .eli5-k{
+  background:var(--red);
+}
+.card-more{
+  margin:8px 0;
+  border:1px solid var(--bluegrey);
+  border-radius:10px;
+  background:var(--white);
+}
+.card-more summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:42px;
+  padding:0 12px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--steel);
+  cursor:pointer;
+  list-style:none;
+}
+.card-more summary::-webkit-details-marker{
+  display:none;
+}
+.card-more summary::after{
+  content:"展開";
+  font-size:12px;
+  font-weight:700;
+  color:var(--navy);
+  padding:2px 10px;
+  border-radius:999px;
+  background:var(--ice);
+}
+.card-more[open] summary::after{
+  content:"收合";
+}
+.card-more summary:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+  border-radius:10px;
+}
+.card-more .card-more-body{
+  padding:0 12px 10px;
+  border-top:1px solid var(--ice);
+}
+@media (max-width:480px){
+  .eli5-fig svg{
+    width:64px;
+    height:64px;
+  }
+  .eli5-sep{
+    margin-top:16px;
+  }
+  .eli5-head{
+    font-size:19px;
+  }
+}
+
 /* 右側浮動質感卡片抽屜 */
 .scrim{
   position:fixed;
@@ -1736,6 +1868,17 @@ body.reduced-motion .wave-fill{
     t.unverified = c.unverified;
   });
 
+  // 大圖少字版（ELI5）：建置時由 _v4_patch.py 從 _eli5.json 注入，圖示為建置期固定字串
+  var ELI5 = {"zones": {"chip": "畫晶片設計圖的地方。這裡的公司像建築師，只畫圖，不自己蓋工廠。", "fab": "把設計圖做成真晶片的工廠區，像照著圖蓋房子的營造廠。", "mem": "晶片的書桌和倉庫。運算時資料攤在桌上，算完收進倉庫。", "plat": "你每天會用到的服務都在這裡：搜尋、影片、AI 助理。", "camp": "第一次碰美股先來這裡：幾點開盤、怎麼下單、稅和匯率怎麼算。", "space": "火箭、衛星和電動車。這裡的公司賣的是交通工具、電池和太空服務。", "broad": "ETF 像綜合便當，一盒裝很多家公司。這一區的便當裝的是整個市場。", "tech": "這裡的便當只挑特定的菜：只挑 Nasdaq 的大公司，或只挑半導體公司。", "lev": "放大鏡區。把每天的漲跌放大 2 倍，虧損也一樣放大，而且放久了會走樣。"}, "tickers": {"NVDA": {"head": "畫 AI 晶片設計圖的公司", "like": "像建築師：只負責畫圖，蓋房子交給營造廠。NVIDIA 畫好晶片的圖，交給晶圓代工廠生產。", "howLabel": "它賣什麼", "how": "AI 運算用的晶片（GPU）和搭配的軟體。你可能聽過它的 GeForce 顯示卡。", "care": "這是單一公司的股票，漲跌全看這一家。", "pic": [{"icon": "blueprint", "label": "畫設計圖"}, {"sep": "→"}, {"icon": "factory", "label": "別人代工"}, {"sep": "→"}, {"icon": "ai", "label": "拿去跑 AI"}]}, "AMD": {"head": "電腦的大腦和 AI 晶片都設計", "like": "像一家畫兩種圖的設計事務所：一種是電腦的大腦（CPU），一種是 AI 和畫面用的晶片（GPU）。", "howLabel": "它賣什麼", "how": "個人電腦用的 Ryzen、伺服器用的 EPYC、顯示卡 Radeon。生產交給外部工廠。", "care": "單一公司的股票，風險集中在一家，和一次買很多家的 ETF 不同。", "pic": [{"icon": "chip:CPU", "label": "電腦的大腦"}, {"sep": "+"}, {"icon": "chip:GPU", "label": "AI 晶片"}, {"sep": "→"}, {"icon": "factory", "label": "別人代工"}]}, "AVGO": {"head": "幫大客戶量身訂做晶片", "like": "像訂製西裝的裁縫：客戶要什麼樣的 AI 晶片，就照需求設計。它另外還有一門企業軟體的生意。", "howLabel": "它賣什麼", "how": "客製 AI 晶片、網路晶片，加上企業軟體（例如 VMware）。", "care": "晶片和軟體是兩種生意，看它的財報要分開看。", "pic": [{"icon": "ruler", "label": "量身訂做"}, {"sep": "→"}, {"icon": "chip", "label": "客製晶片"}, {"sep": "+"}, {"icon": "software", "label": "企業軟體"}]}, "MRVL": {"head": "讓資料跑得快的晶片公司", "like": "像資料中心裡的高速公路：伺服器之間要互相傳資料，它的晶片負責讓資料跑得又快又順。", "howLabel": "它賣什麼", "how": "資料中心用的連線晶片和客製晶片。客戶是蓋資料中心的公司，不是一般消費者。", "care": "依公司年報，生意集中在少數大客戶，大客戶訂單一變，營收就跟著變。", "pic": [{"icon": "server", "label": "伺服器"}, {"icon": "link", "label": "高速連線"}, {"icon": "server", "label": "伺服器"}]}, "TSM": {"head": "台積電的美股版本", "like": "像同一本書的英文版：公司還是台積電（台股 2330），只是換到美國的交易所買賣。", "howLabel": "它賣什麼", "how": "代工服務。別的公司畫好設計圖，台積電負責把晶片做出來，不做自己品牌的晶片。", "care": "依台積電官網，TSM 的股利會先預扣中華民國所得稅。", "pic": [{"icon": "blueprint", "label": "客戶的設計圖"}, {"sep": "→"}, {"icon": "factory", "label": "台積電生產"}, {"sep": "→"}, {"icon": "chip", "label": "晶片"}]}, "INTC": {"head": "自己畫圖、自己蓋廠的晶片公司", "like": "像有自家廚房的餐廳：菜自己設計、自己煮，廚房也開放接別人的訂單。", "howLabel": "它賣什麼", "how": "個人電腦用的 Core、伺服器用的 Xeon 處理器，另外對外提供代工服務。", "care": "年報說明，工廠產能目前幾乎都用在自家產品，外部客戶還少。", "pic": [{"icon": "blueprint", "label": "自己畫圖"}, {"sep": "+"}, {"icon": "factory", "label": "自己生產"}, {"sep": "→"}, {"icon": "chip:CPU", "label": "處理器"}]}, "MU": {"head": "做記憶體的公司", "like": "記憶體像書桌：桌面越大，一次能攤開的資料越多。Micron 做的就是這張書桌，還有旁邊收東西的櫃子。", "howLabel": "它賣什麼", "how": "暫放資料的 DRAM、AI 用的高速記憶體 HBM，以及長期存資料的快閃記憶體與固態硬碟。", "care": "依公司年報，記憶體生意有景氣循環，供需一變，營運就跟著變。", "pic": [{"icon": "desk", "label": "書桌：暫放資料"}, {"sep": "+"}, {"icon": "cabinet", "label": "櫃子：長期保存"}]}, "SNDK": {"head": "做固態硬碟、記憶卡和隨身碟的公司", "like": "像抽屜和倉庫：電腦關機後資料還在，它負責把東西長期收好。", "howLabel": "它賣什麼", "how": "固態硬碟（SSD）、記憶卡、隨身碟，也賣晶片給其他廠商。", "care": "2025 年 2 月才從 Western Digital 分拆獨立，自己的財報紀錄還不多。", "pic": [{"icon": "card", "label": "記憶卡、隨身碟"}, {"sep": "+"}, {"icon": "cabinet", "label": "固態硬碟"}]}, "GOOGL": {"head": "Google 母公司的股票，可以投票", "like": "像社團的正式會員：一股可以在股東會投 1 票。", "howLabel": "它賣什麼", "how": "你每天可能都在用：Google 搜尋、YouTube、Android、Chrome、Google 地圖，還有企業用的 Google Cloud。", "care": "另有代號 GOOG 的 C 股，是同一家公司但沒有投票權，下單前看清楚代號。", "pic": [{"icon": "search", "label": "搜尋、影音、雲端"}, {"sep": "+"}, {"icon": "vote", "label": "1 股 1 票"}]}, "GOOG": {"head": "同一家 Google，沒有投票權的股票", "like": "像同一個社團的贊助會員：股利等權利和 A 股相同，但開會不能投票。", "howLabel": "它賣什麼", "how": "和 GOOGL 是同一家公司 Alphabet：Google 搜尋、YouTube、Google Cloud 等。", "care": "GOOG 和 GOOGL 分開交易，價格不一定相同，下單前看清楚代號。", "pic": [{"icon": "search", "label": "搜尋、影音、雲端"}, {"sep": "+"}, {"icon": "novote", "label": "沒有投票權"}]}, "ANT": {"head": "做 AI 助理 Claude 的公司", "like": "像培訓一位很會讀寫的助理，再讓個人和企業來使用這位助理。", "howLabel": "它賣什麼", "how": "AI 模型 Claude，以及寫程式用的 Claude Code。也透過 Amazon、Google、Microsoft 的雲端平台提供。", "care": "2026 年 11 月 19 日才在 Nasdaq 掛牌，公開交易紀錄很短。", "pic": [{"icon": "ai", "label": "AI 助理"}, {"sep": "+"}, {"icon": "software", "label": "寫程式工具"}, {"sep": "+"}, {"icon": "server", "label": "雲端平台"}]}, "SPCX": {"head": "發射火箭、提供衛星上網的公司", "like": "像太空版的貨運公司加電信公司：用火箭把東西送上太空，再用衛星讓地面的人上網。", "howLabel": "它賣什麼", "how": "火箭發射服務、Starlink 衛星上網，另有 AI 部門（2026 年 2 月收購 xAI）。", "care": "2026 年 6 月 12 日才掛牌，公開交易紀錄短。", "pic": [{"icon": "rocket", "label": "火箭發射"}, {"sep": "+"}, {"icon": "satellite", "label": "衛星上網"}, {"sep": "+"}, {"icon": "ai", "label": "AI 部門"}]}, "TSLA": {"head": "賣電動車和大電池的公司", "like": "像同時賣車和超大行動電源的店：車在路上跑，大電池幫家裡和電廠把電存起來。", "howLabel": "它賣什麼", "how": "電動車與充電、維修等服務；家用電池 Powerwall、電廠用的大型電池 Megapack。", "care": "單一公司的股票。依年報，汽車部門的收入也包含出售法規積分。", "pic": [{"icon": "car", "label": "電動車"}, {"sep": "+"}, {"icon": "battery", "label": "儲能電池"}]}, "VOO": {"head": "一次買進美國 500 家大公司", "like": "像綜合便當：一盒裡有 500 道菜，不用自己一樣一樣挑。", "howLabel": "裡面裝什麼", "how": "S&P 500 指數裡的 500 家美國大型公司，由 Vanguard 發行。", "care": "它會跟著美國股市漲跌；裡面以大公司為主，中小型公司很少。", "pic": [{"icon": "bento:500", "label": "一盒 500 家美國大公司"}]}, "VT": {"head": "一次買進全世界的公司", "like": "像環遊世界的綜合便當：美國、其他已開發國家和新興市場的公司都裝一點。", "howLabel": "裡面裝什麼", "how": "全球大、中、小型公司，由 Vanguard 發行，追蹤 FTSE Global All Cap 指數。", "care": "裡面有很多國家的股票，會受各國貨幣和當地市場變動影響。", "pic": [{"icon": "globe", "label": "全球市場"}, {"sep": "→"}, {"icon": "bento", "label": "一盒裝完"}]}, "QQQ": {"head": "一次買進 Nasdaq 的 100 家大公司", "like": "像只在一條街上挑店的便當：只挑 Nasdaq 這條街最大的 100 家，而且不放銀行、保險這類金融公司。", "howLabel": "裡面裝什麼", "how": "Nasdaq-100 指數的 100 家大型非金融公司，由 Invesco 發行。", "care": "基金公司提醒，集中在特定產業（例如科技）的風險，比分散投資更高。", "pic": [{"icon": "bento:100", "label": "一盒 100 家 Nasdaq 大公司"}]}, "QQQM": {"head": "和 QQQ 裝一樣的菜，費用率低一點", "like": "像同一份菜單的兩家分店：菜一樣（都追蹤 Nasdaq-100），收的費用不同。", "howLabel": "裡面裝什麼", "how": "和 QQQ 相同的指數。費用率依 Invesco 官網（2026-12-02 查詢）：QQQ 0.18%，QQQM 0.15%。", "care": "兩個代號只差一個字母，費用率也會調整，下單前看清楚。", "pic": [{"icon": "bento:100", "label": "QQQ 費用率 0.18%"}, {"sep": "="}, {"icon": "bento:100", "label": "QQQM 費用率 0.15%"}]}, "SOXX": {"head": "一次買進一籃子半導體公司", "like": "像只裝晶片相關菜色的便當：晶片公司和半導體設備公司都有，但全是同一個產業。", "howLabel": "裡面裝什麼", "how": "半導體公司的股票，由 iShares 發行，追蹤 NYSE Semiconductor 指數。", "care": "只有一個產業，這個產業不好的時候，整籃會一起受影響。", "pic": [{"icon": "chip", "label": "晶片公司"}, {"sep": "+"}, {"icon": "factory", "label": "設備與製造"}, {"sep": "→"}, {"icon": "bento", "label": "一盒裝完"}]}, "NVDL": {"head": "把 NVIDIA 每天的漲跌放大 2 倍", "like": "像放大鏡：NVDA 今天漲 1%，它的目標是漲 2%；跌 1%，目標是跌 2%。每天重新算一次。", "howLabel": "它怎麼運作", "how": "由 GraniteShares 發行，只跟著 NVDA 一檔股票。放大的是「當天」的漲跌，不是長期的漲跌。", "care": "放久了不會剛好是 2 倍。例如 NVDA 先漲 10% 再跌 10%，合計少 1%，NVDL 合計少 4%。基金公司明言，單日內就有損失全部本金的風險。", "pic": [{"icon": "chip", "label": "NVDA 當天漲跌"}, {"sep": "→"}, {"icon": "lens:2×", "label": "放大 2 倍"}]}, "QLD": {"head": "把 Nasdaq-100 每天的漲跌放大 2 倍", "like": "像放大鏡：指數今天漲 1%，它的目標是漲 2%；跌 1%，目標是跌 2%。每天重新算一次。", "howLabel": "它怎麼運作", "how": "由 ProShares 發行，跟著 Nasdaq-100 指數（和 QQQ 同一個指數）。放大的是「當天」的漲跌。", "care": "放久了不會剛好是 2 倍。例如指數先漲 10% 再跌 10%，合計少 1%，QLD 合計少 4%。波動越大、放越久，差距越明顯。", "pic": [{"icon": "bento:100", "label": "Nasdaq-100 當天漲跌"}, {"sep": "→"}, {"icon": "lens:2×", "label": "放大 2 倍"}]}}, "icons": {"blueprint": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"6\" y=\"10\" width=\"46\" height=\"40\" rx=\"4\" fill=\"#3F5372\"/><path d=\"M6 23H52M6 37H52M21 10V50M37 10V50\" stroke=\"#ABBCCF\" stroke-width=\"1\" opacity=\"0.6\"/><rect x=\"19\" y=\"20\" width=\"20\" height=\"20\" rx=\"2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\"/><path d=\"M24 20V15M34 20V15M24 45V40M34 45V40M19 25H14M19 35H14M44 25H39M44 35H39\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M42 54L58 38L53 33L37 49L36 55Z\" fill=\"#DAA360\" stroke=\"#172439\" stroke-width=\"2\" stroke-linejoin=\"round\"/><\/svg>", "factory": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"46\" y=\"10\" width=\"9\" height=\"44\" fill=\"#172439\"/><circle cx=\"50\" cy=\"6\" r=\"3.5\" fill=\"#ABBCCF\"/><circle cx=\"57\" cy=\"3.5\" r=\"2.5\" fill=\"#ABBCCF\"/><path d=\"M5 54V30L19 38V30L33 38V30L47 38V54Z\" fill=\"#3F5372\"/><rect x=\"11\" y=\"43\" width=\"7\" height=\"6\" fill=\"#DAA360\"/><rect x=\"24\" y=\"43\" width=\"7\" height=\"6\" fill=\"#DAA360\"/><rect x=\"37\" y=\"43\" width=\"7\" height=\"6\" fill=\"#DAA360\"/><rect x=\"3\" y=\"54\" width=\"58\" height=\"4\" rx=\"2\" fill=\"#172439\"/><\/svg>", "ai": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 9H54A5 5 0 0 1 59 14V38A5 5 0 0 1 54 43H31L19 54V43H10A5 5 0 0 1 5 38V14A5 5 0 0 1 10 9Z\" fill=\"#172439\"/><path d=\"M32 14L35.2 22.8L44 26L35.2 29.2L32 38L28.8 29.2L20 26L28.8 22.8Z\" fill=\"#DAA360\"/><circle cx=\"47\" cy=\"17\" r=\"2.2\" fill=\"#FFFFFF\"/><\/svg>", "chip:CPU": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 14V6M32 14V6M40 14V6M24 58V50M32 58V50M40 58V50M14 24H6M14 32H6M14 40H6M58 24H50M58 32H50M58 40H50\" stroke=\"#3F5372\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><rect x=\"13\" y=\"13\" width=\"38\" height=\"38\" rx=\"5\" fill=\"#172439\"/><rect x=\"19\" y=\"19\" width=\"26\" height=\"26\" rx=\"3\" fill=\"none\" stroke=\"#DAA360\" stroke-width=\"2\"/><text x=\"32\" y=\"36.5\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\" fill=\"#FFFFFF\">CPU<\/text><\/svg>", "chip:GPU": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 14V6M32 14V6M40 14V6M24 58V50M32 58V50M40 58V50M14 24H6M14 32H6M14 40H6M58 24H50M58 32H50M58 40H50\" stroke=\"#3F5372\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><rect x=\"13\" y=\"13\" width=\"38\" height=\"38\" rx=\"5\" fill=\"#172439\"/><rect x=\"19\" y=\"19\" width=\"26\" height=\"26\" rx=\"3\" fill=\"none\" stroke=\"#DAA360\" stroke-width=\"2\"/><text x=\"32\" y=\"36.5\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\" fill=\"#FFFFFF\">GPU<\/text><\/svg>", "ruler": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"22\" width=\"56\" height=\"20\" rx=\"3\" fill=\"#DAA360\" stroke=\"#172439\" stroke-width=\"2.5\"/><path d=\"M12 22V32M20 22V28M28 22V32M36 22V28M44 22V32M52 22V28\" stroke=\"#172439\" stroke-width=\"2.5\"/><path d=\"M8 52H56M8 48V56M56 48V56\" stroke=\"#3F5372\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><\/svg>", "chip": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 14V6M32 14V6M40 14V6M24 58V50M32 58V50M40 58V50M14 24H6M14 32H6M14 40H6M58 24H50M58 32H50M58 40H50\" stroke=\"#3F5372\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><rect x=\"13\" y=\"13\" width=\"38\" height=\"38\" rx=\"5\" fill=\"#172439\"/><rect x=\"19\" y=\"19\" width=\"26\" height=\"26\" rx=\"3\" fill=\"none\" stroke=\"#DAA360\" stroke-width=\"2\"/><text x=\"32\" y=\"36.5\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\" fill=\"#FFFFFF\"><\/text><\/svg>", "software": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"5\" y=\"10\" width=\"54\" height=\"44\" rx=\"5\" fill=\"#172439\"/><rect x=\"5\" y=\"10\" width=\"54\" height=\"11\" rx=\"5\" fill=\"#3F5372\"/><circle cx=\"12\" cy=\"15.5\" r=\"2\" fill=\"#C43826\"/><circle cx=\"19\" cy=\"15.5\" r=\"2\" fill=\"#DAA360\"/><circle cx=\"26\" cy=\"15.5\" r=\"2\" fill=\"#E4E9F4\"/><path d=\"M13 30H33M13 38H45M13 46H27\" stroke=\"#E4E9F4\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M39 30H50\" stroke=\"#DAA360\" stroke-width=\"3\" stroke-linecap=\"round\"/><\/svg>", "server": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"10\" y=\"8\" width=\"44\" height=\"14\" rx=\"3\" fill=\"#3F5372\"/><rect x=\"10\" y=\"25\" width=\"44\" height=\"14\" rx=\"3\" fill=\"#3F5372\"/><rect x=\"10\" y=\"42\" width=\"44\" height=\"14\" rx=\"3\" fill=\"#3F5372\"/><circle cx=\"18\" cy=\"15\" r=\"2.5\" fill=\"#DAA360\"/><circle cx=\"18\" cy=\"32\" r=\"2.5\" fill=\"#DAA360\"/><circle cx=\"18\" cy=\"49\" r=\"2.5\" fill=\"#DAA360\"/><path d=\"M27 15H47M27 32H47M27 49H47\" stroke=\"#E4E9F4\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><\/svg>", "link": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 20H34M4 32H40M4 44H34\" stroke=\"#DAA360\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M40 14L58 32L40 50\" fill=\"none\" stroke=\"#172439\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>", "desk": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"12\" y=\"15\" width=\"16\" height=\"13\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"#3F5372\" stroke-width=\"2\"/><path d=\"M15 20H25M15 24H22\" stroke=\"#3F5372\" stroke-width=\"1.5\"/><rect x=\"33\" y=\"10\" width=\"18\" height=\"18\" rx=\"1.5\" fill=\"#DAA360\" stroke=\"#172439\" stroke-width=\"2\"/><path d=\"M37 16H47M37 21H47\" stroke=\"#172439\" stroke-width=\"1.5\"/><rect x=\"4\" y=\"28\" width=\"56\" height=\"7\" rx=\"2\" fill=\"#172439\"/><rect x=\"9\" y=\"35\" width=\"6\" height=\"21\" fill=\"#3F5372\"/><rect x=\"49\" y=\"35\" width=\"6\" height=\"21\" fill=\"#3F5372\"/><\/svg>", "cabinet": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"10\" y=\"6\" width=\"44\" height=\"52\" rx=\"4\" fill=\"#3F5372\"/><rect x=\"15\" y=\"11\" width=\"34\" height=\"12\" rx=\"2\" fill=\"#E4E9F4\"/><rect x=\"15\" y=\"26\" width=\"34\" height=\"12\" rx=\"2\" fill=\"#E4E9F4\"/><rect x=\"15\" y=\"41\" width=\"34\" height=\"12\" rx=\"2\" fill=\"#E4E9F4\"/><path d=\"M27 17H37M27 32H37M27 47H37\" stroke=\"#172439\" stroke-width=\"3\" stroke-linecap=\"round\"/><\/svg>", "card": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M16 6H40L50 16V54A4 4 0 0 1 46 58H16A4 4 0 0 1 12 54V10A4 4 0 0 1 16 6Z\" fill=\"#172439\"/><rect x=\"18\" y=\"11\" width=\"4.5\" height=\"10\" fill=\"#DAA360\"/><rect x=\"25\" y=\"11\" width=\"4.5\" height=\"10\" fill=\"#DAA360\"/><rect x=\"32\" y=\"11\" width=\"4.5\" height=\"10\" fill=\"#DAA360\"/><rect x=\"18\" y=\"32\" width=\"26\" height=\"18\" rx=\"2\" fill=\"#E4E9F4\"/><path d=\"M22 38H40M22 44H34\" stroke=\"#3F5372\" stroke-width=\"2\"/><\/svg>", "search": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M40 40L57 57\" stroke=\"#DAA360\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"27\" r=\"17\" fill=\"#FFFFFF\" stroke=\"#172439\" stroke-width=\"6\"/><path d=\"M19 26A8 8 0 0 1 27 18\" fill=\"none\" stroke=\"#ABBCCF\" stroke-width=\"3\" stroke-linecap=\"round\"/><\/svg>", "vote": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"21\" y=\"6\" width=\"22\" height=\"26\" rx=\"2\" fill=\"#FFFFFF\" stroke=\"#172439\" stroke-width=\"2.5\"/><path d=\"M26 17L30.5 22L38 12\" fill=\"none\" stroke=\"#DAA360\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"30\" width=\"48\" height=\"28\" rx=\"4\" fill=\"#3F5372\"/><rect x=\"18\" y=\"29\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#172439\"/><\/svg>", "novote": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"21\" y=\"6\" width=\"22\" height=\"26\" rx=\"2\" fill=\"#FFFFFF\" stroke=\"#172439\" stroke-width=\"2.5\"/><path d=\"M27 13L37 23M37 13L27 23\" stroke=\"#C43826\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><rect x=\"8\" y=\"30\" width=\"48\" height=\"28\" rx=\"4\" fill=\"#3F5372\"/><rect x=\"18\" y=\"29\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#172439\"/><\/svg>", "rocket": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 36L13 50H24Z\" fill=\"#C43826\"/><path d=\"M40 36L51 50H40Z\" fill=\"#C43826\"/><path d=\"M27 47H37L32 62Z\" fill=\"#DAA360\"/><path d=\"M32 3C43 13 45 31 40 47H24C19 31 21 13 32 3Z\" fill=\"#E4E9F4\" stroke=\"#172439\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"24\" r=\"5.5\" fill=\"#3F5372\" stroke=\"#172439\" stroke-width=\"2\"/><\/svg>", "satellite": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"rotate(-28 32 26)\"><rect x=\"1\" y=\"20\" width=\"21\" height=\"12\" rx=\"1.5\" fill=\"#3F5372\"/><rect x=\"42\" y=\"20\" width=\"21\" height=\"12\" rx=\"1.5\" fill=\"#3F5372\"/><path d=\"M8 20V32M15 20V32M49 20V32M56 20V32\" stroke=\"#E4E9F4\" stroke-width=\"1.5\"/><rect x=\"23\" y=\"17\" width=\"18\" height=\"18\" rx=\"3\" fill=\"#172439\"/><\/g><path d=\"M20 52A13 13 0 0 1 44 52\" fill=\"none\" stroke=\"#DAA360\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M26 59A7 7 0 0 1 38 59\" fill=\"none\" stroke=\"#DAA360\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><\/svg>", "car": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 44V35L13 32L22 20H42L52 32L60 35V44Z\" fill=\"#172439\"/><path d=\"M25 24H31V31H19ZM35 24H40L46 31H35Z\" fill=\"#E4E9F4\"/><circle cx=\"17\" cy=\"45\" r=\"7\" fill=\"#3F5372\" stroke=\"#FFFFFF\" stroke-width=\"2.5\"/><circle cx=\"47\" cy=\"45\" r=\"7\" fill=\"#3F5372\" stroke=\"#FFFFFF\" stroke-width=\"2.5\"/><path d=\"M34 6L27 15H32L30 21L38 11H33Z\" fill=\"#DAA360\"/><\/svg>", "battery": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"55\" y=\"25\" width=\"6\" height=\"14\" rx=\"2\" fill=\"#172439\"/><rect x=\"5\" y=\"15\" width=\"50\" height=\"34\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#172439\" stroke-width=\"4.5\"/><rect x=\"12\" y=\"22\" width=\"9\" height=\"20\" rx=\"1.5\" fill=\"#DAA360\"/><rect x=\"25\" y=\"22\" width=\"9\" height=\"20\" rx=\"1.5\" fill=\"#DAA360\"/><rect x=\"38\" y=\"22\" width=\"9\" height=\"20\" rx=\"1.5\" fill=\"#ABBCCF\"/><\/svg>", "bento:500": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"10\" width=\"56\" height=\"44\" rx=\"7\" fill=\"#172439\"/><rect x=\"9\" y=\"15\" width=\"14\" height=\"15\" rx=\"3\" fill=\"#E4E9F4\"/><rect x=\"25\" y=\"15\" width=\"14\" height=\"15\" rx=\"3\" fill=\"#DAA360\"/><rect x=\"41\" y=\"15\" width=\"14\" height=\"15\" rx=\"3\" fill=\"#ABBCCF\"/><rect x=\"9\" y=\"33\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#ABBCCF\"/><rect x=\"25\" y=\"33\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#E4E9F4\"/><rect x=\"41\" y=\"33\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#DAA360\"/><rect x=\"27\" y=\"39\" width=\"35\" height=\"20\" rx=\"10\" fill=\"#DAA360\" stroke=\"#172439\" stroke-width=\"2.5\"/><text x=\"44.5\" y=\"53.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#172439\">500<\/text><\/svg>", "globe": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"32\" cy=\"32\" r=\"25\" fill=\"#E4E9F4\" stroke=\"#172439\" stroke-width=\"4\"/><ellipse cx=\"32\" cy=\"32\" rx=\"11\" ry=\"25\" fill=\"none\" stroke=\"#3F5372\" stroke-width=\"2.5\"/><path d=\"M7 32H57M11 20H53M11 44H53\" stroke=\"#3F5372\" stroke-width=\"2.5\"/><circle cx=\"43\" cy=\"24\" r=\"3.5\" fill=\"#DAA360\"/><circle cx=\"22\" cy=\"40\" r=\"3.5\" fill=\"#DAA360\"/><\/svg>", "bento": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"10\" width=\"56\" height=\"44\" rx=\"7\" fill=\"#172439\"/><rect x=\"9\" y=\"15\" width=\"14\" height=\"15\" rx=\"3\" fill=\"#E4E9F4\"/><rect x=\"25\" y=\"15\" width=\"14\" height=\"15\" rx=\"3\" fill=\"#DAA360\"/><rect x=\"41\" y=\"15\" width=\"14\" height=\"15\" rx=\"3\" fill=\"#ABBCCF\"/><rect x=\"9\" y=\"33\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#ABBCCF\"/><rect x=\"25\" y=\"33\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#E4E9F4\"/><rect x=\"41\" y=\"33\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#DAA360\"/><\/svg>", "bento:100": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"4\" y=\"10\" width=\"56\" height=\"44\" rx=\"7\" fill=\"#172439\"/><rect x=\"9\" y=\"15\" width=\"14\" height=\"15\" rx=\"3\" fill=\"#E4E9F4\"/><rect x=\"25\" y=\"15\" width=\"14\" height=\"15\" rx=\"3\" fill=\"#DAA360\"/><rect x=\"41\" y=\"15\" width=\"14\" height=\"15\" rx=\"3\" fill=\"#ABBCCF\"/><rect x=\"9\" y=\"33\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#ABBCCF\"/><rect x=\"25\" y=\"33\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#E4E9F4\"/><rect x=\"41\" y=\"33\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#DAA360\"/><rect x=\"27\" y=\"39\" width=\"35\" height=\"20\" rx=\"10\" fill=\"#DAA360\" stroke=\"#172439\" stroke-width=\"2.5\"/><text x=\"44.5\" y=\"53.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#172439\">100<\/text><\/svg>", "lens:2×": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M41 41L58 58\" stroke=\"#172439\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"27\" r=\"19\" fill=\"#FFFFFF\" stroke=\"#C43826\" stroke-width=\"5.5\"/><text x=\"27\" y=\"33\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"800\" fill=\"#C43826\">2×<\/text><\/svg>"}};
+  ZONES.forEach(function (z) {
+    if (!ELI5.zones[z.id]) throw new Error("ELI5 缺少區域：" + z.id);
+    z.desc = ELI5.zones[z.id];
+  });
+  TICKERS.forEach(function (t) {
+    if (!ELI5.tickers[t.id]) throw new Error("ELI5 缺少代號：" + t.id);
+    t.eli5 = ELI5.tickers[t.id];
+  });
+
 
   var RELATED_JUMP = {
     GOOG: "GOOGL",
@@ -1879,15 +2022,19 @@ body.reduced-motion .wave-fill{
     el("span", {}, "價格欄位", pr);
     el("b", {}, "僅作示意，非即時行情", pr);
 
-    el("p", { className: "card-one" }, t.oneLiner, card);
-    labeledPara("是什麼：", t.desc, card);
-    labeledPara("在產業裡的位置：", t.role, card);
-    labeledPara("要注意：", t.note, card);
+    buildEli5(t, card);
+    var more = el("details", { className: "card-more" }, null, card);
+    el("summary", {}, "看完整說明與名詞解釋", more);
+    var moreBody = el("div", { className: "card-more-body" }, null, more);
+    el("p", { className: "card-one" }, t.oneLiner, moreBody);
+    labeledPara("是什麼：", t.desc, moreBody);
+    labeledPara("在產業裡的位置：", t.role, moreBody);
+    labeledPara("要注意：", t.note, moreBody);
     if (t.unverified && t.unverified.length) {
-      el("div", { className: "card-unv" }, "未驗證：" + t.unverified.join("；"), card);
+      el("div", { className: "card-unv" }, "未驗證：" + t.unverified.join("；"), moreBody);
     }
     if (t.terms && t.terms.length) {
-      var tb = el("div", { className: "card-terms" }, null, card);
+      var tb = el("div", { className: "card-terms" }, null, moreBody);
       el("h4", {}, "名詞小辭典", tb);
       var dl = el("dl", {}, null, tb);
       t.terms.forEach(function (x) {
@@ -1949,6 +2096,34 @@ body.reduced-motion .wave-fill{
     });
     el("div", { className: "card-disc" }, DISCLAIMER, card);
     return card;
+  }
+
+  function buildEli5(t, parent) {
+    var e = t.eli5;
+    var box = el("div", { className: "eli5" }, null, parent);
+    var labels = e.pic.filter(function (x) { return x.icon; }).map(function (x) { return x.label; });
+    var pic = el("div", { className: "eli5-pic", role: "img", "aria-label": "圖解：" + labels.join("，") }, null, box);
+    e.pic.forEach(function (x) {
+      if (x.sep) {
+        el("span", { className: "eli5-sep", "aria-hidden": "true" }, x.sep, pic);
+        return;
+      }
+      var svg = ELI5.icons[x.icon];
+      if (!svg) throw new Error("ELI5 缺少圖示：" + x.icon);
+      var fig = el("figure", { className: "eli5-fig" }, null, pic);
+      fig.innerHTML = svg;
+      el("figcaption", {}, x.label, fig);
+    });
+    el("div", { className: "eli5-head" }, e.head, box);
+    eli5Row("like", "想像成", e.like, box);
+    eli5Row("how", e.howLabel, e.how, box);
+    eli5Row("care", "要小心", e.care, box);
+  }
+
+  function eli5Row(kind, label, text, parent) {
+    var row = el("div", { className: "eli5-row " + kind }, null, parent);
+    el("span", { className: "eli5-k" }, label, row);
+    row.appendChild(document.createTextNode(text));
   }
 
   function labeledPara(label, text, parent) {
