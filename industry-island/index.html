@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>美股產業島：一體成形產業島樣式預覽</title>
+<style>
+:root{
+  --navy:#172439;
+  --navy-deep:#111B2C;
+  --navy-card:rgba(23,36,57,0.92);
+  --steel:#3F5372;
+  --bluegrey:#ABBCCF;
+  --ice:#E4E9F4;
+  --white:#FFFFFF;
+  --red:#C43826;
+  --red-soft:rgba(196,56,38,0.16);
+  --gold:#DAA360;
+  --gold-soft:rgba(218,163,96,0.18);
+  --pine:#2F4A42;
+  --radius:14px;
+  --font:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--font);
+  background:radial-gradient(circle at 50% 24%,#1D2E48 0%,var(--navy) 46%,var(--navy-deep) 100%);
+  color:var(--ice);
+  overflow-x:hidden;
+  line-height:1.55;
+}
+a{color:var(--gold)}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible,a:focus-visible,input:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+
+.err{
+  margin:14px auto;
+  max-width:1200px;
+  padding:12px 16px;
+  border:2px solid var(--red);
+  border-radius:10px;
+  background:var(--navy-deep);
+  color:var(--ice);
+  font-size:14px;
+}
+
+/* 頂部浮動導覽列 */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  padding:10px 22px;
+  background:rgba(17,27,44,0.90);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(171,188,207,0.22);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.brand-title{
+  font-size:19px;
+  font-weight:800;
+  color:var(--white);
+  letter-spacing:0.04em;
+}
+.preview-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 10px;
+  border-radius:999px;
+  border:1px solid var(--gold);
+  background:rgba(218,163,96,0.14);
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.02em;
+}
+.brand-sub{
+  font-size:12px;
+  color:var(--bluegrey);
+}
+
+.mode-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.mode-btn{
+  border:1px solid rgba(171,188,207,0.34);
+  background:rgba(63,83,114,0.32);
+  color:var(--ice);
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:500;
+  transition:background 0.2s ease,border-color 0.2s ease,color 0.2s ease;
+}
+.mode-btn:hover{
+  border-color:var(--gold);
+  color:var(--white);
+}
+.mode-btn[aria-pressed="true"]{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--navy-deep);
+  font-weight:700;
+}
+.mode-btn[data-mode="leverage"][aria-pressed="true"]{
+  background:var(--red);
+  border-color:var(--red);
+  color:var(--white);
+}
+.motion-btn{
+  border:1px solid rgba(171,188,207,0.34);
+  background:transparent;
+  color:var(--bluegrey);
+  padding:6px 11px;
+  border-radius:999px;
+  font-size:12px;
+}
+.motion-btn[aria-pressed="true"]{
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+/* 主要工作區 */
+.workspace{
+  max-width:1440px;
+  margin:0 auto;
+  padding:12px 20px 18px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+}
+@media (min-width:1080px){
+  body.drawer-open .workspace{
+    grid-template-columns:minmax(0,1fr) 396px;
+  }
+}
+
+.stage-column{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.mode-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:8px 14px;
+  border-radius:12px;
+  background:rgba(23,36,57,0.72);
+  border:1px solid rgba(171,188,207,0.20);
+  font-size:13px;
+}
+.mode-banner-text{
+  color:var(--ice);
+}
+.mode-banner-text strong{
+  color:var(--gold);
+  margin-right:6px;
+}
+.mode-banner-hint{
+  font-size:12px;
+  color:var(--bluegrey);
+}
+
+/* 16:9 互動畫布 */
+.stage-scroll{
+  position:relative;
+  border-radius:18px;
+  border:1px solid rgba(171,188,207,0.22);
+  background:var(--navy-deep);
+  box-shadow:0 22px 54px rgba(8,14,24,0.65);
+  overflow:hidden;
+}
+.stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  background:var(--navy-deep);
+}
+.stage-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:filter 0.45s ease,opacity 0.45s ease;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.stage[data-market-state="open"] .stage-bg{
+  filter:brightness(1.03) saturate(1.02);
+}
+.stage[data-market-state="extended"] .stage-bg{
+  filter:brightness(0.92) saturate(0.95);
+}
+.stage[data-market-state="closed"] .stage-bg{
+  filter:brightness(0.76) saturate(0.86) contrast(1.03);
+}
+
+.night-veil{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  transition:opacity 0.45s ease,background 0.45s ease;
+}
+.stage[data-market-state="open"] .night-veil{
+  background:radial-gradient(circle at 50% 42%,rgba(218,163,96,0.08) 0%,rgba(17,27,44,0.04) 68%,rgba(17,27,44,0.18) 100%);
+  opacity:1;
+}
+.stage[data-market-state="extended"] .night-veil{
+  background:radial-gradient(circle at 50% 42%,rgba(63,83,114,0.08) 0%,rgba(17,27,44,0.24) 100%);
+  opacity:1;
+}
+.stage[data-market-state="closed"] .night-veil{
+  background:radial-gradient(circle at 87% 68%,rgba(218,163,96,0.05) 0%,rgba(11,18,31,0.36) 55%,rgba(11,18,31,0.48) 100%);
+  opacity:1;
+}
+
+/* 開盤亮燈光暈層 */
+.glow-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.glow-spot{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(218,163,96,0.42) 0%,rgba(218,163,96,0.14) 48%,rgba(218,163,96,0) 76%);
+  mix-blend-mode:screen;
+  transition:opacity 0.45s ease,transform 0.45s ease;
+}
+.glow-spot.warn{
+  background:radial-gradient(circle,rgba(196,56,38,0.46) 0%,rgba(218,163,96,0.20) 45%,rgba(196,56,38,0) 76%);
+}
+.stage[data-market-state="open"] .glow-spot{
+  opacity:0.92;
+}
+.stage[data-market-state="extended"] .glow-spot{
+  opacity:0.46;
+}
+.stage[data-market-state="closed"] .glow-spot{
+  opacity:0.12;
+}
+.stage[data-market-state="closed"] .glow-spot.warn{
+  opacity:0.48;
+}
+
+/* SVG 動態航道層 */
+.route-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:4;
+}
+.route-group{
+  opacity:0;
+  transition:opacity 0.3s ease;
+}
+.route-group.active{
+  opacity:1;
+}
+.route-group.dimmed{
+  opacity:0.06;
+}
+.route-line{
+  fill:none;
+  stroke:var(--gold);
+  stroke-width:3.2;
+  stroke-linecap:round;
+  stroke-dasharray:8 10;
+  opacity:0.88;
+}
+.route-group.active .route-line{
+  stroke-width:4;
+  filter:drop-shadow(0 0 6px rgba(218,163,96,0.65));
+  animation:flowDash 1.5s linear infinite;
+}
+.route-group[data-kind="leverage"] .route-line{
+  stroke:var(--red);
+}
+.route-group[data-kind="leverage"].active .route-line{
+  filter:drop-shadow(0 0 6px rgba(196,56,38,0.72));
+}
+.route-pill rect{
+  fill:rgba(17,27,44,0.92);
+  stroke:var(--gold);
+  stroke-width:1.4;
+}
+.route-group[data-kind="leverage"] .route-pill rect{
+  stroke:var(--red);
+}
+.route-pill text{
+  fill:var(--ice);
+  font-size:15px;
+  font-weight:700;
+  text-anchor:middle;
+  dominant-baseline:central;
+}
+.route-pill{
+  opacity:0;
+  transition:opacity 0.25s ease;
+}
+.route-group.active .route-pill{
+  opacity:1;
+}
+.focus-ring{
+  fill:none;
+  stroke:var(--gold);
+  stroke-width:3;
+  stroke-dasharray:7 7;
+  opacity:0;
+  transition:opacity 0.3s ease;
+}
+.focus-ring.show{
+  opacity:0.95;
+  animation:ringPulse 2.4s ease-in-out infinite;
+}
+.focus-ring.warn{
+  stroke:var(--red);
+}
+.boat-marker{
+  opacity:0;
+  transition:opacity 0.25s ease;
+}
+.boat-marker.show{
+  opacity:1;
+}
+.etf-dot{
+  opacity:0;
+}
+.etf-dot.show{
+  opacity:1;
+}
+
+@keyframes flowDash{
+  to{stroke-dashoffset:-36}
+}
+@keyframes ringPulse{
+  0%,100%{opacity:0.45;stroke-width:2.5}
+  50%{opacity:1;stroke-width:4.5}
+}
+
+/* 9 個島嶼互動熱點與名稱牌 */
+.hotspot-layer{
+  position:absolute;
+  inset:0;
+  z-index:6;
+}
+.island-hit{
+  position:absolute;
+  border:0;
+  background:transparent;
+  padding:0;
+  border-radius:50%;
+  transition:background 0.25s ease,box-shadow 0.25s ease,opacity 0.35s ease;
+}
+.island-hit::after{
+  content:"";
+  position:absolute;
+  inset:8%;
+  border-radius:50%;
+  border:1.5px dashed rgba(218,163,96,0);
+  transition:border-color 0.2s ease,transform 0.25s ease;
+}
+.island-hit:hover::after,.island-hit:focus-visible::after{
+  border-color:rgba(218,163,96,0.75);
+  transform:scale(1.02);
+}
+.island-hit.selected::after{
+  border:2px solid var(--gold);
+  box-shadow:0 0 22px rgba(218,163,96,0.28);
+}
+.island-hit.warn.selected::after{
+  border-color:var(--red);
+  box-shadow:0 0 24px rgba(196,56,38,0.34);
+}
+.island-hit.dimmed{
+  opacity:0.45;
+}
+
+.island-label{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid rgba(171,188,207,0.42);
+  background:rgba(17,27,44,0.86);
+  backdrop-filter:blur(6px);
+  color:var(--ice);
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  box-shadow:0 4px 14px rgba(8,14,24,0.45);
+  transition:border-color 0.2s ease,background 0.2s ease,opacity 0.35s ease,transform 0.2s ease;
+  z-index:7;
+}
+.island-label:hover,.island-label:focus-visible{
+  border-color:var(--gold);
+  color:var(--white);
+  transform:translate(-50%,-54%);
+}
+.island-label.selected{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--navy-deep);
+}
+.island-label.warn{
+  border-color:rgba(196,56,38,0.85);
+}
+.island-label.warn.selected{
+  background:var(--red);
+  border-color:var(--red);
+  color:var(--white);
+}
+.island-label.dimmed{
+  opacity:0.42;
+}
+.visit-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--steel);
+  flex:0 0 auto;
+}
+.island-label.visited .visit-dot{
+  background:var(--gold);
+}
+.island-label.selected .visit-dot{
+  background:var(--navy-deep);
+}
+.island-label.warn .visit-dot{
+  background:var(--red);
+}
+.island-label.warn.selected .visit-dot{
+  background:var(--white);
+}
+
+/* 底部開盤日夜切換滑桿列 */
+.time-dock{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:10px 16px 12px;
+  border-radius:14px;
+  background:rgba(17,27,44,0.92);
+  border:1px solid rgba(171,188,207,0.24);
+}
+.time-row-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.season-switch{
+  display:inline-flex;
+  padding:3px;
+  border-radius:999px;
+  background:rgba(63,83,114,0.45);
+  border:1px solid rgba(171,188,207,0.24);
+}
+.season-btn{
+  border:0;
+  background:transparent;
+  color:var(--bluegrey);
+  padding:4px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+}
+.season-btn[aria-pressed="true"]{
+  background:var(--ice);
+  color:var(--navy-deep);
+  font-weight:700;
+}
+.time-readout{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:13px;
+}
+.session-pill{
+  padding:2px 9px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  background:rgba(63,83,114,0.55);
+  color:var(--ice);
+}
+.session-pill[data-state="open"]{
+  background:var(--gold);
+  color:var(--navy-deep);
+}
+.session-pill[data-state="extended"]{
+  background:var(--steel);
+  color:var(--white);
+}
+.session-pill[data-state="closed"]{
+  background:rgba(23,36,57,0.9);
+  border:1px solid var(--steel);
+  color:var(--bluegrey);
+}
+.time-slider-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.time-slider-wrap{
+  flex:1 1 260px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.time-slider-wrap label{
+  font-size:12px;
+  color:var(--bluegrey);
+  white-space:nowrap;
+}
+.time-range{
+  flex:1;
+  accent-color:var(--gold);
+  height:6px;
+  cursor:pointer;
+}
+.time-presets{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.preset-btn{
+  border:1px solid rgba(171,188,207,0.28);
+  background:rgba(23,36,57,0.85);
+  color:var(--bluegrey);
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11px;
+}
+.preset-btn:hover{
+  border-color:var(--gold);
+  color:var(--ice);
+}
+.time-src{
+  font-size:11px;
+  color:var(--bluegrey);
+}
+
+/* 右側浮動質感卡片抽屜 */
+.scrim{
+  position:fixed;
+  inset:0;
+  background:rgba(11,18,31,0.56);
+  z-index:45;
+  display:none;
+}
+.drawer{
+  display:none;
+  flex-direction:column;
+  background:var(--ice);
+  color:var(--navy);
+  border-radius:16px;
+  border:1px solid rgba(171,188,207,0.48);
+  box-shadow:0 20px 48px rgba(8,14,24,0.48);
+  overflow:hidden;
+  max-height:calc(100vh - 96px);
+}
+body.drawer-open .drawer{
+  display:flex;
+}
+.drawer-head{
+  padding:16px 18px 12px;
+  background:var(--navy);
+  color:var(--ice);
+  border-bottom:3px solid var(--gold);
+  position:relative;
+}
+.drawer-head.warn{
+  border-bottom-color:var(--red);
+}
+.drawer-head h2{
+  margin:0 36px 4px 0;
+  font-size:19px;
+  color:var(--white);
+}
+.drawer-head p{
+  margin:0;
+  font-size:12.5px;
+  color:var(--bluegrey);
+  line-height:1.55;
+}
+.drawer-close{
+  position:absolute;
+  right:12px;
+  top:12px;
+  width:32px;
+  height:32px;
+  border-radius:999px;
+  border:1px solid rgba(171,188,207,0.5);
+  background:transparent;
+  color:var(--ice);
+  font-size:16px;
+  line-height:1;
+}
+.drawer-body{
+  position:relative;
+  overflow-y:auto;
+  padding:14px 14px 20px;
+  flex:1;
+}
+
+.card{
+  background:var(--white);
+  border:1px solid rgba(171,188,207,0.75);
+  border-radius:12px;
+  padding:13px 14px;
+  margin-bottom:11px;
+  scroll-margin-top:10px;
+}
+.card.flash{
+  box-shadow:0 0 0 3px var(--gold);
+}
+.card-row1{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.card-tk{
+  font-size:20px;
+  font-weight:800;
+  color:var(--navy);
+}
+.card-nm{
+  font-size:13.5px;
+  color:var(--steel);
+  font-weight:600;
+}
+.card-tag{
+  font-size:11px;
+  padding:1px 8px;
+  border-radius:999px;
+  border:1px solid var(--steel);
+  color:var(--steel);
+}
+.card-tag.lev{
+  border-color:var(--red);
+  color:var(--red);
+  font-weight:700;
+}
+.card-price{
+  margin:8px 0;
+  padding:6px 10px;
+  border-radius:8px;
+  background:#EEF2F9;
+  font-size:12.5px;
+  color:var(--steel);
+  display:flex;
+  justify-content:space-between;
+}
+.card-price b{
+  color:var(--navy);
+}
+.card p{
+  margin:6px 0;
+  font-size:13.5px;
+  line-height:1.6;
+}
+.card-rel{
+  margin:7px 0;
+  padding:6px 10px;
+  border-left:3px solid var(--gold);
+  background:#F4F6FB;
+  border-radius:4px;
+  font-size:12.5px;
+  color:var(--navy);
+}
+.card-risk{
+  margin:8px 0;
+  padding:9px 11px;
+  border-radius:8px;
+  background:var(--red);
+  color:var(--white);
+  font-size:12.5px;
+  line-height:1.55;
+}
+.card-go{
+  margin-top:7px;
+  border:0;
+  background:var(--navy);
+  color:var(--white);
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+}
+.card-go.warn-jump{
+  background:var(--red);
+}
+.card-reading{
+  margin-top:9px;
+  padding-top:9px;
+  border-top:1px solid rgba(171,188,207,0.65);
+  font-size:12.5px;
+  line-height:1.55;
+}
+.card-reading a,.card-src a{
+  color:var(--steel);
+  text-underline-offset:2px;
+}
+.card-src{
+  font-size:12px;
+  color:var(--steel);
+  margin-top:6px;
+}
+.card-disc{
+  margin-top:8px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--red);
+}
+
+/* 槓桿兩天震盪波浪試算面板 */
+.wave-box{
+  background:var(--white);
+  border:2px solid var(--red);
+  border-radius:12px;
+  padding:13px 14px;
+  margin-bottom:12px;
+}
+.wave-box h3{
+  margin:0 0 4px;
+  font-size:16px;
+  color:var(--red);
+}
+.wave-sub{
+  margin:0 0 10px;
+  font-size:12.5px;
+  color:var(--steel);
+}
+.wave-control{
+  margin-bottom:9px;
+}
+.wave-control-head{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:3px;
+}
+.wave-range{
+  width:100%;
+  accent-color:var(--red);
+  cursor:pointer;
+}
+.wave-bars{
+  margin-top:10px;
+  padding:10px;
+  border-radius:9px;
+  background:#EEF2F9;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.wave-bar-row{
+  font-size:12.5px;
+}
+.wave-bar-top{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:4px;
+  font-weight:700;
+  color:var(--navy);
+}
+.wave-track{
+  height:11px;
+  border-radius:999px;
+  background:rgba(171,188,207,0.5);
+  overflow:hidden;
+}
+.wave-fill{
+  height:100%;
+  border-radius:999px;
+  transition:width 0.2s ease;
+}
+.wave-fill.base{
+  background:var(--steel);
+}
+.wave-fill.lev{
+  background:var(--red);
+}
+.wave-gap{
+  margin:8px 0 6px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--navy);
+}
+.wave-note{
+  margin:0;
+  font-size:11.5px;
+  color:var(--steel);
+  line-height:1.5;
+}
+
+/* 導覽手冊樣式按鈕與行動清單 */
+.swipe-hint{
+  display:none;
+  font-size:12px;
+  color:var(--bluegrey);
+  text-align:center;
+}
+.island-quick-strip{
+  display:none;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.quick-chip{
+  border:1px solid rgba(171,188,207,0.34);
+  background:rgba(23,36,57,0.85);
+  color:var(--ice);
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:12px;
+}
+.quick-chip.selected{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--navy-deep);
+  font-weight:700;
+}
+
+/* 頁尾免責聲明 */
+footer{
+  max-width:1440px;
+  margin:0 auto;
+  padding:0 20px 24px;
+}
+.disclaimer-box{
+  border:1px solid rgba(171,188,207,0.22);
+  border-radius:12px;
+  padding:10px 14px;
+  background:rgba(17,27,44,0.72);
+  font-size:12px;
+  color:var(--bluegrey);
+  line-height:1.65;
+}
+.disclaimer-box strong{
+  display:block;
+  color:var(--ice);
+  font-size:13px;
+  margin-bottom:2px;
+}
+.disclaimer-box p{
+  margin:2px 0;
+}
+
+@media (max-width:1079px){
+  body.drawer-open .scrim{
+    display:block;
+  }
+  .drawer{
+    position:fixed;
+    top:16px;
+    right:16px;
+    bottom:16px;
+    width:min(420px,calc(100vw - 32px));
+    max-height:none;
+    z-index:50;
+  }
+}
+@media (max-width:767px){
+  .topbar{
+    padding:10px 14px;
+  }
+  .workspace{
+    padding:10px 12px 16px;
+  }
+  .stage-scroll{
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+  }
+  .stage{
+    min-width:720px;
+  }
+  .island-label{
+    font-size:11px;
+    padding:3px 8px;
+  }
+  .swipe-hint{
+    display:block;
+  }
+  .island-quick-strip{
+    display:flex;
+  }
+  .drawer{
+    top:auto;
+    left:0;
+    right:0;
+    bottom:0;
+    width:100%;
+    height:76vh;
+    border-radius:18px 18px 0 0;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .route-group.active .route-line,.focus-ring.show{
+    animation:none;
+  }
+  .stage-bg,.night-veil,.glow-spot,.wave-fill{
+    transition:none;
+  }
+}
+body.reduced-motion .route-group.active .route-line,
+body.reduced-motion .focus-ring.show{
+  animation:none;
+}
+body.reduced-motion .stage-bg,
+body.reduced-motion .night-veil,
+body.reduced-motion .glow-spot,
+body.reduced-motion .wave-fill{
+  transition:none;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-title">美股產業島</span>
+    <span class="preview-badge">內部試看樣式，非正式對客內容</span>
+    <span class="brand-sub">一體成形產業島風格預覽（9 個產業區、20 檔標的與 4 項觀念）</span>
+  </div>
+  <nav class="mode-bar" aria-label="互動體驗模式">
+    <button type="button" class="mode-btn" data-mode="overview" aria-pressed="true">全景總覽</button>
+    <button type="button" class="mode-btn" data-mode="chain" aria-pressed="false">產業鏈傳導</button>
+    <button type="button" class="mode-btn" data-mode="etf" aria-pressed="false">ETF 拆箱</button>
+    <button type="button" class="mode-btn" data-mode="leverage" aria-pressed="false">槓桿波浪試算</button>
+    <button type="button" class="motion-btn" id="toggleMotion" aria-pressed="false">減少動態</button>
+  </nav>
+</header>
+
+<main class="workspace">
+  <div class="stage-column">
+    <div class="mode-banner" id="modeBanner" aria-live="polite">
+      <span class="mode-banner-text"><strong id="modeBannerTitle">全景總覽</strong><span id="modeBannerDesc">點選島上任一個產業區，在右側閱讀標的介紹、來源與關聯跳轉；或切換上方三種互動模式直接體驗。</span></span>
+      <span class="mode-banner-hint" id="visitedCounter">已探索 0 / 9 個產業區</span>
+    </div>
+
+    <div class="stage-scroll">
+      <div class="stage" id="stage" data-market-state="open">
+        <img class="stage-bg" id="stageBg" src="./island.webp" alt="一體成形的等角美股產業島全景插畫">
+        <div class="night-veil" aria-hidden="true"></div>
+        <div class="glow-layer" aria-hidden="true" id="glowLayer"></div>
+
+        <svg class="route-svg" id="routeSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="route-group" id="routeFabChip" data-kind="chain">
+            <path id="pathFabChip" class="route-line" d="M 990 326 L 930 296 L 830 346 L 775 318"></path>
+            <g class="route-pill">
+              <rect x="860" y="226" width="144" height="32" rx="16"></rect>
+              <text x="932" y="242">TSM 晶圓代工</text>
+            </g>
+          </g>
+          <g class="route-group" id="routeMemChip" data-kind="chain">
+            <path id="pathMemChip" class="route-line" d="M 1095 378 L 990 326 L 930 296 L 830 346 L 775 318"></path>
+            <g class="route-pill">
+              <rect x="938" y="386" width="148" height="32" rx="16"></rect>
+              <text x="1012" y="402">MU 供應 HBM</text>
+            </g>
+          </g>
+          <g class="route-group" id="routeChipTech" data-kind="etf">
+            <path id="pathChipTech" class="route-line" d="M 660 332 C 600 430, 570 520, 668 628"></path>
+            <g class="route-pill">
+              <rect x="436" y="560" width="160" height="32" rx="16"></rect>
+              <text x="516" y="576">SOXX 半導體成分</text>
+            </g>
+          </g>
+          <g class="route-group" id="routePlatTech" data-kind="etf">
+            <path id="pathPlatTech" class="route-line" d="M 500 388 C 500 500, 570 580, 668 628"></path>
+            <g class="route-pill">
+              <rect x="428" y="486" width="196" height="32" rx="16"></rect>
+              <text x="526" y="502">Nasdaq-100 含 GOOGL</text>
+            </g>
+          </g>
+          <g class="route-group" id="routeLevChip" data-kind="leverage">
+            <path id="pathLevChip" class="route-line" d="M 1352 608 C 1210 560, 980 170, 720 215"></path>
+            <g class="route-pill">
+              <rect x="1160" y="552" width="156" height="32" rx="16"></rect>
+              <text x="1238" y="568">NVDL 連動 NVDA</text>
+            </g>
+          </g>
+          <g class="route-group" id="routeLevTech" data-kind="leverage">
+            <path id="pathLevTech" class="route-line" d="M 1340 692 C 1150 800, 900 815, 740 722"></path>
+            <g class="route-pill">
+              <rect x="912" y="776" width="196" height="32" rx="16"></rect>
+              <text x="1010" y="792">QLD 連動 Nasdaq-100</text>
+            </g>
+          </g>
+
+          <circle class="focus-ring" id="ringChip" cx="690" cy="255" r="128"></circle>
+          <circle class="focus-ring" id="ringPlat" cx="485" cy="335" r="104"></circle>
+          <circle class="focus-ring" id="ringTech" cx="662" cy="655" r="108"></circle>
+          <circle class="focus-ring warn" id="ringLev" cx="1380" cy="665" r="98"></circle>
+
+          <g class="boat-marker" id="sealBoatMarker" transform="translate(930,296)">
+            <circle cx="0" cy="0" r="13" fill="#DAA360" opacity="0.28"></circle>
+            <circle cx="0" cy="0" r="7" fill="#FFF2CB" stroke="#DAA360" stroke-width="2.5"></circle>
+          </g>
+
+          <circle class="etf-dot" id="etfDotChip" cx="660" cy="332" r="9" fill="#DAA360" stroke="#111B2C" stroke-width="2.5"></circle>
+          <circle class="etf-dot" id="etfDotPlat" cx="500" cy="388" r="9" fill="#DAA360" stroke="#111B2C" stroke-width="2.5"></circle>
+        </svg>
+
+        <div class="hotspot-layer" id="hotspotLayer"></div>
+      </div>
+    </div>
+
+    <p class="swipe-hint">左右滑動地圖看全島，或用下方按鈕直接選區</p>
+    <div class="island-quick-strip" id="quickStrip" aria-label="快速選區列"></div>
+
+    <section class="time-dock" aria-label="美股開盤日夜切換控制列">
+      <div class="time-row-top">
+        <div class="season-switch" role="group" aria-label="美東夏冬令切換">
+          <button type="button" class="season-btn" id="btnWinter" data-season="winter" aria-pressed="true">冬令（11 月至 3 月）</button>
+          <button type="button" class="season-btn" id="btnSummer" data-season="summer" aria-pressed="false">夏令（3 月至 11 月）</button>
+        </div>
+        <div class="time-readout" aria-live="polite">
+          <span>台灣時間 <strong id="twClockText">22:30</strong></span>
+          <span>美東時間 <strong id="etClockText">09:30（EST）</strong></span>
+          <span class="session-pill" id="sessionPill" data-state="open">盤中開盤</span>
+        </div>
+      </div>
+      <div class="time-slider-row">
+        <div class="time-slider-wrap">
+          <label for="timeSlider">開盤日夜切換</label>
+          <input class="time-range" id="timeSlider" type="range" min="0" max="1410" step="30" value="1350" aria-label="調整台灣時間觀察美股開盤與產業島日夜變化">
+        </div>
+        <div class="time-presets">
+          <button type="button" class="preset-btn" data-preset="840">14:00 休市夜雪</button>
+          <button type="button" class="preset-btn" data-preset="1290">21:30 夏令開盤</button>
+          <button type="button" class="preset-btn" data-preset="1350">22:30 冬令開盤</button>
+          <button type="button" class="preset-btn" data-preset="300">05:00 盤後收燈</button>
+        </div>
+      </div>
+      <div class="time-src" id="timeDesc">
+        冬令一般交易時段為台灣時間 22:30 至隔日 05:00（美東 09:30 至 16:00）。資料來源：Nasdaq Trading Schedule，2026-12-01 查詢；未計入美國假日休市與提前收盤。
+      </div>
+    </section>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head" id="drawerHead">
+      <h2 id="drawerTitle">島嶼名稱</h2>
+      <p id="drawerDesc">島嶼說明</p>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="關閉卡片抽屜">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+</main>
+
+<div class="scrim" id="scrim"></div>
+
+<footer>
+  <div class="disclaimer-box" id="disclaimer">
+    <strong>所有標的與試算僅為說明，非投資建議。投資美股（複委託）涉及匯率、市場、流動性與稅務風險，可能損失本金。槓桿型 ETF 風險更高。</strong>
+    <p>資料整理日期為 2026 年 12 月 1 日，各卡附資料來源。所有標的均不顯示成交價格與報酬預測。</p>
+    <p>永豐金證券股份有限公司｜台北市重慶南路一段二號 7、18、20 樓｜客服 <a href="tel:0800038123">0800-038-123</a>｜115 年金管證總字第 0061 號</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var DISCLAIMER = "僅為說明，非投資建議";
+  var LEV_RISK = "槓桿 ETF 每日重設曝險，會放大單日漲跌。持有超過一天，波動與複利會使累積報酬偏離標的同期報酬的固定倍數。即使標的在一段時間內回到起點，基金仍可能虧損。";
+
+  var ZONES = [
+    {
+      id: "chip",
+      name: "晶片設計園區",
+      sub: "AI 晶片設計",
+      desc: "設計 GPU、CPU 與客製化 AI 晶片的公司。它們多半不自己蓋晶圓廠，晶片交給晶圓代工廠生產。",
+      hit: { left: 35.0, top: 15.5, width: 16.0, height: 23.5 },
+      label: { left: 42.0, top: 40.3 },
+      glow: { left: 42.5, top: 27.5, width: 12, height: 12 }
+    },
+    {
+      id: "fab",
+      name: "晶圓製造廠",
+      sub: "晶圓代工與製造",
+      desc: "把晶片設計做成實體晶片的地方。從美國掛牌證券的例子，了解晶圓製造。",
+      hit: { left: 60.0, top: 21.5, width: 13.2, height: 17.0 },
+      label: { left: 66.5, top: 20.6 },
+      glow: { left: 64.3, top: 34.3, width: 5, height: 6 }
+    },
+    {
+      id: "mem",
+      name: "記憶體堆疊塔",
+      sub: "DRAM、NAND、HBM",
+      desc: "AI 伺服器除了算力，也需要大量記憶體。HBM（高頻寬記憶體）是堆疊在 GPU 旁邊的高速記憶體。",
+      hit: { left: 67.0, top: 38.5, width: 16.5, height: 16.0 },
+      label: { left: 79.0, top: 53.6 },
+      glow: { left: 72.5, top: 45.0, width: 9, height: 12 }
+    },
+    {
+      id: "plat",
+      name: "平台與 AI 應用總部",
+      sub: "搜尋、雲端、AI 模型",
+      desc: "把 AI 做成服務與產品的公司。同一家公司可能有兩個股票代號，例如 GOOGL 與 GOOG。",
+      hit: { left: 24.4, top: 25.5, width: 10.6, height: 20.5 },
+      label: { left: 30.3, top: 47.2 },
+      glow: { left: 30.3, top: 37.5, width: 7, height: 6 }
+    },
+    {
+      id: "camp",
+      name: "新手營地",
+      sub: "美股基本觀念",
+      desc: "第一次接觸美股，先從這裡開始：交易時間與時差、複委託、股息預扣稅、匯率風險。",
+      hit: { left: 39.4, top: 33.3, width: 18.8, height: 27.3 },
+      label: { left: 48.1, top: 61.3 },
+      glow: { left: 48.1, top: 45.0, width: 14, height: 20 }
+    },
+    {
+      id: "space",
+      name: "太空與電動車基地",
+      sub: "航太與電動車",
+      desc: "看看航太和電動車公司的業務，觀察同為美股的企業如何提供不同產品與服務。",
+      hit: { left: 57.2, top: 48.5, width: 14.7, height: 21.0 },
+      label: { left: 62.0, top: 70.6 },
+      glow: { left: 62.8, top: 59.5, width: 6, height: 6 }
+    },
+    {
+      id: "broad",
+      name: "大盤 ETF 貨櫃港",
+      sub: "一次買進一籃子",
+      desc: "追蹤整體市場的指數型 ETF。ETF 是在交易所買賣的基金，一檔就分散到很多公司。",
+      hit: { left: 16.9, top: 48.5, width: 16.0, height: 19.0 },
+      label: { left: 24.5, top: 69.5 },
+      glow: { left: 26.0, top: 56.5, width: 8, height: 8 }
+    },
+    {
+      id: "tech",
+      name: "指數與半導體 ETF 碼頭",
+      sub: "指數範圍比較",
+      desc: "對照 Nasdaq-100 與半導體產業指數，看看不同指數如何界定選股範圍。",
+      hit: { left: 35.0, top: 62.0, width: 12.5, height: 21.0 },
+      label: { left: 40.6, top: 85.8 },
+      glow: { left: 41.0, top: 72.5, width: 6, height: 6 }
+    },
+    {
+      id: "lev",
+      name: "槓桿 ETF 警示燈塔",
+      sub: "高風險，先看說明",
+      warn: true,
+      desc: "觀察追蹤單一股票或指數的槓桿 ETF。這些基金每日重設曝險，多日報酬可能偏離單日目標所標示的倍數。",
+      hit: { left: 82.0, top: 62.0, width: 10.0, height: 22.5 },
+      label: { left: 86.2, top: 87.0 },
+      glow: { left: 86.2, top: 66.5, width: 7, height: 8, warn: true }
+    }
+  ];
+
+  var TICKERS = [
+    {
+      id: "NVDA",
+      name: "輝達 NVIDIA",
+      zone: "chip",
+      type: "個股",
+      desc: "NVIDIA 開發圖形處理器（GPU）與加速運算平台，應用包括 AI 與電腦繪圖。",
+      rel: ["晶圓製造廠的 TSM 協助晶片代工；記憶體堆疊塔的 MU 提供 HBM。"],
+      src: "NVIDIA 公司介紹",
+      url: "https://www.nvidia.com/en-us/about-nvidia/"
+    },
+    {
+      id: "AMD",
+      name: "超微 AMD",
+      zone: "chip",
+      type: "個股",
+      desc: "CPU 負責執行程式指令，GPU 擅長同時處理大量運算。AMD 設計這兩類處理器。",
+      rel: [],
+      src: "AMD 公司介紹",
+      url: "https://www.amd.com/en/corporate.html"
+    },
+    {
+      id: "AVGO",
+      name: "博通 Broadcom",
+      zone: "chip",
+      type: "個股",
+      desc: "Broadcom 的業務包括半導體及企業基礎架構軟體，晶片應用涵蓋網路、無線通訊與儲存。",
+      rel: [],
+      src: "Broadcom 產品介紹",
+      url: "https://www.broadcom.com/"
+    },
+    {
+      id: "MRVL",
+      name: "邁威爾 Marvell",
+      zone: "chip",
+      type: "個股",
+      desc: "Marvell 設計支援資料基礎設施的晶片，應用包括資料中心與網路。",
+      rel: [],
+      src: "Marvell 公司介紹",
+      url: "https://www.marvell.com/company.html"
+    },
+    {
+      id: "TSM",
+      name: "台積電 ADR",
+      zone: "fab",
+      type: "美國存託憑證",
+      desc: "TSM 是台積電在紐約證券交易所掛牌的美國存託股份（ADS）代號，屬於其美國存託憑證（ADR）計畫。",
+      rel: ["在產業鏈傳導中，負責把晶片設計園區的設計圖製造為實體晶片。"],
+      src: "台積電股東問答",
+      url: "https://investor.tsmc.com/english/faq"
+    },
+    {
+      id: "INTC",
+      name: "英特爾 Intel",
+      zone: "fab",
+      type: "個股",
+      desc: "Intel 的業務包括半導體製造。Intel Foundry 提供晶圓製造、封裝及相關技術服務。",
+      rel: [],
+      src: "Intel Foundry",
+      url: "https://www.intel.com/content/www/us/en/foundry/overview.html"
+    },
+    {
+      id: "MU",
+      name: "美光 Micron",
+      zone: "mem",
+      type: "個股",
+      desc: "Micron 提供記憶體與儲存產品，包括 DRAM、高頻寬記憶體（HBM）與 NAND 快閃記憶體。",
+      rel: ["在產業鏈傳導中，供應高頻寬記憶體支援 AI 加速運算需求。"],
+      src: "Micron 產品介紹",
+      url: "https://www.micron.com/products/"
+    },
+    {
+      id: "SNDK",
+      name: "Sandisk",
+      zone: "mem",
+      type: "個股",
+      desc: "Sandisk 提供快閃儲存產品，例如固態硬碟（SSD）、記憶卡與隨身碟。",
+      rel: [],
+      src: "Sandisk 公司問答",
+      url: "https://www.sandisk.com/sandisk-separation-faqs"
+    },
+    {
+      id: "GOOGL",
+      name: "Alphabet A 股",
+      zone: "plat",
+      type: "個股",
+      desc: "GOOGL 是 Alphabet 的 A 類股票，股東有表決權。",
+      rel: ["GOOG 與 GOOGL 同屬 Alphabet，但股東表決權不同。"],
+      src: "Alphabet 股東問答",
+      url: "https://abc.xyz/investor/faqs-and-general-information/default.aspx"
+    },
+    {
+      id: "GOOG",
+      name: "Alphabet C 股",
+      zone: "plat",
+      type: "個股",
+      desc: "GOOG 是 Alphabet 的 C 類股票，一般不具表決權。",
+      rel: ["GOOGL 與 GOOG 同屬 Alphabet，但股東表決權不同。"],
+      src: "Alphabet 股東問答",
+      url: "https://abc.xyz/investor/faqs-and-general-information/default.aspx"
+    },
+    {
+      id: "ANT",
+      name: "Anthropic",
+      zone: "plat",
+      type: "個股",
+      desc: "Anthropic 開發 Claude 系列 AI 模型；ANT 是該公司在 Nasdaq 的股票代號。",
+      rel: [],
+      src: "Nasdaq 掛牌報導",
+      url: "https://www.nasdaq.com/newsroom/anthropic-marks-ipo-at-nasdaq"
+    },
+    {
+      id: "SPCX",
+      name: "SpaceX",
+      zone: "space",
+      type: "個股",
+      desc: "SpaceX 是航太公司，旗下業務包括火箭發射。SPCX 是其在 Nasdaq 掛牌的 A 類普通股代號。",
+      rel: [],
+      src: "Nasdaq 掛牌報導",
+      url: "https://www.nasdaq.com/newsroom/spacex-ipo-rocket-company-launches-historic-ipo"
+    },
+    {
+      id: "TSLA",
+      name: "特斯拉 Tesla",
+      zone: "space",
+      type: "個股",
+      desc: "Tesla 生產電動車與能源儲存系統，汽車及能源產品分屬不同業務。",
+      rel: [],
+      src: "Tesla 年報（SEC）",
+      url: "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+    },
+    {
+      id: "VOO",
+      name: "Vanguard S&P 500 ETF",
+      zone: "broad",
+      type: "ETF",
+      desc: "追蹤 S&P 500 指數，投資範圍是美國大型上市公司。",
+      rel: [],
+      src: "Vanguard 基金資料",
+      url: "https://institutional.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0968.pdf"
+    },
+    {
+      id: "VT",
+      name: "Vanguard Total World Stock ETF",
+      zone: "broad",
+      type: "ETF",
+      desc: "在美國掛牌，追蹤 FTSE Global All Cap Index，持股涵蓋美國及其他市場。",
+      rel: [],
+      src: "Vanguard 基金資料",
+      url: "https://advisors.vanguard.com/investments/products/vt/vanguard-total-world-stock-etf"
+    },
+    {
+      id: "QQQ",
+      name: "Invesco QQQ",
+      zone: "tech",
+      type: "ETF",
+      desc: "追蹤 Nasdaq-100 指數，涵蓋在 Nasdaq 掛牌的大型非金融企業，跨越科技及其他產業。",
+      rel: ["QQQM 也追蹤 Nasdaq-100。"],
+      src: "Invesco 基金資料",
+      url: "https://www.invesco.com/us/en/financial-products/etfs/invesco-qqq-trust-series-1.html"
+    },
+    {
+      id: "QQQM",
+      name: "Invesco NASDAQ 100 ETF",
+      zone: "tech",
+      type: "ETF",
+      desc: "QQQM 與 QQQ 是分別發行的 ETF，兩者均追蹤 Nasdaq-100 指數。",
+      rel: ["QQQ 也追蹤 Nasdaq-100。"],
+      src: "Invesco 基金資料",
+      url: "https://www.invesco.com/us/en/financial-products/etfs/invesco-nasdaq-100-etf.html"
+    },
+    {
+      id: "SOXX",
+      name: "iShares Semiconductor ETF",
+      zone: "tech",
+      type: "ETF",
+      desc: "追蹤 NYSE Semiconductor Index，投資集中於半導體產業，產業景氣變動會影響基金表現。",
+      rel: ["ETF 拆箱模式顯示其指數涵蓋晶片設計園區等半導體主題。"],
+      src: "iShares 基金資料",
+      url: "https://www.ishares.com/us/products/239705/ISHARES-PHLX-SEMICONDUCTOR-ETF"
+    },
+    {
+      id: "NVDL",
+      name: "GraniteShares 2x Long NVDA Daily ETF",
+      zone: "lev",
+      type: "槓桿 ETF",
+      desc: "以 NVIDIA 普通股單日漲跌幅的 2 倍為費用前目標。標的只有一家公司，股價下跌時損失也會放大。",
+      rel: ["NVDL 的單日目標連動 NVDA。"],
+      src: "GraniteShares 基金資料",
+      url: "https://graniteshares.com/etfs/nvdl/",
+      lev: true
+    },
+    {
+      id: "QLD",
+      name: "ProShares Ultra QQQ",
+      zone: "lev",
+      type: "槓桿 ETF",
+      desc: "以 Nasdaq-100 指數單日漲跌幅的 2 倍為費用前目標。指數下跌時損失也會放大。",
+      rel: ["QLD 與 QQQ 參考同一指數，但單日投資目標不同。"],
+      src: "ProShares 基金資料",
+      url: "https://www.proshares.com/our-etfs/leveraged-and-inverse/qld",
+      lev: true
+    }
+  ];
+
+  var CAMP = [
+    {
+      title: "交易時間與時差",
+      body: "美股一般交易時段是美東 09:30 至 16:00。換成台灣時間，冬令為 22:30 至隔日 05:00，夏令為 21:30 至隔日 04:00。",
+      src: "Nasdaq 交易日曆與時段",
+      url: "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+      action: "time"
+    },
+    {
+      title: "複委託是什麼",
+      body: "投資人透過國內證券商委託海外券商買賣美股。可交易商品、費用及委託時段依各家券商規定。",
+      src: "永豐金證券海外證券產品介紹",
+      url: "https://www.sinotrade.com.tw/inside/pages/foreign-stocks-intro/product.html"
+    },
+    {
+      title: "股息與預扣稅",
+      body: "美國來源股息支付給非美國稅務居民時，可能須預扣美國所得稅。適用方式依股息性質、個人稅務身分與租稅協定而異。",
+      src: "美國國稅局股息扣繳說明",
+      url: "https://www.irs.gov/individuals/international-taxpayers/federal-income-tax-withholding-and-reporting-on-other-kinds-of-us-source-income-paid-to-nonresident-aliens"
+    },
+    {
+      title: "匯率與風險",
+      body: "以新台幣衡量美股投資時，除了股價，還要考慮美元兌新台幣匯率。即使美元股價持平，換算後的金額仍會變動。",
+      src: "Investor.gov 國際投資說明",
+      url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/international-investing"
+    }
+  ];
+
+  var READINGS = [
+    {
+      tickers: ["NVDA"],
+      label: "輝達（NVDA）深陷多重調查與治理風暴！美財長貝森特定調黃仁勳為「外部人」，股價重挫、台廠供應鏈影響一次看｜股市話題",
+      url: "https://www.sinotrade.com.tw/richclub/hotstock/-6b039995af92d63acfa94848",
+      published: "2026-11-23"
+    },
+    {
+      tickers: ["SPCX"],
+      label: "SpaceX 曝燃料電池大單，Bloom Energy 飆 18%、台廠高力、康舒、宏致概念股同步漲停｜股市話題",
+      url: "https://www.sinotrade.com.tw/richclub/hotstock/-6b0e472ce03d63013de6ed6c",
+      published: "2026-12-01"
+    },
+    {
+      tickers: ["MU"],
+      label: "HBM 需求爆發！記憶體概念股有哪些？美光（MU）、SK 海力士如何受惠？｜美股產業",
+      url: "https://www.sinotrade.com.tw/richclub/USindustry/-6a4f568bb8eeece4f990c1b1",
+      published: "2026-07-09"
+    },
+    {
+      tickers: ["QQQ", "VOO"],
+      label: "2026大家都在買哪些美股ETF？VOO、QQQ、SMH⋯10檔熱門排行榜：費用率、規模、績效一次看",
+      url: "https://www.sinotrade.com.tw/richclub/USstock/-6abf1bcd739bb00079c3cf5a",
+      published: "2026-10-02"
+    }
+  ];
+
+  var RELATED_JUMP = {
+    GOOG: "GOOGL",
+    GOOGL: "GOOG",
+    QQQ: "QQQM",
+    QQQM: "QQQ",
+    QLD: "QQQ",
+    NVDL: "NVDA"
+  };
+
+  var MODE_META = {
+    overview: {
+      title: "全景總覽",
+      desc: "點選島上任一個產業區，在右側閱讀標的介紹、來源與關聯跳轉；或切換上方三種互動模式直接體驗。",
+      focusZones: null
+    },
+    chain: {
+      title: "產業鏈傳導",
+      desc: "亮起晶圓製造（TSM）與記憶體（MU）連向晶片設計園區（NVDA 等）的光軌，觀察上游分工關係（僅為說明，非投資建議）。",
+      focusZones: ["chip", "fab", "mem"]
+    },
+    etf: {
+      title: "ETF 拆箱",
+      desc: "從晶片設計園區與平台與 AI 應用總部匯入指數與半導體 ETF 碼頭，對照單一公司與一籃子指數（QQQ、SOXX，僅為說明，非投資建議）。",
+      focusZones: ["chip", "plat", "tech"]
+    },
+    leverage: {
+      title: "槓桿波浪試算",
+      desc: "點亮外海槓桿 ETF 警示燈塔與風險光束，在右側拉動兩天漲跌幅，實測每日重設帶來的複利耗損。",
+      focusZones: ["lev", "chip", "tech"]
+    }
+  };
+
+  var state = {
+    mode: "overview",
+    selectedZone: null,
+    visited: {},
+    season: "winter",
+    twMins: 1350,
+    waveDay1: 10,
+    waveDay2: -10,
+    reducedMotion: false,
+    rafId: 0
+  };
+
+  function must(id) {
+    var n = document.getElementById(id);
+    if (!n) throw new Error("找不到頁面元件：" + id);
+    return n;
+  }
+
+  function el(tag, attrs, text, parent) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "className") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    if (text !== undefined && text !== null) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function zoneById(id) {
+    for (var i = 0; i < ZONES.length; i++) {
+      if (ZONES[i].id === id) return ZONES[i];
+    }
+    throw new Error("未定義的島嶼：" + id);
+  }
+
+  function fmtMins(m) {
+    var wrapped = ((m % 1440) + 1440) % 1440;
+    var h = Math.floor(wrapped / 60);
+    var mm = wrapped % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+
+  function renderGlowLayer() {
+    var layer = must("glowLayer");
+    layer.textContent = "";
+    ZONES.forEach(function (z) {
+      el("div", {
+        className: "glow-spot" + (z.glow.warn ? " warn" : ""),
+        style: "left:" + z.glow.left + "%;top:" + z.glow.top + "%;width:" + z.glow.width + "%;height:" + z.glow.height + "%"
+      }, null, layer);
+    });
+  }
+
+  function renderHotspots() {
+    var layer = must("hotspotLayer");
+    var strip = must("quickStrip");
+    layer.textContent = "";
+    strip.textContent = "";
+
+    ZONES.forEach(function (z) {
+      var countText = z.id === "camp" ? CAMP.length + " 項觀念" : TICKERS.filter(function (t) { return t.zone === z.id; }).length + " 檔標的";
+      var hit = el("button", {
+        type: "button",
+        className: "island-hit" + (z.warn ? " warn" : ""),
+        "data-zone": z.id,
+        "aria-label": z.name + "，" + countText,
+        style: "left:" + z.hit.left + "%;top:" + z.hit.top + "%;width:" + z.hit.width + "%;height:" + z.hit.height + "%"
+      }, null, layer);
+
+      var lb = el("button", {
+        type: "button",
+        className: "island-label" + (z.warn ? " warn" : ""),
+        "data-label-zone": z.id,
+        "aria-label": "開啟" + z.name + "卡片",
+        style: "left:" + z.label.left + "%;top:" + z.label.top + "%"
+      }, null, layer);
+      el("span", { className: "visit-dot", "aria-hidden": "true" }, null, lb);
+      el("span", {}, z.name, lb);
+
+      var chip = el("button", {
+        type: "button",
+        className: "quick-chip",
+        "data-quick-zone": z.id
+      }, z.name, strip);
+
+      var openHandler = function () { openZone(z.id); };
+      hit.addEventListener("click", openHandler);
+      lb.addEventListener("click", openHandler);
+      chip.addEventListener("click", openHandler);
+    });
+  }
+
+  function appendSource(item, parent) {
+    var p = el("div", { className: "card-src" }, "資料來源：", parent);
+    el("a", { href: item.url, target: "_blank", rel: "noopener noreferrer" }, item.src, p);
+  }
+
+  function buildTickerCard(t, parent) {
+    var card = el("article", { className: "card", id: "card-" + t.id }, null, parent);
+    var r1 = el("div", { className: "card-row1" }, null, card);
+    el("span", { className: "card-tk" }, t.id, r1);
+    el("span", { className: "card-nm" }, t.name, r1);
+    el("span", { className: "card-tag" + (t.lev ? " lev" : "") }, t.type, r1);
+
+    var pr = el("div", { className: "card-price" }, null, card);
+    el("span", {}, "價格欄位", pr);
+    el("b", {}, "僅作示意，非即時行情", pr);
+
+    var desc = el("p", {}, null, card);
+    el("strong", {}, "是什麼：", desc);
+    desc.appendChild(document.createTextNode(t.desc));
+
+    if (t.lev) {
+      el("div", { className: "card-risk", role: "note" }, "風險提醒：" + LEV_RISK, card);
+    }
+    if (t.rel && t.rel.length) {
+      el("div", { className: "card-rel" }, "產業關聯：" + t.rel.join(" "), card);
+    }
+
+    var jumpId = RELATED_JUMP[t.id];
+    if (jumpId) {
+      var target = TICKERS.find(function (item) { return item.id === jumpId; });
+      if (target) {
+        var jumpBtn = el("button", {
+          type: "button",
+          className: "card-go" + (t.lev ? " warn-jump" : "")
+        }, "查看關聯卡 " + jumpId, card);
+        jumpBtn.addEventListener("click", function () {
+          openZone(target.zone, target.id);
+        });
+      }
+    }
+
+    var reading = READINGS.find(function (r) { return r.tickers.indexOf(t.id) > -1; });
+    if (reading) {
+      var rd = el("div", { className: "card-reading" }, "豐雲學堂延伸閱讀：", card);
+      el("a", { href: reading.url, target: "_blank", rel: "noopener noreferrer" }, reading.label + "（另開視窗）", rd);
+      el("div", { style: "margin-top:2px;color:#3F5372;font-size:11.5px" }, "發文日期 " + reading.published, rd);
+    }
+
+    appendSource(t, card);
+    if (t.lev) {
+      appendSource({
+        src: "美國證管會槓桿 ETF 投資人警示（SEC / FINRA）",
+        url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec"
+      }, card);
+    }
+    el("div", { className: "card-disc" }, DISCLAIMER, card);
+    return card;
+  }
+
+  function buildCampCard(c, parent) {
+    var card = el("article", { className: "card" }, null, parent);
+    var r1 = el("div", { className: "card-row1" }, null, card);
+    el("span", { className: "card-tk", style: "font-size:17px" }, c.title, r1);
+    el("p", {}, c.body, card);
+    appendSource(c, card);
+    if (c.action === "time") {
+      var btn = el("button", { type: "button", className: "card-go" }, "跳至底部切換開盤日夜", card);
+      btn.addEventListener("click", function () {
+        var slider = must("timeSlider");
+        slider.scrollIntoView({ behavior: state.reducedMotion ? "auto" : "smooth", block: "center" });
+        slider.focus();
+      });
+    }
+    el("div", { className: "card-disc" }, DISCLAIMER, card);
+  }
+
+  function calcWaveResult(d1, d2) {
+    var baseRaw = ((100 + d1) * (100 + d2)) / 100;
+    var levRaw = (Math.max(0, 100 + 2 * d1) * Math.max(0, 100 + 2 * d2)) / 100;
+    var baseRounded = Math.round((baseRaw + 1e-9) * 10) / 10;
+    var levRounded = Math.round((levRaw + 1e-9) * 10) / 10;
+    return {
+      base: baseRounded,
+      lev: levRounded,
+      baseStr: baseRounded.toFixed(1) + "%",
+      levStr: levRounded.toFixed(1) + "%",
+      diffStr: (levRounded - baseRounded).toFixed(1) + " 個百分點"
+    };
+  }
+
+  function buildWaveCalculator(parent) {
+    var box = el("section", { className: "wave-box", id: "waveCalculator", "aria-label": "兩天震盪波浪試算" }, null, parent);
+    el("h3", {}, "兩天震盪波浪試算（1 倍 vs 2 倍單日槓桿）", box);
+    el("p", { className: "wave-sub" }, "拉動連續兩天的標的漲跌幅，觀察每日重設在震盪盤下的淨值落差。", box);
+
+    var c1 = el("div", { className: "wave-control" }, null, box);
+    var h1 = el("div", { className: "wave-control-head" }, null, c1);
+    el("label", { "for": "waveDay1" }, "第一天標的漲跌", h1);
+    var v1 = el("span", { id: "waveDay1Val" }, (state.waveDay1 >= 0 ? "+" : "") + state.waveDay1 + "%", h1);
+    var s1 = el("input", { className: "wave-range", id: "waveDay1", type: "range", min: "-30", max: "30", step: "1", value: String(state.waveDay1) }, null, c1);
+
+    var c2 = el("div", { className: "wave-control" }, null, box);
+    var h2 = el("div", { className: "wave-control-head" }, null, c2);
+    el("label", { "for": "waveDay2" }, "第二天標的漲跌", h2);
+    var v2 = el("span", { id: "waveDay2Val" }, (state.waveDay2 >= 0 ? "+" : "") + state.waveDay2 + "%", h2);
+    var s2 = el("input", { className: "wave-range", id: "waveDay2", type: "range", min: "-30", max: "30", step: "1", value: String(state.waveDay2) }, null, c2);
+
+    var bars = el("div", { className: "wave-bars" }, null, box);
+
+    var rowBase = el("div", { className: "wave-bar-row" }, null, bars);
+    var topBase = el("div", { className: "wave-bar-top" }, null, rowBase);
+    el("span", {}, "1 倍原型標的淨值（起點 100.0%）", topBase);
+    var outBase = el("span", { id: "waveBaseOut" }, "", topBase);
+    var trackBase = el("div", { className: "wave-track" }, null, rowBase);
+    var fillBase = el("div", { className: "wave-fill base", id: "waveBaseBar" }, null, trackBase);
+
+    var rowLev = el("div", { className: "wave-bar-row" }, null, bars);
+    var topLev = el("div", { className: "wave-bar-top" }, null, rowLev);
+    el("span", {}, "2 倍單日槓桿淨值（起點 100.0%）", topLev);
+    var outLev = el("span", { id: "waveLevOut", style: "color:#C43826" }, "", topLev);
+    var trackLev = el("div", { className: "wave-track" }, null, rowLev);
+    var fillLev = el("div", { className: "wave-fill lev", id: "waveLevBar" }, null, trackLev);
+
+    var gapLine = el("div", { className: "wave-gap", id: "waveGapOut" }, "", box);
+    el("p", { className: "wave-note" }, "純數學試算，僅為說明每日重設耗損機制，非報酬預測，非投資建議（來源：SEC 與 FINRA 投資人警示，2026-12-01 整理）。", box);
+
+    function syncWave() {
+      state.waveDay1 = parseInt(s1.value, 10);
+      state.waveDay2 = parseInt(s2.value, 10);
+      v1.textContent = (state.waveDay1 >= 0 ? "+" : "") + state.waveDay1 + "%";
+      v2.textContent = (state.waveDay2 >= 0 ? "+" : "") + state.waveDay2 + "%";
+      var res = calcWaveResult(state.waveDay1, state.waveDay2);
+      outBase.textContent = res.baseStr;
+      outLev.textContent = res.levStr;
+      fillBase.style.width = Math.min(100, Math.max(4, res.base * 0.72)) + "%";
+      fillLev.style.width = Math.min(100, Math.max(4, res.lev * 0.72)) + "%";
+      gapLine.textContent = "兩天後淨值對比：1 倍為 " + res.baseStr + "，2 倍單日槓桿為 " + res.levStr + "（相差 " + res.diffStr + "）";
+    }
+
+    s1.addEventListener("input", syncWave);
+    s2.addEventListener("input", syncWave);
+    syncWave();
+  }
+
+  function updateVisitedCounter() {
+    var count = Object.keys(state.visited).length;
+    must("visitedCounter").textContent = "已探索 " + count + " / " + ZONES.length + " 個產業區";
+  }
+
+  function updateZoneVisualState() {
+    var meta = MODE_META[state.mode];
+    var focus = meta.focusZones;
+
+    document.querySelectorAll(".island-hit").forEach(function (elHit) {
+      var id = elHit.getAttribute("data-zone");
+      elHit.classList.toggle("selected", state.selectedZone === id);
+      elHit.classList.toggle("dimmed", Boolean(focus && focus.indexOf(id) === -1));
+    });
+    document.querySelectorAll(".island-label").forEach(function (elLbl) {
+      var id = elLbl.getAttribute("data-label-zone");
+      elLbl.classList.toggle("selected", state.selectedZone === id);
+      elLbl.classList.toggle("visited", Boolean(state.visited[id]));
+      elLbl.classList.toggle("dimmed", Boolean(focus && focus.indexOf(id) === -1));
+    });
+    document.querySelectorAll(".quick-chip").forEach(function (elChip) {
+      var id = elChip.getAttribute("data-quick-zone");
+      elChip.classList.toggle("selected", state.selectedZone === id);
+    });
+
+    document.querySelectorAll(".route-group").forEach(function (rg) {
+      var kind = rg.getAttribute("data-kind");
+      var isActive = state.mode === kind;
+      var isDimmed = state.mode !== "overview" && !isActive;
+      rg.classList.toggle("active", isActive);
+      rg.classList.toggle("dimmed", isDimmed);
+    });
+
+    must("ringChip").classList.toggle("show", state.mode === "chain" || state.mode === "etf");
+    must("ringPlat").classList.toggle("show", state.mode === "etf");
+    must("ringTech").classList.toggle("show", state.mode === "etf");
+    must("ringLev").classList.toggle("show", state.mode === "leverage");
+    must("sealBoatMarker").classList.toggle("show", state.mode === "chain");
+    must("etfDotChip").classList.toggle("show", state.mode === "etf");
+    must("etfDotPlat").classList.toggle("show", state.mode === "etf");
+  }
+
+  function openZone(zoneId, focusTicker) {
+    var z = zoneById(zoneId);
+    state.selectedZone = zoneId;
+    state.visited[zoneId] = true;
+    updateVisitedCounter();
+
+    var head = must("drawerHead");
+    head.classList.toggle("warn", Boolean(z.warn));
+    must("drawerTitle").textContent = z.name;
+    must("drawerDesc").textContent = z.desc;
+
+    var body = must("drawerBody");
+    body.textContent = "";
+
+    if (z.id === "lev") {
+      buildWaveCalculator(body);
+    }
+    if (z.id === "camp") {
+      CAMP.forEach(function (c) { buildCampCard(c, body); });
+    } else {
+      TICKERS.filter(function (t) { return t.zone === z.id; }).forEach(function (t) {
+        buildTickerCard(t, body);
+      });
+    }
+
+    document.body.classList.add("drawer-open");
+    var dr = must("drawer");
+    dr.setAttribute("aria-hidden", "false");
+    body.scrollTop = 0;
+
+    if (focusTicker) {
+      var targetCard = document.getElementById("card-" + focusTicker);
+      if (targetCard) {
+        body.scrollTop = Math.max(0, targetCard.offsetTop - 14);
+        targetCard.classList.add("flash");
+        setTimeout(function () { targetCard.classList.remove("flash"); }, 1500);
+      }
+    }
+    updateZoneVisualState();
+  }
+
+  function closeDrawer() {
+    document.body.classList.remove("drawer-open");
+    must("drawer").setAttribute("aria-hidden", "true");
+    state.selectedZone = null;
+    updateZoneVisualState();
+  }
+
+  function setMode(mode) {
+    if (!MODE_META[mode]) throw new Error("未知模式：" + mode);
+    state.mode = mode;
+    document.querySelectorAll(".mode-btn").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-mode") === mode ? "true" : "false");
+    });
+
+    var meta = MODE_META[mode];
+    must("modeBannerTitle").textContent = meta.title;
+    must("modeBannerDesc").textContent = meta.desc;
+
+    if (mode === "overview") {
+      closeDrawer();
+    } else if (mode === "chain") {
+      openZone("chip", "NVDA");
+    } else if (mode === "etf") {
+      openZone("tech", "SOXX");
+    } else if (mode === "leverage") {
+      openZone("lev");
+    }
+    updateZoneVisualState();
+  }
+
+  function computeSession(twMins, season) {
+    var offset = season === "winter" ? 780 : 720;
+    var etMins = ((twMins - offset) % 1440 + 1440) % 1440;
+    var label = "非交易時段";
+    var marketState = "closed";
+    if (etMins >= 240 && etMins < 570) {
+      label = "盤前交易";
+      marketState = "extended";
+    } else if (etMins >= 570 && etMins < 960) {
+      label = "盤中開盤";
+      marketState = "open";
+    } else if (etMins >= 960 && etMins < 1200) {
+      label = "盤後交易";
+      marketState = "extended";
+    }
+    return {
+      twText: fmtMins(twMins),
+      etText: fmtMins(etMins) + (season === "winter" ? "（EST）" : "（EDT）"),
+      label: label,
+      marketState: marketState
+    };
+  }
+
+  function syncTimeUI() {
+    var info = computeSession(state.twMins, state.season);
+    must("twClockText").textContent = info.twText;
+    must("etClockText").textContent = info.etText;
+    var pill = must("sessionPill");
+    pill.textContent = info.label;
+    pill.setAttribute("data-state", info.marketState);
+    must("stage").setAttribute("data-market-state", info.marketState);
+
+    must("btnWinter").setAttribute("aria-pressed", state.season === "winter" ? "true" : "false");
+    must("btnSummer").setAttribute("aria-pressed", state.season === "summer" ? "true" : "false");
+    must("timeSlider").value = String(state.twMins);
+
+    must("timeDesc").textContent = (state.season === "winter"
+      ? "冬令一般交易時段為台灣時間 22:30 至隔日 05:00（美東 09:30 至 16:00）。"
+      : "夏令一般交易時段為台灣時間 21:30 至隔日 04:00（美東 09:30 至 16:00）。")
+      + "資料來源：Nasdaq Trading Schedule，2026-12-01 查詢；未計入美國假日休市與提前收盤。";
+  }
+
+  function startPathAnimation() {
+    var memPath = must("pathMemChip");
+    var chipPath = must("pathChipTech");
+    var platPath = must("pathPlatTech");
+    var boat = must("sealBoatMarker");
+    var dotChip = must("etfDotChip");
+    var dotPlat = must("etfDotPlat");
+
+    var memLen = memPath.getTotalLength();
+    var chipLen = chipPath.getTotalLength();
+    var platLen = platPath.getTotalLength();
+    var t0 = performance.now();
+
+    function tick(now) {
+      if (state.reducedMotion) {
+        var pm = memPath.getPointAtLength(memLen * 0.45);
+        boat.setAttribute("transform", "translate(" + pm.x.toFixed(1) + "," + pm.y.toFixed(1) + ")");
+        var pc = chipPath.getPointAtLength(chipLen * 0.55);
+        dotChip.setAttribute("cx", pc.x.toFixed(1));
+        dotChip.setAttribute("cy", pc.y.toFixed(1));
+        var pp = platPath.getPointAtLength(platLen * 0.55);
+        dotPlat.setAttribute("cx", pp.x.toFixed(1));
+        dotPlat.setAttribute("cy", pp.y.toFixed(1));
+        state.rafId = 0;
+        return;
+      }
+
+      var prog = ((now - t0) % 4200) / 4200;
+      var p1 = memPath.getPointAtLength(memLen * prog);
+      boat.setAttribute("transform", "translate(" + p1.x.toFixed(1) + "," + p1.y.toFixed(1) + ")");
+
+      var p2 = chipPath.getPointAtLength(chipLen * prog);
+      dotChip.setAttribute("cx", p2.x.toFixed(1));
+      dotChip.setAttribute("cy", p2.y.toFixed(1));
+
+      var p3 = platPath.getPointAtLength(platLen * ((prog + 0.25) % 1));
+      dotPlat.setAttribute("cx", p3.x.toFixed(1));
+      dotPlat.setAttribute("cy", p3.y.toFixed(1));
+
+      state.rafId = window.requestAnimationFrame(tick);
+    }
+
+    if (state.rafId) window.cancelAnimationFrame(state.rafId);
+    state.rafId = window.requestAnimationFrame(tick);
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".mode-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setMode(btn.getAttribute("data-mode"));
+      });
+    });
+
+    must("toggleMotion").addEventListener("click", function () {
+      state.reducedMotion = !state.reducedMotion;
+      this.setAttribute("aria-pressed", state.reducedMotion ? "true" : "false");
+      document.body.classList.toggle("reduced-motion", state.reducedMotion);
+      startPathAnimation();
+    });
+
+    must("drawerClose").addEventListener("click", closeDrawer);
+    must("scrim").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    must("btnWinter").addEventListener("click", function () {
+      state.season = "winter";
+      syncTimeUI();
+    });
+    must("btnSummer").addEventListener("click", function () {
+      state.season = "summer";
+      syncTimeUI();
+    });
+    must("timeSlider").addEventListener("input", function () {
+      state.twMins = parseInt(this.value, 10);
+      syncTimeUI();
+    });
+    document.querySelectorAll(".preset-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var val = parseInt(btn.getAttribute("data-preset"), 10);
+        if (val === 1290) state.season = "summer";
+        if (val === 1350) state.season = "winter";
+        state.twMins = val;
+        syncTimeUI();
+      });
+    });
+  }
+
+  function showError(err) {
+    var box = document.createElement("div");
+    box.className = "err";
+    box.setAttribute("role", "alert");
+    box.textContent = "頁面載入失敗：" + (err && err.message ? err.message : String(err)) + "。請重新整理或改用最新版 Edge、Chrome 開啟。";
+    document.body.insertBefore(box, document.body.firstChild);
+  }
+
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      state.reducedMotion = true;
+      must("toggleMotion").setAttribute("aria-pressed", "true");
+      document.body.classList.add("reduced-motion");
+    }
+    renderGlowLayer();
+    renderHotspots();
+    bindEvents();
+    syncTimeUI();
+    updateVisitedCounter();
+    updateZoneVisualState();
+    startPathAnimation();
+  } catch (err) {
+    showError(err);
+  }
+})();
+</script>
+<script>
+(function () {
+  var sc = document.querySelector(".stage-scroll");
+  if (!sc) { return; }
+  window.addEventListener("load", function () {
+    if (sc.scrollWidth > sc.clientWidth) { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; }
+  });
+})();
+</script>
+</body>
+</html>
