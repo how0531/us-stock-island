@@ -735,6 +735,115 @@ button:focus-visible,[tabindex]:focus-visible,a:focus-visible,input:focus-visibl
   }
 }
 
+/* v3：白話版標的卡、下單按鈕、延伸閱讀 */
+.card .card-one{
+  margin:8px 0 6px;
+  font-size:15.5px;
+  line-height:1.5;
+  font-weight:800;
+  color:var(--navy);
+}
+.card-unv{
+  margin:6px 0;
+  padding:5px 9px;
+  border-radius:6px;
+  border:1px dashed var(--steel);
+  font-size:12px;
+  color:var(--steel);
+}
+.card-terms{
+  margin:8px 0;
+  padding:8px 10px;
+  border-radius:8px;
+  background:var(--ice);
+}
+.card-terms h4,.card-reading h4{
+  margin:0 0 4px;
+  font-size:12.5px;
+  color:var(--steel);
+}
+.card-terms dl{
+  margin:0;
+}
+.card-terms dt{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--navy);
+}
+.card-terms dd{
+  margin:0 0 5px;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--navy);
+}
+.card-order{
+  margin-top:10px;
+}
+.card-order .ns-btn{
+  width:100%;
+  min-height:44px;
+  box-sizing:border-box;
+  font-size:14px;
+}
+.card .ns-btn.ghost{
+  background:var(--white);
+  color:var(--navy);
+  border:2px solid var(--gold);
+}
+.card .ns-btn.ghost:hover{
+  background:var(--gold-soft);
+}
+.card-order-note{
+  display:block;
+  margin-top:5px;
+  font-size:11.5px;
+  line-height:1.5;
+  color:var(--steel);
+}
+.card-reading ul,.zone-reading ul,.card-src ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.card-reading li,.zone-reading li{
+  margin:0 0 6px;
+  overflow-wrap:anywhere;
+}
+.rc-date{
+  margin-top:1px;
+  font-size:11.5px;
+  color:var(--steel);
+}
+.rc-note{
+  margin-top:4px;
+  font-size:11px;
+  line-height:1.5;
+  color:var(--steel);
+}
+.card-src li{
+  margin:2px 0;
+  overflow-wrap:anywhere;
+}
+.zone-reading{
+  margin:0 0 11px;
+  padding:13px 14px;
+  border-radius:12px;
+  background:var(--white);
+  border:1px solid rgba(171,188,207,0.75);
+  border-top:3px solid var(--gold);
+  font-size:13px;
+  line-height:1.55;
+}
+.zone-reading h3{
+  margin:0 0 8px;
+  font-size:15px;
+  color:var(--navy);
+}
+.zone-reading a{
+  color:var(--steel);
+  text-underline-offset:2px;
+}
+
 /* 右側浮動質感卡片抽屜 */
 .scrim{
   position:fixed;
@@ -1603,32 +1712,30 @@ body.reduced-motion .wave-fill{
     }
   ];
 
-  var READINGS = [
-    {
-      tickers: ["NVDA"],
-      label: "輝達（NVDA）深陷多重調查與治理風暴！美財長貝森特定調黃仁勳為「外部人」，股價重挫、台廠供應鏈影響一次看｜股市話題",
-      url: "https://www.sinotrade.com.tw/richclub/hotstock/-6b039995af92d63acfa94848",
-      published: "2026-11-23"
-    },
-    {
-      tickers: ["SPCX"],
-      label: "SpaceX 曝燃料電池大單，Bloom Energy 飆 18%、台廠高力、康舒、宏致概念股同步漲停｜股市話題",
-      url: "https://www.sinotrade.com.tw/richclub/hotstock/-6b0e472ce03d63013de6ed6c",
-      published: "2026-12-01"
-    },
-    {
-      tickers: ["MU"],
-      label: "HBM 需求爆發！記憶體概念股有哪些？美光（MU）、SK 海力士如何受惠？｜美股產業",
-      url: "https://www.sinotrade.com.tw/richclub/USindustry/-6a4f568bb8eeece4f990c1b1",
-      published: "2026-07-09"
-    },
-    {
-      tickers: ["QQQ", "VOO"],
-      label: "2026大家都在買哪些美股ETF？VOO、QQQ、SMH⋯10檔熱門排行榜：費用率、規模、績效一次看",
-      url: "https://www.sinotrade.com.tw/richclub/USstock/-6abf1bcd739bb00079c3cf5a",
-      published: "2026-10-02"
-    }
-  ];
+  // 白話版文案與豐雲學堂延伸閱讀：建置時由 _v3_patch.py 從 JSON 注入
+  var COPY_V2 = {"zones": {"chip": "這裡的公司負責「畫晶片設計圖」，例如 AI 運算晶片。它們多數不自己蓋工廠，生產交給晶圓代工廠。先懂這區，才知道 AI 用的晶片從哪裡來。", "fab": "把設計圖真正做成晶片的工廠區。設計公司畫好圖，還要靠製造端把晶片生產出來，這一區讓你看懂設計和製造怎麼分工。", "mem": "AI 伺服器除了運算晶片，也需要大量記憶體來暫放和保存資料。這一區介紹記憶體與快閃儲存公司，並說明各種記憶體的差別。", "plat": "把 AI 和網路服務直接交到使用者手上的公司，例如搜尋、影音與 AI 助理。這區也說明同一家公司為什麼會有兩種股票代號。", "camp": "第一次碰美股，先在這裡弄懂基本規則：美股交易時間和台灣的時差、複委託怎麼下單、股息預扣稅與匯率風險，再去逛其他區。", "space": "這一區放的是火箭、衛星上網與電動車公司。它們賣的是交通工具、電池與太空服務，和晶片區的公司很不一樣，可以對照不同商業模式。", "broad": "ETF 是在交易所買賣的基金，一檔就裝進很多家公司的股票，像一個綜合便當。這區的 ETF 追蹤整體市場，幫你看懂「整個市場」的樣子。", "tech": "這裡的 ETF 只挑特定範圍的公司，例如在 Nasdaq 掛牌的大型公司，或只挑半導體公司。比較它們的選股規則，就知道持股為何不同。", "lev": "槓桿 ETF 追求的是標的「單日」漲跌的 2 倍，而且每天重新計算一次。持有超過一天，累積結果會偏離 2 倍，下跌時損失也會放大，接觸前務必先看懂規則。"}, "tickers": {"NVDA": {"one_liner": "設計 AI 運算晶片的公司，晶片交給外部工廠生產", "desc": "NVIDIA 設計 GPU（擅長同時大量計算的晶片）與配套軟體。GPU 早年用在電腦遊戲繪圖，現在主要用來訓練和執行 AI。依公司年報，各大雲端業者、AI 模型公司與企業都使用它的運算平台。", "role": "屬晶片設計區：自己設計晶片，晶圓製造、封裝與測試都委託外部晶圓代工廠與供應商。", "note": "這是單一公司股票，漲跌只反映一家公司；槓桿 ETF 警示燈塔的 NVDL 就是以它為標的的槓桿 ETF。", "terms": [{"term": "GPU", "explain": "圖形處理器，能同時處理大量運算，常用來跑 AI。"}, {"term": "無晶圓廠（Fabless）", "explain": "只設計晶片、不自己蓋工廠生產的經營模式。"}], "sources": [{"src": "NVIDIA 公司介紹", "url": "https://www.nvidia.com/en-us/about-nvidia/"}, {"src": "NVIDIA 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"}], "unverified": []}, "AMD": {"one_liner": "設計電腦處理器（CPU）和繪圖與 AI 晶片（GPU）的公司", "desc": "AMD 設計 CPU（電腦的主要處理器，負責執行程式）與 GPU，也做 FPGA。產品用在資料中心伺服器、個人電腦、遊戲機與嵌入式設備。晶片生產委託台積電等外部晶圓代工廠。", "role": "和 NVIDIA 同屬晶片設計區，CPU、GPU 都做，生產交給外部晶圓代工廠。", "note": "這是單一公司股票，風險集中在一家公司，和一次分散到多家公司的 ETF 不同。", "terms": [{"term": "CPU", "explain": "中央處理器，電腦的總指揮，負責執行程式指令。"}, {"term": "FPGA", "explain": "買回去之後還能重新設定功能的晶片。"}], "sources": [{"src": "AMD 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm"}], "unverified": []}, "AVGO": {"one_liner": "替大客戶客製 AI 晶片，也賣網路晶片和企業軟體", "desc": "Broadcom（股票代號 AVGO）有兩大業務。一是半導體：網路連線、無線通訊晶片，以及替客戶客製的 AI 加速晶片（XPU）。二是企業用的基礎架構軟體，例如私有雲、大型主機與資安軟體。", "role": "晶片設計區中偏「客製化」的一員：依客戶需求設計專用 AI 晶片與網路晶片。", "note": "公司同時有晶片與軟體兩種業務，看財報時要把兩邊的營運狀況分開理解。", "terms": [{"term": "XPU", "explain": "替特定客戶量身設計的 AI 運算晶片統稱。"}, {"term": "大型主機", "explain": "銀行、航空公司等機構用來處理大量交易的大型電腦。"}], "sources": [{"src": "Broadcom 官網", "url": "https://www.broadcom.com/"}, {"src": "Broadcom 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm"}], "unverified": []}, "MRVL": {"one_liner": "設計資料中心傳資料用的晶片，讓伺服器互相連得快", "desc": "Marvell 設計資料基礎設施晶片，負責資料的傳輸、儲存與網路連線，用在資料中心到網路邊緣設備。它也替客戶設計客製化晶片，並提供光電傳輸產品。晶片生產外包給晶圓代工廠。", "role": "晶片設計區中專做連線與客製晶片的一員，自己不設工廠，產品主要用於資料中心。", "note": "依公司年報，營收集中在資料中心市場與少數大客戶，大客戶訂單增減會直接影響營收。", "terms": [{"term": "光電產品", "explain": "用光訊號傳資料的元件，適合高速、長距離傳輸。"}], "sources": [{"src": "Marvell 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm"}], "unverified": []}, "TSM": {"one_liner": "台積電在美國紐約證交所掛牌的存託憑證，和台股 2330 是同一家公司", "desc": "TSM 是台積電的美國存託憑證（ADR），1997 年在紐約證券交易所掛牌。台積電普通股在台灣證券交易所交易，代號 2330。TSM 不是另一家公司，而是讓投資人在美股市場交易台積電。", "role": "晶圓製造廠區代表：只替客戶生產晶片，不推出自有品牌晶片的晶圓代工廠。", "note": "依台積電官網說明，TSM 的股利須先預扣中華民國所得稅；交易時間依美股時段。", "terms": [{"term": "ADR（美國存託憑證）", "explain": "把外國公司股票包裝成憑證，在美國交易所掛牌交易。台積電官方文件稱為 ADS。"}, {"term": "晶圓代工", "explain": "替別家公司的晶片設計代為生產的模式。"}], "sources": [{"src": "台積電股東問答", "url": "https://investor.tsmc.com/english/faq"}, {"src": "台積電公司簡介", "url": "https://www.tsmc.com/english/aboutTSMC"}], "unverified": []}, "INTC": {"one_liner": "自己設計電腦處理器，也開放工廠接外部晶片代工訂單", "desc": "Intel 設計 CPU 等處理器，用在個人電腦與資料中心。旗下 Intel Foundry 負責製造，除了生產自家晶片，也對外提供晶圓製造、先進封裝與測試服務。", "role": "放在晶圓製造廠區：同時有設計與製造，也對外接受晶片代工訂單。", "note": "年報把產品部門與代工部門分開揭露；年報也說明，目前代工產能幾乎都用於自家產品，外部客戶仍少。", "terms": [{"term": "先進封裝", "explain": "把多顆晶片組合封裝成一個整體的技術。"}], "sources": [{"src": "Intel Foundry", "url": "https://www.intel.com/content/www/us/en/foundry/overview.html"}, {"src": "Intel 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"}], "unverified": []}, "MU": {"one_liner": "生產記憶體的公司，像電腦存放資料的工作桌和倉庫", "desc": "Micron 生產記憶體與儲存產品：DRAM（運算時暫放資料，斷電就清空）、HBM（疊高的高速記憶體），以及 NAND 快閃記憶體與固態硬碟。產品用在資料中心、個人電腦、手機與汽車等設備。", "role": "記憶體區成員：旗下 HBM 專為 AI 這類需要大量搬運資料的應用設計。", "note": "公司年報提到業務具景氣循環性，記憶體供需變化會影響營運，和一般消費公司節奏不同。", "terms": [{"term": "HBM", "explain": "把多層 DRAM 疊起來的高速記憶體，適合 AI。"}, {"term": "NAND", "explain": "斷電後資料仍會保留的快閃記憶體，用於 SSD。"}], "sources": [{"src": "Micron 產品介紹", "url": "https://www.micron.com/products/"}, {"src": "Micron 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"}], "unverified": []}, "SNDK": {"one_liner": "做固態硬碟、記憶卡和隨身碟的快閃記憶體公司", "desc": "Sandisk 專做 NAND 快閃儲存，產品包括固態硬碟（SSD）、記憶卡、隨身碟，以及賣給其他廠商的晶片與晶圓。2025 年 2 月從 Western Digital 分拆，獨立在 Nasdaq 掛牌。", "role": "記憶體區中專攻「長期存資料」的一員，客戶從雲端資料中心到一般消費者。", "note": "2025 年才分拆成獨立上市公司，以獨立公司身分公布的財報期數較少。", "terms": [{"term": "SSD", "explain": "用快閃記憶體做的硬碟，沒有機械零件、讀寫快。"}], "sources": [{"src": "Sandisk 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/sndk-20260703.htm"}], "unverified": []}, "GOOGL": {"one_liner": "Google 母公司 Alphabet 的 A 股，每股 1 票表決權", "desc": "Alphabet 是 Google 的母公司，業務包括搜尋、YouTube、Android、Chrome、Google 地圖與 Google Cloud 雲端服務。GOOGL 是它的 A 類股，每股有 1 票表決權，在 Nasdaq 交易。", "role": "平台區成員：直接面對使用者與企業，把服務做進搜尋、影音與雲端。", "note": "依 Alphabet 年報，A 股與 C 股（GOOG）除表決權外，股利等其他股東權利相同；另有不在交易所掛牌的 B 股，每股 10 票。", "terms": [{"term": "表決權", "explain": "股東在股東會投票決定公司重大事項的權利。"}], "sources": [{"src": "Alphabet 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"}], "unverified": []}, "GOOG": {"one_liner": "同一家 Google 母公司的 C 股，沒有表決權", "desc": "GOOG 是 Alphabet 的 C 類股，和 GOOGL 屬於同一家公司，一樣在 Nasdaq 交易。依 Alphabet 年報，C 股除法律規定的情形外沒有表決權，股利等其他股東權利和 A 股相同。", "role": "和 GOOGL 一起放在平台區，用來說明同一家公司可以發行不同類別的股票。", "note": "GOOG 與 GOOGL 是兩個代號、分開交易，兩者價格不一定相同，下單前要確認代號。", "terms": [{"term": "股票類別", "explain": "同一公司發行的不同股票，投票等權利有差異。"}], "sources": [{"src": "Alphabet 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"}], "unverified": []}, "ANT": {"one_liner": "開發 AI 助理 Claude 的公司", "desc": "Anthropic 開發 AI 模型 Claude，並推出寫程式用的 Claude Code 等產品，也透過 Amazon、Google、Microsoft 的雲端平台提供模型。公司 2021 年由七位共同創辦人成立，2026 年 11 月 19 日在 Nasdaq 掛牌，代號 ANT。", "role": "平台區的 AI 模型公司：開發 AI 模型，再透過自家產品和雲端平台交給使用者。", "note": "公司登記為公益公司，須兼顧股東利益與公益使命；2026 年 11 月才掛牌，公開交易紀錄有限。", "terms": [{"term": "AI 模型", "explain": "用大量資料訓練、能理解並產生文字與程式碼的程式。"}, {"term": "公益公司", "explain": "法律上須兼顧股東利益與公益目的的公司型態。"}], "sources": [{"src": "Nasdaq Trader 掛牌公告（2026-11）", "url": "https://nasdaqtrader.com/TraderNews.aspx?id=DTN2026-28"}, {"src": "Anthropic 公開說明書 S-1/A（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"}, {"src": "Anthropic 公司介紹", "url": "https://www.anthropic.com/company"}], "unverified": []}, "SPCX": {"one_liner": "發射火箭、經營 Starlink 衛星上網，也有 AI 事業的太空公司", "desc": "SpaceX 由 Elon Musk 於 2002 年創立，分成太空（火箭發射）、連網（Starlink 衛星網路）與 AI 三大部門。2026 年 2 月收購 AI 公司 xAI，6 月 12 日在 Nasdaq 掛牌，代號 SPCX。", "role": "太空與電動車基地成員：提供發射與衛星上網服務，商業模式和晶片公司不同。", "note": "2026 年 6 月才掛牌，公開交易紀錄短；除了 Nasdaq，也同時在 Nasdaq Texas 掛牌。", "terms": [{"term": "衛星網路", "explain": "用繞地球的衛星傳送網路訊號，偏遠地區也能上網。"}], "sources": [{"src": "Nasdaq Trader 掛牌公告（2026-06）", "url": "https://nasdaqtrader.com/TraderNews.aspx?id=DTN2026-8"}, {"src": "SpaceX 公開說明書 S-1/A（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026040364/spaceexplorationtechnologib.htm"}], "unverified": []}, "TSLA": {"one_liner": "賣電動車，也賣家用與電網用大型電池的公司", "desc": "Tesla 有兩大業務：一是設計、製造與銷售電動車，加上充電、維修、保險等服務。二是能源產品，例如家用儲能電池 Powerwall，以及給企業和電力公司用的大型儲能系統 Megapack。", "role": "太空與電動車基地成員：賣車和電池等實體產品，可以和晶片公司對照。", "note": "年報把汽車與能源分成兩個部門揭露，汽車部門收入也包含出售法規積分。", "terms": [{"term": "儲能系統", "explain": "把電先存起來、需要時再放出來的電池設備。"}, {"term": "法規積分", "explain": "車廠符合環保法規取得、可賣給其他車廠的額度。"}], "sources": [{"src": "Tesla 年報 10-K（SEC）", "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"}], "unverified": []}, "VOO": {"one_liner": "一檔買進美國 500 家大型公司的 ETF", "desc": "VOO 由 Vanguard 發行，追蹤 S&P 500 指數。這個指數挑選美國各主要產業的 500 家大型公司，是常見的美國股市指標。基金採完全複製，買進指數裡的全部股票，每季配息。", "role": "大盤 ETF 貨櫃港成員：不挑單一產業，一檔涵蓋美國大型公司。", "note": "依基金資料，S&P 500 以美國大型公司為主，中小型公司的比重很低。", "terms": [{"term": "指數", "explain": "依固定規則挑出一群股票，用來代表市場的數字。"}, {"term": "完全複製", "explain": "照指數成分把股票全部買齊的追蹤方式。"}], "sources": [{"src": "Vanguard VOO 基金資料（2026-09-30）", "url": "https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0968.pdf"}], "unverified": []}, "VT": {"one_liner": "一檔分散投資全球大、中、小型公司股票的 ETF", "desc": "VT 由 Vanguard 發行，追蹤 FTSE Global All Cap Index，涵蓋全球大、中、小型公司，橫跨美國、其他已開發市場與新興市場。基金用抽樣法追蹤，不買齊指數全部股票。", "role": "大盤 ETF 貨櫃港成員：範圍比 VOO 更廣，除了美國也包含其他國家市場。", "note": "持股包含美國以外的市場，除了美元匯率，也會受各國貨幣與當地市場變動影響。", "terms": [{"term": "新興市場", "explain": "經濟仍在快速發展中的國家股市。"}, {"term": "抽樣法", "explain": "挑有代表性的股票來追蹤指數，不全部買齊。"}], "sources": [{"src": "Vanguard VT 基金資料（2026-09-30）", "url": "https://fund-docs.vanguard.com/F3141.pdf"}], "unverified": []}, "QQQ": {"one_liner": "一檔買進 Nasdaq 上 100 家大型非金融公司的 ETF", "desc": "QQQ 由 Invesco 發行，追蹤 Nasdaq-100 指數。這個指數挑選在 Nasdaq 交易、規模最大的 100 家非金融公司，銀行、保險等金融業不在選股範圍內。", "role": "指數與半導體 ETF 碼頭成員：只挑 Nasdaq 掛牌公司，選股範圍和 S&P 500 不同。", "note": "基金公司提醒，集中投資在特定產業（例如科技）的風險比分散投資更高。", "terms": [{"term": "非金融公司", "explain": "排除銀行、保險等金融業之外的公司。"}, {"term": "成分股", "explain": "被選進指數裡的股票。"}], "sources": [{"src": "Invesco QQQ 基金資料", "url": "https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=QQQ"}], "unverified": ["原稿「含美國與外國企業，涵蓋科技、消費服務、醫療等產業」：本次開啟的 Invesco 頁面未載明，已從內文刪除。"]}, "QQQM": {"one_liner": "和 QQQ 追蹤同一個指數、費用率較低的另一檔 ETF", "desc": "QQQM 也由 Invesco 發行，同樣追蹤 Nasdaq-100 指數。它和 QQQ 是兩檔分開發行的基金，最具體的差別是費用率：依 Invesco 官網（2026-12-02 查詢），QQQ 為 0.18%，QQQM 為 0.15%。", "role": "和 QQQ 放在同一個指數與半導體 ETF 碼頭，說明同一個指數可以有不只一檔 ETF 追蹤。", "note": "費用率會調整，以上為 2026-12-02 查詢的 Invesco 資料；下單前要確認代號與最新公開說明書。", "terms": [{"term": "費用率", "explain": "基金每年從資產中扣除的管理與營運費用比例。"}, {"term": "公開說明書", "explain": "基金揭露投資規則、費用與風險的正式文件。"}], "sources": [{"src": "Invesco QQQ 與 QQQM 說明", "url": "https://www.invesco.com/us/en/insights/case-study-innovation-growth-qqq-qqqm.html"}], "unverified": ["原稿「規定至少九成資產投資於指數成分股」：本次開啟的 Invesco 頁面未載明，已從內文刪除，需以 QQQM 公開說明書確認。"]}, "SOXX": {"one_liner": "一檔買進一籃子美國半導體公司的 ETF", "desc": "SOXX 由貝萊德旗下的 iShares 發行，追蹤 NYSE Semiconductor Index。這是由半導體公司組成的美國股票指數，範圍涵蓋半導體產業鏈，包括晶片公司與半導體設備公司。", "role": "指數與半導體 ETF 碼頭的產業型 ETF：只投資半導體一個產業，和跨產業的 QQQ 形成對照。", "note": "只投資單一產業，持股檔數也比大盤 ETF 少，產業變化會更直接反映在淨值上。", "terms": [{"term": "半導體設備", "explain": "工廠生產晶片時使用的機台。"}, {"term": "淨值", "explain": "基金持有資產扣掉負債後，每單位的價值。"}], "sources": [{"src": "iShares 基金資料", "url": "https://www.ishares.com/us/products/239705/ISHARES-PHLX-SEMICONDUCTOR-ETF"}], "unverified": []}, "NVDL": {"one_liner": "每天追求 NVIDIA 單日漲跌 2 倍的槓桿 ETF", "desc": "NVDL 由 GraniteShares 發行，目標是 NVDA「當天」漲跌的 2 倍（未扣費用），每天重新計算。假設 NVDA 先漲 10% 再跌 10%，兩天合計跌 1%；NVDL 是先漲 20% 再跌 20%，合計跌 4%，不是 2%。", "role": "槓桿 ETF 警示燈塔成員：唯一標的是晶片設計區的 NVDA，放大它的單日漲跌。", "note": "標的只有一家公司，NVDA 單日下跌時，NVDL 的損失約放大為 2 倍；基金公司明言持有超過一天，不應預期得到 NVDA 累積報酬的 2 倍，且單日內就有損失全部本金的風險。", "terms": [{"term": "槓桿 ETF", "explain": "用衍生性合約放大標的單日漲跌倍數的 ETF。"}, {"term": "交換合約", "explain": "和金融機構約定互換漲跌損益的合約。"}], "sources": [{"src": "GraniteShares 基金資料", "url": "https://graniteshares.com/etfs/nvdl/"}], "unverified": []}, "QLD": {"one_liner": "每天追求 Nasdaq-100 單日漲跌 2 倍的槓桿 ETF", "desc": "QLD 由 ProShares 發行，目標是 Nasdaq-100 指數「當天」漲跌的 2 倍（未扣費用），每天重新計算。假設指數先漲 10% 再跌 10%，兩天合計跌 1%；QLD 是先漲 20% 再跌 20%，合計跌 4%。", "role": "槓桿 ETF 警示燈塔成員：和 QQQ 參考同一個指數，但把單日漲跌放大 2 倍。", "note": "指數單日下跌時，QLD 的損失約放大為 2 倍。基金公司說明，持有超過一天，報酬會高於或低於 2 倍；波動越大、持有越久，偏離越明顯。", "terms": [{"term": "每日重設", "explain": "每天收盤後重新調整部位，讓隔天仍以 2 倍為目標。"}, {"term": "曝險", "explain": "實際承受漲跌影響的投資部位大小。"}], "sources": [{"src": "ProShares 基金資料", "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/qld"}], "unverified": []}}};
+  var RC_ARTICLES = [{"text": "美股開盤休市與台灣時間對照", "url": "https://www.sinotrade.com.tw/richclub/calendar/2026%E7%BE%8E%E8%82%A1%E6%8A%95%E8%B3%87%E8%A1%8C%E4%BA%8B%E6%9B%86-%E7%BE%8E%E8%82%A1%E4%BC%91%E5%B8%82%E6%99%82%E9%96%93-%E7%BE%8E%E8%82%A1%E9%96%8B%E7%9B%A4%E6%99%82%E9%96%93-%E5%90%AB%E7%BE%8E%E8%82%A1%E6%9C%9F%E8%B2%A8--%E9%82%A3%E6%96%AF%E9%81%94%E5%85%8B23%E5%B0%8F%E6%99%82%E4%BA%A4%E6%98%93%E6%96%B0%E5%88%B6-%E5%8F%B0%E7%81%A3%E6%99%82%E9%96%93-%E7%BE%8E%E8%82%A1%E5%A4%8F%E4%BB%A4%E5%86%AC%E4%BB%A4%E6%99%82%E9%96%93%E4%BA%A4%E6%98%93%E5%B0%8D%E7%85%A7%E8%A1%A8-692d3cd05253d041f315711a", "date": "發文日期 2026-12-01", "zone": "camp"}, {"text": "複委託與海外券商比較", "url": "https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1%E6%80%8E%E9%BA%BC%E8%B2%B7-%E6%96%B0%E6%89%8B%E5%85%A5%E9%96%80%E6%8C%87%E5%8D%97-%E8%A4%87%E5%A7%94%E8%A8%97%E8%88%87%E6%B5%B7%E5%A4%96%E5%88%B8%E5%95%86%E6%AF%94%E8%BC%83-%E7%BE%8E%E8%82%A1%E5%84%AA%E5%8B%A2%E4%B8%80%E6%AC%A1%E6%95%B4%E7%90%86-66d96e2b67cdf973aca074ef", "date": "發文日期 2026-09-01", "zone": "camp"}, {"text": "美股股息預扣稅與節稅", "url": "https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1%E5%85%A5%E9%96%80-%E6%8A%95%E8%B3%87%E7%BE%8E%E8%82%A1%E8%A6%81%E7%B9%B3%E7%A8%85%E5%97%8E-%E9%A0%98%E8%82%A1%E6%81%AF%E8%A6%81%E7%B9%B330-%E9%85%8D%E6%81%AF%E9%A0%90%E6%89%A3%E7%A8%85-%E5%A6%82%E4%BD%95%E7%AF%80%E7%A8%85-%E6%87%B6%E4%BA%BA%E5%8C%85%E4%B8%80%E6%AC%A1%E7%9C%8B%E6%87%82-63f07f330d69561f40873c62", "date": "發文日期 2026-08-04", "zone": "camp"}, {"text": "複委託交割幣別說明", "url": "https://www.sinotrade.com.tw/richclub/aiinvestTool/%E8%A4%87%E5%A7%94%E8%A8%97%E8%B2%B7%E7%BE%8E%E8%82%A1%E4%BA%A4%E5%89%B2%E5%B9%A3%E5%88%A5%E8%A6%81%E7%94%A8%E8%87%BA%E5%B9%A3%E9%82%84%E6%98%AF%E5%A4%96%E5%B9%A3--658be2c4787a0f17bc8ca07e", "date": "發文日期 2026-06-08", "zone": "camp"}, {"text": "台幣換美金線上換匯教學", "url": "https://www.sinotrade.com.tw/richclub/USstock/%E7%B7%9A%E4%B8%8A%E6%8F%9B%E5%8C%AF%E6%95%99%E5%AD%B8-%E6%8F%9B%E5%8C%AF%E5%84%AA%E6%83%A0%E5%8E%BB%E5%93%AA%E6%89%BE-%E5%A6%82%E4%BD%95%E7%94%A8APP%E7%B7%9A%E4%B8%8A%E5%B0%87%E5%8F%B0%E5%B9%A3%E5%AD%98%E6%AC%BE%E6%8F%9B%E7%BE%8E%E9%87%91--630ec8827082965ac4f17a95", "date": "發文日期 2024-10-09", "zone": "camp"}, {"text": "美股 ETF 新手入門", "url": "https://www.sinotrade.com.tw/richclub/aiinvest/%E6%96%B0%E6%89%8B%E6%80%8E%E9%BA%BC%E8%B2%B7%E7%BE%8E%E8%82%A1ETF--VT-VOO-VTI%E7%82%BA%E7%AF%84%E4%BE%8B--%E6%95%99%E4%BD%A0%E6%89%BE%E7%BE%8E%E8%82%A1%E7%89%88%E7%9A%84%E5%8F%B0%E7%81%A350%E6%8C%87%E6%95%B8--61822cfa90d69d244448a0ee", "date": "發文日期 2026-07-27", "zone": "broad"}, {"text": "台灣掛牌美股 ETF 與 VOO 比較", "url": "https://www.sinotrade.com.tw/richclub/aiinvest/%E7%BE%8E%E8%82%A1ETF%E6%80%8E%E9%BA%BC%E9%81%B8-00757-00662-00646-%E7%86%B1%E9%96%80%E5%AD%98%E8%82%A1ETF%E8%88%87-QQQ-VOO-%E5%B7%AE%E7%95%B0%E4%B8%80%E6%AC%A1%E7%9C%8B%E6%87%82--69265bfa70acc6429cd43cf1", "date": "發文日期 2026-06-30", "zone": "broad"}, {"text": "台美股槓桿 ETF 特性與風險", "url": "https://www.sinotrade.com.tw/richclub/primary/00631L%E6%AD%A32%E5%B0%87%E5%88%86%E5%89%B2%E5%80%BC%E5%BE%97%E8%B2%B7%E8%B3%A3%E5%97%8E-QLD--TQQQ%E6%80%8E%E9%BA%BC%E6%8C%91-%E5%8F%B0%E8%82%A1-%E7%BE%8E%E8%82%A1%E6%A7%93%E6%A1%BFETF%E4%B8%8D%E8%B8%A9%E9%9B%B7%E6%8C%91%E9%81%B8%E6%8C%87%E5%8D%97--69324eb4711f0c41e5caaa5a", "date": "發文日期 2026-07-02", "zone": "lev"}, {"text": "ADR 定義、換算與折溢價", "url": "https://www.sinotrade.com.tw/richclub/hotstock/%E5%8F%B0%E7%A9%8D%E9%9B%BBADR%E6%80%8E%E9%BA%BC%E6%8F%9B%E7%AE%97-ADR%E6%98%AF%E4%BB%80%E9%BA%BC-%E5%BE%9ESK%E6%B5%B7%E5%8A%9B%E5%A3%AB%E8%B5%B4%E7%BE%8E%E7%99%BC%E8%A1%8C%E7%9C%8B%E6%87%82%E6%8A%98%E6%BA%A2%E5%83%B9%E8%88%87%E5%8F%B0%E7%81%A3%E4%B8%8A%E5%B8%82ADR%E6%B8%85%E5%96%AE-65ee65f65c389e5cf0a92cc1", "date": "發文日期 2026-08-10", "zone": "fab"}, {"text": "半導體 IC 設計與 IP 產業鏈", "url": "https://www.sinotrade.com.tw/richclub/industry/%E5%8D%8A%E5%B0%8E%E9%AB%94%E7%94%A2%E6%A5%AD%E9%8F%88%E6%8F%AD%E7%A7%98-IC%E8%A8%AD%E8%A8%88%E8%88%87IP%E7%9A%84%E5%85%B1%E7%94%9F%E9%97%9C%E4%BF%82-%E7%94%A2%E6%A5%AD%E5%9C%B0%E5%9C%96-67b2b33a3bb07a280837a078", "date": "發文日期 2025-11-06", "zone": "chip"}, {"text": "HBM 與記憶體產業介紹", "url": "https://www.sinotrade.com.tw/richclub/USindustry/HBM-%E9%9C%80%E6%B1%82%E7%88%86%E7%99%BC-%E8%A8%98%E6%86%B6%E9%AB%94%E6%A6%82%E5%BF%B5%E8%82%A1%E6%9C%89%E5%93%AA%E4%BA%9B-%E7%BE%8E%E5%85%89-MU--SK-%E6%B5%B7%E5%8A%9B%E5%A3%AB%E5%A6%82%E4%BD%95%E5%8F%97%E6%83%A0--%E7%BE%8E%E8%82%A1%E7%94%A2%E6%A5%AD-6a4f568bb8eeece4f990c1b1", "date": "發文日期 2026-10-13", "zone": "chip"}, {"text": "GOOG 與 GOOGL 股權類別差異", "url": "https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1GOOG-%E5%B7%B4%E8%8F%B2%E7%89%B9%E9%80%80%E4%BC%91%E5%89%8D%E9%87%8D%E6%8A%BC%E5%AE%83-Google%E8%82%A1%E7%A5%A8%E6%80%8E%E9%BA%BC%E8%B2%B7%E8%B3%A3-Google%E8%B2%A1%E5%A0%B1-Google%E9%85%8D%E6%81%AF-GOOG%E5%92%8CGOOGL%E6%9C%89%E4%BB%80%E9%BA%BC%E5%88%86%E5%88%A5--NASDAQ%E4%BA%A4%E6%98%93%E6%89%80%E8%B3%87%E8%A8%8A%E7%B5%B1%E6%95%B4--66711d397a57b05b5c8bf788", "date": "發文日期 2026-10-29", "zone": "plat"}, {"text": "NVIDIA 公司與產品介紹", "url": "https://www.sinotrade.com.tw/richclub/USstock/NVDA%E7%BE%8E%E8%82%A1-%E8%BC%9D%E9%81%94%E8%B2%A1%E5%A0%B1%E7%99%BB%E9%A0%82%E5%8E%9F%E5%9B%A0-Q3%E8%B2%A1%E5%A0%B1%E9%87%8D%E9%BB%9E%E6%95%B4%E7%90%86-NVDA%E6%98%AF%E4%BB%80%E9%BA%BC-Nvidia%E8%BC%9D%E9%81%94%E5%B8%82%E5%80%BC%E8%B6%85%E9%81%8E5%E5%85%86%E7%BE%8E%E5%85%83-%E8%BC%9D%E9%81%94%E8%82%A1%E7%A5%A8%E6%80%8E%E9%BA%BC%E8%B2%B7%E8%B3%A3--NASDAQ%E4%BA%A4%E6%98%93%E6%89%80%E8%B3%87%E8%A8%8A%E7%B5%B1%E6%95%B4--666147aeb8e4e319e4086d5c", "date": "發文日期 2026-12-01", "ticker": "NVDA"}, {"text": "AMD 公司業務與財報整理", "url": "https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1AMD-%E8%B6%85%E5%BE%AE%E5%8D%8A%E5%B0%8E%E9%AB%94-AMD%E6%98%AF%E5%81%9A%E4%BB%80%E9%BA%BC%E7%9A%84-AMD%E7%AC%AC%E4%B8%89%E5%AD%A3%E8%B2%A1%E5%A0%B1%E4%BA%AE%E7%9C%BC-%E9%85%8D%E6%81%AF%E8%88%87%E6%A5%AD%E5%8B%99%E5%B8%83%E5%B1%80%E4%B8%80%E6%AC%A1%E6%95%B4%E7%90%86--69840196bf03804b057718f1", "date": "發文日期 2026-11-06", "ticker": "AMD"}, {"text": "博通公司業務與財報配息", "url": "https://www.sinotrade.com.tw/richclub/USstock/AVGO%E5%8D%9A%E9%80%9A-%E5%8D%9A%E9%80%9A-AVGO-%E6%98%AF%E4%BB%80%E9%BA%BC%E5%85%AC%E5%8F%B8-%E5%8D%9A%E9%80%9A%E6%9C%80%E6%96%B0%E8%B2%A1%E5%A0%B1-%E9%85%8D%E6%81%AF%E4%B8%80%E6%AC%A1%E7%9C%8B-%E5%8D%9A%E9%80%9A%E6%9C%83%E4%B8%8D%E6%9C%83%E6%88%90%E7%82%BA%E4%B8%8B%E4%B8%80%E5%80%8BNVIDIA--66a74ddd8a27622f1cfb3cd3", "date": "發文日期 2026-09-10", "ticker": "AVGO"}, {"text": "Marvell 業務與 AI 晶片定位", "url": "https://www.sinotrade.com.tw/richclub/StockWiki/%E9%82%81%E5%A8%81%E7%88%BE-MRVL-%E5%81%9A%E4%BB%80%E9%BA%BC-%E5%B0%88%E6%94%BBAI%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83%E7%9A%84%E9%80%A3%E6%8E%A5%E5%B1%A4%E8%88%87%E5%AE%A2%E8%A3%BD%E5%8C%96%E6%99%B6%E7%89%87-%E4%BD%B5%E8%B3%BCLumentum%E5%BE%8C%E7%89%88%E5%9C%96%E5%86%8D%E6%93%B4%E5%BC%B5-%E7%BE%8E%E8%82%A1%E8%A7%80%E5%AF%9F-6a1f8000f94dd7bf7782b7c4", "date": "發文日期 2026-11-12", "ticker": "MRVL"}, {"text": "台積電 ADR 換算與折溢價", "url": "https://www.sinotrade.com.tw/richclub/hotstock/%E5%8F%B0%E7%A9%8D%E9%9B%BBADR%E6%80%8E%E9%BA%BC%E6%8F%9B%E7%AE%97-ADR%E6%98%AF%E4%BB%80%E9%BA%BC-%E5%BE%9ESK%E6%B5%B7%E5%8A%9B%E5%A3%AB%E8%B5%B4%E7%BE%8E%E7%99%BC%E8%A1%8C%E7%9C%8B%E6%87%82%E6%8A%98%E6%BA%A2%E5%83%B9%E8%88%87%E5%8F%B0%E7%81%A3%E4%B8%8A%E5%B8%82ADR%E6%B8%85%E5%96%AE-65ee65f65c389e5cf0a92cc1", "date": "發文日期 2026-08-10", "ticker": "TSM"}, {"text": "Intel EMIB 先進封裝技術", "url": "https://www.sinotrade.com.tw/richclub/industry/EMIB%E6%98%AF%E4%BB%80%E9%BA%BC-Intel-EMIB%E5%92%8CCoWoS%E5%B7%AE%E5%9C%A8%E5%93%AA-EMIB%E6%A6%82%E5%BF%B5%E8%82%A1-%E4%BE%9B%E6%87%89%E9%8F%88%E4%B8%80%E6%AC%A1%E7%9C%8B-692d4ed9711f0c41e5aa9f72", "date": "發文日期 2026-10-30", "ticker": "INTC"}, {"text": "美光公司與記憶體業務介紹", "url": "https://www.sinotrade.com.tw/richclub/StockWiki/%E7%BE%8E%E5%85%89Micron%E5%81%9A%E4%BB%80%E9%BA%BC-3%E5%9B%A0%E7%B4%A0%E8%AE%93%E5%AE%83%E6%88%90AI%E6%99%82%E4%BB%A3%E8%A8%98%E6%86%B6%E9%AB%94%E9%BE%8D%E9%A0%AD-%E8%A8%98%E6%86%B6%E9%AB%94%E6%A6%82%E5%BF%B5%E8%82%A1%E8%AA%B0%E6%9C%89%E6%9C%9B%E5%8F%97%E6%83%A0--%E7%94%A2%E6%A5%AD%E7%86%B1%E8%A9%B1-68c28841931c287885324865", "date": "發文日期 2026-08-21", "ticker": "MU"}, {"text": "SanDisk 業務與 HBF 技術介紹", "url": "https://www.sinotrade.com.tw/richclub/StockWiki/SanDisk-SNDK-%E5%81%9A%E4%BB%80%E9%BA%BC-%E8%82%A1%E7%A5%A8%E5%B0%87%E5%88%86%E5%89%B21%E8%82%A1%E6%8B%868%E8%82%A1-%E5%BE%9E-HBF-%E6%8A%80%E8%A1%93%E5%88%B0%E6%9C%80%E6%96%B0%E8%B2%A1%E5%A0%B1-%E7%9C%8B%E6%87%82%E9%80%99%E6%AA%94-AI-%E8%A8%98%E6%86%B6%E9%AB%94%E8%82%A1-%E7%BE%8E%E8%82%A1%E8%A7%80%E5%AF%9F-%E7%BE%8E%E8%82%A1%E5%80%8B%E8%82%A1-69771b2969e5022612baf16c", "date": "發文日期 2026-11-09", "ticker": "SNDK"}, {"text": "Alphabet 公司與股權類別介紹", "url": "https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1GOOG-%E5%B7%B4%E8%8F%B2%E7%89%B9%E9%80%80%E4%BC%91%E5%89%8D%E9%87%8D%E6%8A%BC%E5%AE%83-Google%E8%82%A1%E7%A5%A8%E6%80%8E%E9%BA%BC%E8%B2%B7%E8%B3%A3-Google%E8%B2%A1%E5%A0%B1-Google%E9%85%8D%E6%81%AF-GOOG%E5%92%8CGOOGL%E6%9C%89%E4%BB%80%E9%BA%BC%E5%88%86%E5%88%A5--NASDAQ%E4%BA%A4%E6%98%93%E6%89%80%E8%B3%87%E8%A8%8A%E7%B5%B1%E6%95%B4--66711d397a57b05b5c8bf788", "date": "發文日期 2026-10-29", "ticker": "GOOGL"}, {"text": "Alphabet 公司與股權類別介紹", "url": "https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1GOOG-%E5%B7%B4%E8%8F%B2%E7%89%B9%E9%80%80%E4%BC%91%E5%89%8D%E9%87%8D%E6%8A%BC%E5%AE%83-Google%E8%82%A1%E7%A5%A8%E6%80%8E%E9%BA%BC%E8%B2%B7%E8%B3%A3-Google%E8%B2%A1%E5%A0%B1-Google%E9%85%8D%E6%81%AF-GOOG%E5%92%8CGOOGL%E6%9C%89%E4%BB%80%E9%BA%BC%E5%88%86%E5%88%A5--NASDAQ%E4%BA%A4%E6%98%93%E6%89%80%E8%B3%87%E8%A8%8A%E7%B5%B1%E6%95%B4--66711d397a57b05b5c8bf788", "date": "發文日期 2026-10-29", "ticker": "GOOG"}, {"text": "低軌衛星產業鏈與 SpaceX 介紹", "url": "https://www.sinotrade.com.tw/richclub/USindustry/%E4%BD%8E%E8%BB%8C%E8%A1%9B%E6%98%9F%E6%A6%82%E5%BF%B5%E8%82%A1%E6%9C%89%E5%93%AA%E4%BA%9B-%E5%A4%AA%E7%A9%BA%E9%80%A3%E7%B6%B2%E4%BE%9B%E6%87%89%E9%8F%88%E8%A9%B2%E6%80%8E%E9%BA%BC%E7%9C%8B--%E7%BE%8E%E8%82%A1%E7%94%A2%E6%A5%AD-6a2bc7352ab9a0d134d1b6f7", "date": "發文日期 2026-12-01", "ticker": "SPCX"}, {"text": "特斯拉公司業務與財報整理", "url": "https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1TSLA%E5%B8%82%E5%80%BC%E7%A0%B4%E5%85%86-%E7%89%B9%E6%96%AF%E6%8B%89%E8%82%A1%E7%A5%A8%E6%80%8E%E9%BA%BC%E8%B2%B7%E8%B3%A3-%E7%89%B9%E6%96%AF%E6%8B%89%E8%B2%A1%E5%A0%B1-ETF-%E6%A6%82%E5%BF%B5%E8%82%A1%E8%B3%87%E6%96%99%E7%B8%BD%E6%95%B4%E7%90%86-NASDAQ%E4%BA%A4%E6%98%93%E6%89%80%E8%B3%87%E8%A8%8A%E7%B5%B1%E6%95%B4--668e4a2bdbb0fd0cf44b2eb9", "date": "發文日期 2026-10-27", "ticker": "TSLA"}, {"text": "SPY、VOO、IVV 比較", "url": "https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1%E5%B8%82%E5%80%BC%E5%9E%8BETF%E6%80%8E%E9%BA%BC%E8%B2%B7-%E4%B8%96%E7%95%8C%E6%9C%80%E5%A4%A7%E7%BE%8E%E8%82%A1-ETF-%E5%BC%B7%E5%9C%A8%E5%93%AA-SPY-VOO-IVV%E6%80%8E%E9%BA%BC%E9%81%B8-%E5%AE%8C%E6%95%B4%E5%88%86%E6%9E%90%E7%BE%8E%E5%9C%8B%E5%89%8D500%E5%A4%A7ETF--6305d7d5730fde4ef4d64f89", "date": "發文日期 2026-08-10", "ticker": "VOO"}, {"text": "VT 全球型 ETF 介紹與比較", "url": "https://www.sinotrade.com.tw/richclub/USstock/VT-ETF%E6%80%8E%E9%BA%BC%E8%B2%B7-VT%E6%98%AF%E4%BB%80%E9%BA%BC-VT%E9%85%8D%E6%81%AF-%E6%88%90%E5%88%86%E8%82%A1-%E5%A0%B1%E9%85%AC%E7%8E%87-%E4%B8%80%E6%96%87%E6%87%82%E5%85%A8%E7%90%83%E5%9E%8BETF-VT%E8%88%87IOO-ACWI%E6%AF%94%E8%BC%83-62f318473bbc8a15949140b5", "date": "發文日期 2026-08-10", "ticker": "VT"}, {"text": "QQQ 成分股、配息與費用", "url": "https://www.sinotrade.com.tw/richclub/USstock/QQQ-ETF%E6%80%8E%E9%BA%BC%E8%B2%B7-QQQ%E6%98%AF%E4%BB%80%E9%BA%BC-%E6%84%9B%E7%A7%91%E6%8A%80%E8%82%A1%E7%9A%84%E4%BD%A0%E4%B8%80%E5%AE%9A%E8%A6%81%E7%9C%8B-%E6%88%90%E5%88%86%E8%82%A1-%E9%85%8D%E6%81%AF-%E8%B2%BB%E7%94%A8-%E6%88%90%E9%95%B7%E6%80%A7--645465dbb8fca14a84f2bdbf", "date": "發文日期 2026-10-01", "ticker": "QQQ"}, {"text": "QQQ 與 QQQM 差異比較", "url": "https://www.sinotrade.com.tw/richclub/USstock/-QQQM-%E5%80%BC%E5%BE%97%E8%B2%B7%E5%97%8E--QQQ-vs--QQQM-%E8%B2%BB%E7%94%A8%E7%8E%87%E8%88%87%E5%B7%AE%E7%95%B0%E8%A7%A3%E6%9E%90-%E5%8A%A0%E7%A2%BC%E7%9C%8B-QQQM-0050-VOO-%E9%85%8D%E7%BD%AE%E6%AF%94%E4%BE%8B-6af56bc032285726355e6d7a", "date": "發文日期 2026-11-19", "ticker": "QQQM"}, {"text": "美股科技與半導體 ETF 比較", "url": "https://www.sinotrade.com.tw/richclub/USstock/2026%E7%BE%8E%E8%82%A1%E7%A7%91%E6%8A%80%E8%82%A1-%E5%8D%8A%E5%B0%8E%E9%AB%94ETF%E6%87%B6%E4%BA%BA%E5%8C%85-QQQ-SMH-DRAM-00891%E7%AD%8911%E6%AA%94%E5%AE%8C%E6%95%B4%E6%AF%94%E8%BC%83-%E5%A4%A7%E6%88%B6%E6%8A%95%E8%A4%87%E5%A7%94%E8%A8%97%E4%B9%9F%E5%8F%AF%E4%BB%A5%E8%B2%B7-6a7bbe50eeaefc0b3dbb0e15", "date": "發文日期 2026-11-19", "ticker": "SOXX"}, {"text": "QLD、TQQQ 與正 2 ETF 比較", "url": "https://www.sinotrade.com.tw/richclub/primary/00631L%E6%AD%A32%E5%B0%87%E5%88%86%E5%89%B2%E5%80%BC%E5%BE%97%E8%B2%B7%E8%B3%A3%E5%97%8E-QLD--TQQQ%E6%80%8E%E9%BA%BC%E6%8C%91-%E5%8F%B0%E8%82%A1-%E7%BE%8E%E8%82%A1%E6%A7%93%E6%A1%BFETF%E4%B8%8D%E8%B8%A9%E9%9B%B7%E6%8C%91%E9%81%B8%E6%8C%87%E5%8D%97--69324eb4711f0c41e5caaa5a", "date": "發文日期 2026-07-02", "ticker": "QLD"}];
+  var ORDER_BASE = "https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=";
+  var ORDER_TAIL = "&mkt=US&utm_source=us-stock-island&utm_medium=web&utm_campaign=industry-island";
+  var ORDER_NOTE = "手機點擊會開啟大戶投 App 的複委託個股頁；電腦會開啟大戶投 App 介紹頁。僅為說明，非投資建議。";
+  var RC_NOTE = "豐雲學堂文章為永豐金證券投資教育內容，僅供參考，非投資建議。";
+
+  ZONES.forEach(function (z) {
+    if (!COPY_V2.zones[z.id]) throw new Error("COPY_V2 缺少區域說明：" + z.id);
+    z.desc = COPY_V2.zones[z.id];
+  });
+  TICKERS.forEach(function (t) {
+    var c = COPY_V2.tickers[t.id];
+    if (!c) throw new Error("COPY_V2 缺少代號：" + t.id);
+    t.oneLiner = c.one_liner;
+    t.desc = c.desc;
+    t.role = c.role;
+    t.note = c.note;
+    t.terms = c.terms;
+    t.sources = c.sources;
+    t.unverified = c.unverified;
+  });
+
 
   var RELATED_JUMP = {
     GOOG: "GOOGL",
@@ -1772,13 +1879,23 @@ body.reduced-motion .wave-fill{
     el("span", {}, "價格欄位", pr);
     el("b", {}, "僅作示意，非即時行情", pr);
 
-    var desc = el("p", {}, null, card);
-    el("strong", {}, "是什麼：", desc);
-    desc.appendChild(document.createTextNode(t.desc));
-
-    if (t.lev) {
-      el("div", { className: "card-risk", role: "note" }, "風險提醒：" + LEV_RISK, card);
+    el("p", { className: "card-one" }, t.oneLiner, card);
+    labeledPara("是什麼：", t.desc, card);
+    labeledPara("在產業裡的位置：", t.role, card);
+    labeledPara("要注意：", t.note, card);
+    if (t.unverified && t.unverified.length) {
+      el("div", { className: "card-unv" }, "未驗證：" + t.unverified.join("；"), card);
     }
+    if (t.terms && t.terms.length) {
+      var tb = el("div", { className: "card-terms" }, null, card);
+      el("h4", {}, "名詞小辭典", tb);
+      var dl = el("dl", {}, null, tb);
+      t.terms.forEach(function (x) {
+        el("dt", {}, x.term, dl);
+        el("dd", {}, x.explain, dl);
+      });
+    }
+
     if (t.rel && t.rel.length) {
       el("div", { className: "card-rel" }, "產業關聯：" + t.rel.join(" "), card);
     }
@@ -1797,22 +1914,66 @@ body.reduced-motion .wave-fill{
       }
     }
 
-    var reading = READINGS.find(function (r) { return r.tickers.indexOf(t.id) > -1; });
-    if (reading) {
-      var rd = el("div", { className: "card-reading" }, "豐雲學堂延伸閱讀：", card);
-      el("a", { href: reading.url, target: "_blank", rel: "noopener noreferrer" }, reading.label + "（另開視窗）", rd);
-      el("div", { style: "margin-top:2px;color:#3F5372;font-size:11.5px" }, "發文日期 " + reading.published, rd);
+    if (t.lev) {
+      el("div", { className: "card-risk", role: "note" }, "風險提醒：" + LEV_RISK, card);
+    }
+    var ob = el("div", { className: "card-order" }, null, card);
+    el("a", {
+      className: "ns-btn " + (t.lev ? "ghost" : "primary"),
+      href: ORDER_BASE + encodeURIComponent(t.id) + ORDER_TAIL,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      "data-order": t.id
+    }, "到大戶投下單 " + t.id, ob);
+    el("span", { className: "card-order-note" }, ORDER_NOTE, ob);
+
+    var reads = RC_ARTICLES.filter(function (a) { return a.ticker === t.id; });
+    if (reads.length) {
+      var rd = el("div", { className: "card-reading" }, null, card);
+      el("h4", {}, "豐雲學堂延伸閱讀", rd);
+      appendReadingList(reads, rd);
     }
 
-    appendSource(t, card);
+    var sb = el("div", { className: "card-src" }, "資料來源：", card);
+    var sl = el("ul", {}, null, sb);
+    var srcList = t.sources.slice();
     if (t.lev) {
-      appendSource({
+      srcList.push({
         src: "美國證管會槓桿 ETF 投資人警示（SEC / FINRA）",
         url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec"
-      }, card);
+      });
     }
+    srcList.forEach(function (x) {
+      var li = el("li", {}, null, sl);
+      el("a", { href: x.url, target: "_blank", rel: "noopener noreferrer" }, x.src, li);
+    });
     el("div", { className: "card-disc" }, DISCLAIMER, card);
     return card;
+  }
+
+  function labeledPara(label, text, parent) {
+    var p = el("p", {}, null, parent);
+    el("strong", {}, label, p);
+    p.appendChild(document.createTextNode(text));
+    return p;
+  }
+
+  function appendReadingList(items, parent) {
+    var ul = el("ul", {}, null, parent);
+    items.forEach(function (a) {
+      var li = el("li", {}, null, ul);
+      el("a", { href: a.url, target: "_blank", rel: "noopener noreferrer", "data-rc": "1" }, a.text + "（另開視窗）", li);
+      el("div", { className: "rc-date" }, a.date, li);
+    });
+    el("div", { className: "rc-note" }, RC_NOTE, parent);
+  }
+
+  function buildZoneReading(zoneId, parent) {
+    var items = RC_ARTICLES.filter(function (a) { return a.zone === zoneId; });
+    if (!items.length) return;
+    var box = el("section", { className: "zone-reading", id: "zoneReading" }, null, parent);
+    el("h3", {}, "豐雲學堂延伸閱讀", box);
+    appendReadingList(items, box);
   }
 
   function buildCampCard(c, parent) {
@@ -1966,6 +2127,7 @@ body.reduced-motion .wave-fill{
         buildTickerCard(t, body);
       });
     }
+    buildZoneReading(z.id, body);
     buildNextStep(z.id, body);
 
     document.body.classList.add("drawer-open");
