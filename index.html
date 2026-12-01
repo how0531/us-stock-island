@@ -1,246 +1,1546 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172439">
-  <title>美股聖誕市集｜永豐金證券</title>
-  <meta name="description" content="逛四座雪夜市集攤位，了解美股交易時間、股票、ETF 與交割成本，再用虛構資料練習填寫一筆限價委託。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23172439'/%3E%3Cpath d='m20 4 3 10 10 1-8 7 3 11-8-6-8 6 3-11-8-7 10-1z' fill='%23DAA360'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="christmas-village.webp">
-  <style>
-    :root{color-scheme:light;--ink:#172439;--steel:#3f5372;--wine:#88343b;--paper:#fcf7eb;--cream:#fffaf0;--gold:#daa360;--line:#cebfa3;--serif:"Baskervville","Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Source Sans 3","PingFang TC","Microsoft JhengHei",sans-serif}
-    *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 var(--sans)}
-    [hidden]{display:none!important}
-    button,input,select{font:inherit}button{color:inherit;cursor:pointer}a{color:var(--wine);text-underline-offset:.2em}
-    :is(button,a,input,select):focus-visible{outline:3px solid #326998;outline-offset:3px}
-    #marketApp :is(h1,h2,h3,p,figure),#visitDialog :is(h2,h3,p){margin:0}
-    #marketApp :is(h1,h2,h3),#visitDialog :is(h2,h3){font-family:var(--serif);line-height:1.22}
-    .wrap{width:min(1360px,100%);margin:auto;padding-inline:clamp(14px,3vw,48px)}
-    .ribbon{height:5px;background:repeating-linear-gradient(115deg,#8a3439 0 15px,#f5e5c7 15px 24px,#405653 24px 36px,#f5e5c7 36px 48px)}
-    .mast{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:.07em}
-    .brand svg{width:27px;height:36px;flex:none;color:var(--wine)}
-    .brand small{border-left:1px solid var(--line);margin-left:6px;padding-left:14px;color:var(--steel);font-size:13px;letter-spacing:.04em}
-    .modes{display:flex;flex-wrap:wrap;gap:3px}.mode,.text-btn{min-height:44px;background:none;border:0;font-weight:700}
-    .mode{border-bottom:2px solid transparent;padding:7px 15px}.mode[aria-pressed=true]{color:var(--wine);border-color:var(--wine)}.mode:hover{background:#f3e9d6}
-    .market{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.55fr);align-items:stretch;overflow:hidden;margin-block:20px 0;border-radius:12px;background:var(--ink);box-shadow:0 2px 4px #17243914}
-    .intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#fff8e9;padding:clamp(23px,3vw,52px);background:radial-gradient(ellipse at 0 0,#334157 0,transparent 69%),#172439}
-    .intro h1{font-size:clamp(36px,3.9vw,67px);letter-spacing:.02em;text-wrap:balance}
-    .intro .ask{max-width:21em;margin-top:17px!important;color:#e7e9e6;font-size:clamp(16px,1.25vw,19px);line-height:1.7}
-    .intro .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:25px}
-    .cta,.secondary,.card-action{min-height:46px;padding:9px 16px;border-radius:5px;text-align:center;font-weight:750}
-    .cta{background:#f0ca96;color:var(--ink);border:1px solid #f0ca96}.cta:hover{background:#ffe0ae}
-    .secondary{background:transparent;color:#fffaf0;border:1px solid #abbccf}.secondary:hover{background:#334157}
-    .intro .simulation-note{margin-top:12px!important;font-size:13px;color:#d6dfe9}
-    .display{min-width:0;align-self:stretch;background:#fffbf2}
-    #mapPanel{height:100%;display:grid;align-content:center;background:#202d3d}
-    .landscape{position:relative;width:100%;aspect-ratio:1.5}
-    .landscape>.art{display:block;width:100%;height:100%;object-fit:cover}
-    .pin{position:absolute;left:var(--px);top:var(--py);transform:translate(-50%,-50%);min-width:44px;min-height:46px;padding:0;display:grid;place-content:center;background:transparent;border:0;touch-action:manipulation}
-    .pin span{display:block;border:1px solid #fae8c3;color:#fff8eb;background:#792f37f5;box-shadow:0 2px 8px #17243978;border-radius:2em;padding:4px 10px;white-space:nowrap;font-weight:750;font-size:clamp(13px,1.15vw,17px)}
-    .pin:hover span,.pin:focus-visible span{background:#172439;box-shadow:0 0 0 2px #daa360}
-    .market-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--steel)}
-    .market-foot .text-btn{color:var(--wine);text-align:left;padding:0 3px;text-decoration:underline;text-underline-offset:.22em}
-    .panel{padding:clamp(20px,3.5vw,50px);height:100%;display:flex;flex-direction:column;justify-content:center}
-    .panel h2{color:var(--wine);font-size:clamp(25px,2.6vw,39px);margin-bottom:15px!important}
-    .listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-    .listing{display:flex;gap:10px;align-items:center;text-align:left;padding:9px;background:#f8efdf;border:1px solid #d4c5a9;border-radius:5px}
-    .listing:hover{border-color:var(--wine)}.thumb{display:block;flex:none;width:clamp(38px,5vw,75px);aspect-ratio:1;overflow:hidden;border-radius:3px}
-    .crop{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y);transform:scale(var(--zoom));transform-origin:var(--x) var(--y)}
-    .listing b,.listing small{display:block}.listing b{font-family:var(--serif);font-size:17px;line-height:1.35}.listing small{color:var(--steel);font-size:13px;line-height:1.45}
-    .clocks{display:flex;flex-wrap:wrap;gap:12px 30px;margin-block:4px 18px}.clocks time,.clocks b{display:block}.clocks time{font-size:clamp(21px,2.3vw,32px);font-variant-numeric:tabular-nums}
-    #timePanel .text-btn{align-self:start;padding-inline:0;color:var(--wine);text-decoration:underline}
-    .fineprint{padding-block:21px 28px;color:var(--steel);font-size:13px}.fineprint p+p{margin-top:5px!important}
-    #visitDialog{width:min(850px,calc(100% - 30px));max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:0;border:1px solid #ad9271;border-radius:12px;background:var(--cream);color:var(--ink);box-shadow:0 18px 75px #101a2c65}
-    #visitDialog::backdrop{background:#111d30bd}body:has(dialog[open]){overflow:hidden}
-    .postcard{display:grid;grid-template-columns:39% minmax(0,1fr);position:relative}
-    .picture{position:relative;overflow:hidden;min-height:320px}.picture .crop{position:absolute;inset:0}
-    .card-copy{padding:35px 27px 24px}.step{color:var(--steel);font-size:13px;font-weight:750}.card-copy h2{font-size:clamp(25px,3vw,39px);color:var(--wine);margin:5px 38px 15px 0!important}
-    .card-copy h3{font-size:20px;margin:4px 0 10px!important}.card-copy p+p{margin-top:10px!important}
-    .card-copy .source-note{font-size:13px;color:var(--steel);margin-top:12px!important}
-    .source{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-    .close{position:absolute;z-index:1;top:7px;right:7px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-size:23px;line-height:1}
-    .card-action{background:var(--paper);border:1px solid #b9a586;color:var(--ink)}
-    .turn{background:var(--wine);color:#fff;border-color:var(--wine);margin-top:12px}
-    .card-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid var(--line)}
-    .card-nav .text-btn{color:var(--steel)}.card-nav [data-open-practice]{background:var(--wine);border-color:var(--wine);color:#fff}
-    @media(prefers-reduced-motion:no-preference){#visitDialog[open]{animation:arrive .22s ease-out}.card-face:not([hidden]){animation:arrive .17s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
-    @media(max-width:960px) and (min-width:761px){.market{grid-template-columns:minmax(230px,.68fr) 1.3fr}.intro .actions{margin-top:17px}.panel{padding:18px}.listing{display:block}.thumb{display:none}}
-    @media(max-width:760px){.mast{padding-block:8px}.brand small{display:none}.mode{padding:5px 9px;font-size:14px}.market{display:flex;flex-direction:column;margin-top:13px;border-radius:8px}.intro{padding:18px 20px}.intro h1{font-size:33px}.intro .ask{max-width:40em;margin-top:6px!important;font-size:15px;line-height:1.55}.intro .actions{margin-top:12px}.cta,.secondary{padding:7px 12px;min-height:44px}.intro .simulation-note{margin-top:6px!important}.market-foot{padding:8px 0;gap:5px;flex-wrap:wrap}.fineprint{padding-top:14px}.panel{min-height:225px}.postcard{display:block}.picture{height:clamp(88px,21dvh,165px);min-height:0}.card-copy{padding:14px 19px}.card-copy h2{margin:4px 0 10px!important}.card-nav{padding:8px 11px}}
-    @media(max-width:480px){.wrap{padding-inline:10px}.brand{gap:4px;font-size:15px}.brand svg{width:20px;height:28px}.modes{gap:0}.pin span{font-size:12px;padding:3px 7px}.pin{min-height:44px}.listings{grid-template-columns:1fr}.thumb{width:44px}.listing{padding:5px 8px}.market-foot{font-size:13px}.market-foot .text-btn{margin-inline-start:auto}.panel{padding:18px}.intro .actions{gap:7px}}
-  </style>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>美股介紹模擬島</title>
+<style>
+:root{
+  --navy:#172439; --red:#C43826; --gold:#DAA360; --steel:#3F5372;
+  --bluegrey:#ABBCCF; --ice:#E4E9F4; --white:#FFFFFF; --pine:#2F4A42;
+  --navy-deep:#111B2C;
+  --radius:12px;
+  --font:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--navy);color:var(--ice);overflow-x:hidden}
+a{color:var(--gold)}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* 頂部 */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:12px 20px 14px;background:linear-gradient(180deg,var(--navy-deep),var(--navy));border-bottom:1px solid var(--steel)}
+.garland{position:absolute;left:0;right:0;bottom:-10px;height:14px;pointer-events:none}
+.brand{display:flex;flex-direction:column;line-height:1.25;margin-right:auto}
+.brand b{font-size:20px;letter-spacing:.06em;color:var(--white)}
+.brand .preview-notice{color:var(--gold);font-size:13px;line-height:1.5}
+.brand span{font-size:12px;color:var(--bluegrey)}
+.brand .poc{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:11px;vertical-align:middle}
+.tabs{display:flex;background:var(--steel);border-radius:999px;padding:3px}
+.tabs button{border:0;background:transparent;color:var(--ice);padding:7px 18px;border-radius:999px;font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--ice);color:var(--navy);font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tool{border:1px solid var(--bluegrey);background:transparent;color:var(--ice);padding:6px 12px;border-radius:999px;font-size:13px}
+.tool[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.tool.primary{background:var(--red);border-color:var(--red);color:var(--white)}
+
+main{position:relative}
+.view{display:none}
+.view.active{display:block}
+
+/* 全景 */
+#viewMap{padding:8px 12px 0}
+.mapwrap{position:relative;max-width:1240px;margin:0 auto}
+#map{width:100%;height:auto;display:block}
+.zone{cursor:pointer}
+.zone .lift{transition:transform .2s ease}
+.zone:hover .lift,.zone:focus .lift{transform:translateY(-6px)}
+.zone.selected .top-face{stroke:var(--gold);stroke-width:4}
+.zone:focus{outline:none}
+.zone:focus .top-face{stroke:var(--gold);stroke-width:4}
+.zlabel rect{fill:var(--navy);stroke:var(--gold);stroke-width:1.5}
+.zlabel text{fill:var(--ice);font-size:16px;font-weight:700;text-anchor:middle}
+.zlabel .sub{fill:var(--bluegrey);font-size:12px;font-weight:400}
+.zlabel{cursor:pointer}
+.zlabel.warn rect{stroke:var(--red)}
+.links path{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-dasharray:8 8;opacity:.9;animation:dash 1.6s linear infinite}
+.links .lbl rect{fill:var(--navy);stroke:var(--gold);stroke-width:1;opacity:.95}
+.links .lbl text{fill:var(--gold);font-size:12px;text-anchor:middle}
+.links.hidden{display:none}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.twinkle{animation:tw 1.8s ease-in-out infinite}
+.twinkle.d2{animation-delay:.6s}.twinkle.d3{animation-delay:1.2s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.beam{animation:beam 3s ease-in-out infinite;transform-origin:0 0}
+@keyframes beam{0%,100%{opacity:.25}50%{opacity:.6}}
+
+.hint{position:absolute;left:16px;top:8px;font-size:13px;color:var(--bluegrey);background:rgba(23,36,57,.75);padding:6px 10px;border-radius:8px;border:1px solid var(--steel)}
+.legend{position:absolute;right:16px;top:8px;font-size:12px;color:var(--ice);background:rgba(23,36,57,.85);padding:8px 12px;border-radius:8px;border:1px solid var(--steel);line-height:1.7;max-width:260px}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px dashed var(--gold);vertical-align:middle;margin-right:6px}
+
+/* 島嶼日誌 */
+.log{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1240px;margin:6px auto 14px;padding:10px 16px;background:var(--navy-deep);border:1px solid var(--steel);border-radius:var(--radius);font-size:13px}
+.log .live{color:var(--white);background:var(--red);padding:2px 8px;border-radius:4px;font-weight:700;letter-spacing:.08em;font-size:11px}
+.log .status{color:var(--gold);font-weight:700}
+.log .muted{color:var(--bluegrey)}
+
+/* 側欄 */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);z-index:40;background:var(--ice);color:var(--navy);
+  transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:-8px 0 24px rgba(0,0,0,.35)}
+.drawer.open{transform:none}
+.drawer header{padding:18px 20px 12px;background:var(--navy);color:var(--ice);border-bottom:3px solid var(--gold);position:relative}
+.drawer header h2{margin:0 0 4px;font-size:20px;color:var(--white)}
+.drawer header p{margin:0;font-size:13px;color:var(--bluegrey);line-height:1.6}
+.drawer .close{position:absolute;right:14px;top:14px;border:1px solid var(--bluegrey);background:transparent;color:var(--ice);border-radius:999px;width:32px;height:32px;font-size:16px}
+.drawer .body{overflow:auto;padding:14px 16px 24px;flex:1}
+.scrim{position:fixed;inset:0;background:rgba(17,27,44,.45);z-index:35;display:none}
+.scrim.show{display:block}
+
+.card{background:var(--white);border:1px solid var(--bluegrey);border-radius:var(--radius);padding:14px 14px 12px;margin-bottom:12px;scroll-margin-top:12px}
+.card.flash{box-shadow:0 0 0 3px var(--gold)}
+.card .row1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .tk{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:.02em}
+.card .nm{font-size:14px;color:var(--steel)}
+.tag{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--steel);color:var(--steel)}
+.tag.lev{border-color:var(--red);color:var(--red);font-weight:700}
+.price{margin:8px 0;padding:6px 10px;background:var(--ice);border-radius:8px;font-size:13px;color:var(--steel);display:flex;justify-content:space-between}
+.price b{color:var(--navy)}
+.card p{margin:6px 0;font-size:14px;line-height:1.65}
+.card .k{font-weight:700;color:var(--navy)}
+.card .src{font-size:12px;color:var(--steel);line-height:1.6}
+.card .rel{font-size:13px;line-height:1.6;color:var(--navy);background:#F3F5FA;border-left:3px solid var(--gold);padding:6px 10px;border-radius:4px;margin:6px 0}
+.card .risk{font-size:13px;line-height:1.6;color:var(--white);background:var(--red);padding:8px 10px;border-radius:8px;margin:8px 0}
+.card .disc{font-size:12px;color:var(--red);font-weight:700;margin-top:8px}
+.card .pending{color:var(--steel);font-style:normal;border-bottom:1px dashed var(--bluegrey)}
+.card .go{margin-top:8px;border:0;background:var(--red);color:var(--white);padding:6px 14px;border-radius:999px;font-size:13px}
+
+/* 清單 */
+#viewList{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--bluegrey);background:transparent;color:var(--ice);padding:5px 12px;border-radius:999px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.search{margin-left:auto;padding:7px 12px;border-radius:999px;border:1px solid var(--bluegrey);background:var(--navy-deep);color:var(--ice);min-width:200px;font-family:inherit}
+.group h3{font-size:16px;color:var(--gold);margin:22px 0 10px;border-bottom:1px solid var(--steel);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mini{background:var(--steel);border:1px solid var(--bluegrey);border-radius:var(--radius);padding:12px 14px;text-align:left;color:var(--ice);font-size:13px;line-height:1.55}
+.mini:hover{border-color:var(--gold)}
+.mini b{display:block;font-size:18px;color:var(--white)}
+.mini .t{color:var(--bluegrey);font-size:12px}
+.mini.lev{border-color:var(--red)}
+.empty{color:var(--bluegrey);padding:20px 0}
+
+/* 時間 */
+#viewTime{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.seasonbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.timeline{position:relative;margin:26px 0 8px;padding-left:124px}
+.tl-row{position:relative;height:46px;margin-bottom:16px}
+.tl-row .lab{position:absolute;left:-124px;top:0;width:116px;font-size:13px;line-height:1.3}
+.tl-row .lab b{display:block;color:var(--white)}
+.tl-row .lab span{color:var(--bluegrey);font-size:11px}
+.tl-row.dim{opacity:.45}
+.track{position:relative;height:46px;background:var(--navy-deep);border:1px solid var(--steel);border-radius:8px;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;white-space:nowrap;overflow:hidden}
+.seg.pre{background:var(--steel);color:var(--ice)}
+.seg.reg{background:var(--gold);color:var(--navy);font-weight:700}
+.seg.aft{background:var(--bluegrey);color:var(--navy)}
+.seg.off{background:transparent;color:var(--bluegrey)}
+.ticks{position:relative;height:20px;margin-left:0}
+.ticks span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--bluegrey)}
+.now{position:absolute;top:-14px;bottom:-6px;width:2px;background:var(--red);z-index:2}
+.now::before{content:"現在";position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--white);background:var(--red);padding:0 6px;border-radius:4px;white-space:nowrap}
+.tl-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ice);margin:6px 0 18px}
+.tl-legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--steel);border-radius:var(--radius);padding:14px 16px;font-size:14px;line-height:1.7}
+.panel h4{margin:0 0 8px;color:var(--gold);font-size:15px}
+.panel ol,.panel ul{margin:0;padding-left:20px}
+.panel .src{font-size:12px;color:var(--bluegrey)}
+
+/* 導覽 */
+.tour-ring{position:fixed;z-index:60;border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 9999px rgba(17,27,44,.72);pointer-events:none;transition:all .25s ease;display:none}
+.tour-box{position:fixed;z-index:61;width:min(360px,calc(100% - 24px));background:var(--ice);color:var(--navy);border-radius:var(--radius);padding:16px 18px;border-top:4px solid var(--red);display:none}
+.tour-box .step{font-size:12px;color:var(--steel);letter-spacing:.1em;font-weight:700}
+.tour-box h3{margin:4px 0 6px;font-size:18px}
+.tour-box p{margin:0 0 12px;font-size:14px;line-height:1.65}
+.tour-box .act{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.tour-box .act .skip{margin-right:auto;border:0;background:transparent;color:var(--steel);text-decoration:underline;font-size:13px}
+.tour-box .act button.nav{border:1px solid var(--steel);background:transparent;color:var(--navy);padding:6px 12px;border-radius:999px;font-size:13px}
+.tour-box .act button.next{border:0;background:var(--red);color:var(--white);padding:6px 16px;border-radius:999px;font-size:13px}
+.progress{height:4px;background:var(--bluegrey);border-radius:2px;margin-bottom:10px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--gold);transition:width .25s}
+
+/* 頁尾 */
+footer{max-width:1240px;margin:0 auto;padding:0 20px 28px;font-size:12px;color:var(--bluegrey);line-height:1.7}
+footer b{color:var(--ice)}
+#disclaimer{border:1px solid var(--steel);border-radius:var(--radius);padding:10px 14px}
+
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20}
+.err{margin:20px;padding:14px;border:2px solid var(--red);border-radius:8px;background:var(--navy-deep);color:var(--ice)}
+
+@media (max-width:760px){
+  .legend{display:none}
+  .cols{grid-template-columns:1fr}
+  .search{margin-left:0;width:100%}
+  .timeline{padding-left:0}
+  .tl-row{height:auto}
+  .tl-row .lab{position:static;width:auto;margin-bottom:4px}
+  .drawer{top:auto;bottom:0;height:78%;width:100%;transform:translateY(105%);border-radius:16px 16px 0 0}
+  .drawer.open{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .links path,.twinkle,.beam{animation:none}
+  .zone .lift,.drawer{transition:none}
+}
+.winter-viewport{position:relative;overflow-x:auto;overscroll-behavior-x:contain}
+.hint,.legend{z-index:1}
+@media(max-width:640px){
+  #map{min-width:720px}
+  .hint{position:static;display:block;margin:0 0 5px}
+  .winter-viewport{border-radius:12px;scrollbar-width:thin;scrollbar-color:#71859A #172439}
+}
+.pan-tip{display:none}
+.card .src a,.card .reading a{color:var(--steel);text-underline-offset:.2em}
+.card .reading{padding:10px 0;border-top:1px solid var(--bluegrey)}
+#disclaimer strong{font-size:14px}
+@media(max-width:760px){.pan-tip{display:inline}}
+</style>
 </head>
 <body>
-<div id="marketApp">
-  <div class="ribbon" aria-hidden="true"></div>
-  <div class="wrap">
-    <header class="mast">
-      <div class="brand"><svg viewBox="0 0 28 38" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M14 11V5c0-3 5-4 5-1M10 10h8v4h-8z"/><path fill="currentColor" d="M14 13C2 14-1 26 14 36c15-10 12-22 0-23Z"/><path fill="#f4d394" d="m14 16 2 5 5 2-5 2-2 6-2-6-5-2 5-2z"/></svg>美股模擬島<small>永豐金證券</small></div>
-      <nav class="modes" aria-label="市集檢視">
-        <button class="mode" id="mapMode" aria-controls="mapPanel" aria-pressed="true">全景</button>
-        <button class="mode" id="listMode" aria-controls="listPanel" aria-pressed="false">清單</button>
-        <button class="mode" id="timeMode" aria-controls="timePanel" aria-pressed="false">時間</button>
-      </nav>
-    </header>
-    <main>
-      <section class="market" aria-labelledby="marketTitle">
-        <div class="intro">
-          <h1 id="marketTitle">美股聖誕市集</h1>
-          <p class="ask">假設每股限價 25.10 美元，買進 3 股的價金是多少？逛四個攤位，或直接試填，再改股數看看。</p>
-          <div class="actions">
-            <button class="cta" id="heroPractice" data-open-practice aria-haspopup="dialog">試填一筆限價單</button>
-            <button class="secondary" id="guideMode" aria-haspopup="dialog">逛市集</button>
-          </div>
-          <p class="simulation-note">免登入，練習不會送出交易。</p>
-        </div>
-        <div class="display">
-          <figure id="mapPanel" aria-label="聖誕市集地圖">
-            <div class="landscape" id="landscape">
-              <img class="art" src="christmas-village.webp" width="1536" height="1024" fetchpriority="high" alt="暖燈圍繞廣場中央的大聖誕樹。左側攤主端出熱可可與薑餅，右側遊客聚在玩具木屋前。">
-            </div>
-          </figure>
-          <section id="listPanel" class="panel" aria-labelledby="listTitle" hidden><h2 id="listTitle">今天想先了解什麼？</h2><div class="listings" id="listings"></div></section>
-          <section id="timePanel" class="panel" aria-labelledby="timeTitle" hidden>
-            <h2 id="timeTitle">紐約與台北的現在時間</h2>
-            <div class="clocks"><div><b>紐約</b><time id="nyClock"></time></div><div><b>台北</b><time id="twClock"></time></div></div>
-            <p>時鐘會隨當地時區換算。想確認當天有沒有休市或提早收盤，請查交易所行事曆。</p>
-            <button class="text-btn" data-stop="tree">到聖誕樹廣場看交易時間</button>
-          </section>
-        </div>
-      </section>
-      <div class="market-foot"><p id="mapHint">點選插畫上的主題，翻開攤主的美股明信片。</p><button class="text-btn" id="bottomGuide" aria-haspopup="dialog">從第一站導覽</button></div>
-    </main>
-    <footer class="fineprint">
-      <p>本頁提供美股複委託投資教育與虛構資料練習。<strong>投資涉及價格波動及匯率風險，可能損失本金。</strong>內容不構成投資建議或有價證券之推介。</p>
-      <p>永豐金證券股份有限公司｜台北市重慶南路一段二號 7、18、20 樓｜客服 <a href="tel:0800038123">0800-038-123</a>｜115 年金管證總字第 0061 號</p>
-    </footer>
-    <noscript>請開啟 JavaScript 以體驗互動攤位與模擬練習。也可以直接<a href="https://www.sinotrade.com.tw/richclub/invest/guide/us-stock-account" target="_blank" rel="noopener noreferrer">閱讀永豐金證券複委託開戶、換匯與下單教學（另開視窗）</a>。</noscript>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <b>美股介紹模擬島</b>
+    <strong class="preview-notice">內部試看版，非正式對客內容</strong>
+    <span>從晶片設計到 ETF，點一座島認識美股。</span>
+  </div>
+  <div class="tabs" id="viewTabs" role="tablist" aria-label="檢視切換">
+    <button role="tab" aria-selected="true" data-view="viewMap">全景</button>
+    <button role="tab" aria-selected="false" data-view="viewList">清單</button>
+    <button role="tab" aria-selected="false" data-view="viewTime">時間</button>
+  </div>
+  <div class="tools">
+    <button class="tool" id="toggleLinks" aria-pressed="true">協作線</button>
+    <button class="tool" id="toggleSnow" aria-pressed="true">下雪</button>
+    <button class="tool primary" id="startTour">導覽</button>
+  </div>
+  <svg class="garland" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true" id="garland"></svg>
+</header>
+
+<main>
+  <!-- 全景 -->
+  <section id="viewMap" class="view active" role="tabpanel" aria-label="全景檢視">
+    <div class="mapwrap">
+      <div class="hint">點島名或建築看標的，沿金色虛線探索關聯。<span class="pan-tip">左右滑動可逛完整座島群。</span></div>
+      <div class="legend" id="legend">
+        <div><i></i>協作線：標的之間的關係</div>
+        <div>紅框島嶼：高風險商品提醒</div>
+        <div>價格欄位皆為「示意」</div>
+      </div>
+      <div class="winter-viewport"><svg id="map" viewBox="0 0 1200 720" role="group" aria-label="美股介紹模擬島全景地圖，中央是聖誕樹與市集"></svg></div>
+    </div>
+    <div class="log" id="islandLog" aria-live="polite">
+      <span class="live">島嶼時鐘</span>
+      <span>台灣時間 <b id="logTw">--:--</b></span>
+      <span class="muted">美東時間 <span id="logEt">--:--</span></span>
+      <span>標準時段示意：<span class="status" id="logStatus">計算中</span></span>
+      <span class="muted" id="logSeason"></span>
+      <button class="tool" data-jump="viewTime">看時間軸</button>
+    </div>
+  </section>
+
+  <!-- 清單 -->
+  <section id="viewList" class="view" role="tabpanel" aria-label="清單檢視">
+    <div class="filters" id="filters" role="group" aria-label="依島嶼篩選"></div>
+    <div id="listGroups"></div>
+  </section>
+
+  <!-- 時間 -->
+  <section id="viewTime" class="view" role="tabpanel" aria-label="時間檢視">
+    <div class="seasonbar">
+      <span>以台灣時間（UTC+8）呈現美股交易時段：</span>
+      <span class="status" id="seasonNow" style="color:var(--gold);font-weight:700"></span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="tl-legend">
+      <span><i style="background:var(--steel)"></i>盤前</span>
+      <span><i style="background:var(--gold)"></i>盤中（一般交易時段）</span>
+      <span><i style="background:var(--bluegrey)"></i>盤後</span>
+      <span><i style="border:1px solid var(--steel)"></i>本圖時段外</span>
+    </div>
+    <div class="cols">
+      <div class="panel">
+        <h4>冬令交易日範例（台灣時間）</h4>
+        <ol id="dayLog"></ol>
+        <p class="src">美股交易時段示例（僅列盤前、一般及盤後時段）：盤前 04:00 至 09:30、盤中 09:30 至 16:00、盤後 16:00 至 20:00（美東時間）。來源：<a href="https://www.nasdaq.com/market-activity/stock-market-holiday-schedule" target="_blank" rel="noopener noreferrer">Nasdaq 交易時段與休市日曆</a>。本圖僅依鐘點示意，假日、提前收盤日及其他交易安排以交易所公告為準。</p>
+      </div>
+      <div class="panel">
+        <h4>夏令與冬令怎麼換</h4>
+        <ul>
+          <li>美國夏令時間：3 月第二個星期日開始，11 月第一個星期日結束。</li>
+          <li>2026 年夏令期間：2026-03-08 至 2026-11-01。</li>
+          <li>下一次切換：2027-03-14 起改回夏令，台灣時間開盤提前 1 小時。</li>
+          <li>台灣不實施夏令時間，所以只有美股那一端在移動。</li>
+        </ul>
+        <p class="src"><a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst" target="_blank" rel="noopener noreferrer">美國國家標準暨技術研究院夏令時間說明</a>。各券商支援的交易時段依其公告。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div id="disclaimer">
+    <strong>所有標的僅為說明，非投資建議。投資美股（複委託）涉及匯率、市場、流動性與稅務風險，可能損失本金。槓桿型 ETF 風險更高。</strong>
+    <p>資料整理日期為 2026 年 12 月 1 日，各卡附資料來源。價格欄僅作示意。</p>
+    <p>永豐金證券股份有限公司｜台北市重慶南路一段二號 7、18、20 樓｜客服 <a href="tel:0800038123">0800-038-123</a>｜115 年金管證總字第 0061 號</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" inert aria-hidden="true" aria-labelledby="drawerTitle">
+  <header>
+    <h2 id="drawerTitle">島嶼</h2>
+    <p id="drawerDesc"></p>
+    <button class="close" id="drawerClose" aria-label="關閉">×</button>
+  </header>
+  <div class="body" id="drawerBody"></div>
+</aside>
+
+<div class="tour-ring" id="tourRing"></div>
+<div class="tour-box" id="tourBox" role="dialog" aria-modal="false" aria-labelledby="tourTitle">
+  <div class="progress"><i id="tourBar"></i></div>
+  <div class="step" id="tourStep">HELLO / 00</div>
+  <h3 id="tourTitle"></h3>
+  <p id="tourText"></p>
+  <div class="act">
+    <button class="skip" id="tourSkip">略過導覽</button>
+    <button class="nav" id="tourPrev">上一步</button>
+    <button class="next" id="tourNext">下一步</button>
   </div>
 </div>
-<dialog id="visitDialog" aria-labelledby="visitName">
-  <div class="postcard">
-    <button class="close" id="closeVisit" aria-label="關閉明信片">×</button>
-    <div class="picture"><img id="detailArt" class="crop" src="christmas-village.webp" alt=""></div>
-    <div class="card-copy">
-      <div class="step" id="stepLabel"></div><h2 id="visitName" tabindex="-1" aria-describedby="stepLabel"></h2>
-      <div class="card-face" id="cardFront"><p id="sceneNote"></p></div>
-      <div class="card-face" id="cardBack" hidden><h3 id="lesson" tabindex="-1"></h3><p id="definition"></p><p class="source-note" id="externalNotice"></p><a class="source" id="officialLink" target="_blank" rel="noopener noreferrer" aria-describedby="externalNotice"></a></div>
-      <button class="card-action turn" id="flipCard" aria-controls="cardBack" aria-expanded="false">翻開明信片</button>
-    </div>
-  </div>
-  <div class="card-nav"><button class="text-btn" id="backMap">回到全景</button><button class="card-action" id="nextStop" hidden>下一站</button><button class="card-action" id="visitPractice" data-open-practice aria-haspopup="dialog" hidden>去試填一筆限價單</button></div>
-</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 資料 ---------- */
+  var DISCLAIMER = "僅為說明，非投資建議";
+  var LEV_RISK = "槓桿 ETF 每日重設曝險，會放大單日漲跌。持有超過一天，波動與複利會使累積報酬偏離標的同期報酬的固定倍數。即使標的在一段時間內回到起點，基金仍可能虧損。";
+
+  var ZONES = [
+    { id: "chip", name: "晶片設計山脈", sub: "AI 晶片設計", gx: 0, gy: 0, deco: "towers",
+      desc: "設計 GPU、CPU 與客製化 AI 晶片的公司。它們多半不自己蓋晶圓廠，晶片交給晶圓代工廠生產。" },
+    { id: "fab", name: "晶圓製造港灣", sub: "晶圓代工與製造", gx: 1, gy: 0, deco: "factory",
+      desc: "把晶片設計做成實體晶片的地方。從美國掛牌證券的例子，了解晶圓製造。" },
+    { id: "mem", name: "記憶體冰窖", sub: "DRAM、NAND、HBM", gx: 2, gy: 0, deco: "ice",
+      desc: "AI 伺服器除了算力，也需要大量記憶體。HBM（高頻寬記憶體）是堆疊在 GPU 旁邊的高速記憶體。" },
+    { id: "plat", name: "平台與 AI 應用村", sub: "搜尋、雲端、AI 模型", gx: 0, gy: 1, deco: "antenna",
+      desc: "把 AI 做成服務與產品的公司。同一家公司可能有兩個股票代號，例如 GOOGL 與 GOOG。" },
+    { id: "camp", name: "新手營地", sub: "美股基本觀念", gx: 1, gy: 1, deco: "tree",
+      desc: "第一次接觸美股，先從這裡開始：交易時間與時差、複委託、股息預扣稅、匯率風險。" },
+    { id: "space", name: "太空與電動車發射場", sub: "航太與電動車", gx: 2, gy: 1, deco: "rocket",
+      desc: "看看航太和電動車公司的業務，觀察同為美股的企業如何提供不同產品與服務。" },
+    { id: "broad", name: "大盤 ETF 港口", sub: "一次買進一籃子", gx: 0, gy: 2, deco: "boats",
+      desc: "追蹤整體市場的指數型 ETF。ETF 是在交易所買賣的基金，一檔就分散到很多公司。" },
+    { id: "tech", name: "指數與半導體 ETF 碼頭", sub: "指數範圍比較", gx: 1, gy: 2, deco: "crane",
+      desc: "對照 Nasdaq-100 與半導體產業指數，看看不同指數如何界定選股範圍。" },
+    { id: "lev", name: "槓桿 ETF 警示燈塔", sub: "高風險，先看說明", gx: 2, gy: 2, deco: "lighthouse", warn: true,
+      desc: "觀察追蹤單一股票或指數的槓桿 ETF。這些基金每日重設曝險，多日報酬可能偏離單日目標所標示的倍數。" }
+  ];
+
+  var TICKERS = [
+  {
+    "id": "AMD",
+    "name": "超微 AMD",
+    "zone": "chip",
+    "type": "個股",
+    "desc": "CPU 負責執行程式指令，GPU 擅長同時處理大量運算。AMD 設計這兩類處理器。",
+    "rel": [],
+    "src": "AMD 公司介紹",
+    "url": "https://www.amd.com/en/corporate.html"
+  },
+  {
+    "id": "ANT",
+    "name": "Anthropic",
+    "zone": "plat",
+    "type": "個股",
+    "desc": "Anthropic 開發 Claude 系列 AI 模型；ANT 是該公司在 Nasdaq 的股票代號。",
+    "rel": [],
+    "src": "Nasdaq 掛牌報導",
+    "url": "https://www.nasdaq.com/newsroom/anthropic-marks-ipo-at-nasdaq"
+  },
+  {
+    "id": "AVGO",
+    "name": "博通 Broadcom",
+    "zone": "chip",
+    "type": "個股",
+    "desc": "Broadcom 的業務包括半導體及企業基礎架構軟體，晶片應用涵蓋網路、無線通訊與儲存。",
+    "rel": [],
+    "src": "Broadcom 產品介紹",
+    "url": "https://www.broadcom.com/"
+  },
+  {
+    "id": "GOOG",
+    "name": "Alphabet C 股",
+    "zone": "plat",
+    "type": "個股",
+    "desc": "GOOG 是 Alphabet 的 C 類股票，一般不具表決權。",
+    "rel": [
+      "GOOGL 與 GOOG 同屬 Alphabet，但股東表決權不同。"
+    ],
+    "src": "Alphabet 股東問答",
+    "url": "https://abc.xyz/investor/faqs-and-general-information/default.aspx"
+  },
+  {
+    "id": "GOOGL",
+    "name": "Alphabet A 股",
+    "zone": "plat",
+    "type": "個股",
+    "desc": "GOOGL 是 Alphabet 的 A 類股票，股東有表決權。",
+    "rel": [
+      "GOOG 與 GOOGL 同屬 Alphabet，但股東表決權不同。"
+    ],
+    "src": "Alphabet 股東問答",
+    "url": "https://abc.xyz/investor/faqs-and-general-information/default.aspx"
+  },
+  {
+    "id": "INTC",
+    "name": "英特爾 Intel",
+    "zone": "fab",
+    "type": "個股",
+    "desc": "Intel 的業務包括半導體製造。Intel Foundry 提供晶圓製造、封裝及相關技術服務。",
+    "rel": [],
+    "src": "Intel Foundry",
+    "url": "https://www.intel.com/content/www/us/en/foundry/overview.html"
+  },
+  {
+    "id": "MRVL",
+    "name": "邁威爾 Marvell",
+    "zone": "chip",
+    "type": "個股",
+    "desc": "Marvell 設計支援資料基礎設施的晶片，應用包括資料中心與網路。",
+    "rel": [],
+    "src": "Marvell 公司介紹",
+    "url": "https://www.marvell.com/company.html"
+  },
+  {
+    "id": "MU",
+    "name": "美光 Micron",
+    "zone": "mem",
+    "type": "個股",
+    "desc": "Micron 提供記憶體與儲存產品，包括 DRAM、高頻寬記憶體（HBM）與 NAND 快閃記憶體。",
+    "rel": [],
+    "src": "Micron 產品介紹",
+    "url": "https://www.micron.com/products/"
+  },
+  {
+    "id": "NVDA",
+    "name": "輝達 NVIDIA",
+    "zone": "chip",
+    "type": "個股",
+    "desc": "NVIDIA 開發圖形處理器（GPU）與加速運算平台，應用包括 AI 與電腦繪圖。",
+    "rel": [
+      "NVDL 是以 NVDA 單日漲跌幅為基準的槓桿 ETF。"
+    ],
+    "src": "NVIDIA 公司介紹",
+    "url": "https://www.nvidia.com/en-us/about-nvidia/"
+  },
+  {
+    "id": "NVDL",
+    "name": "GraniteShares 2x Long NVDA Daily ETF",
+    "zone": "lev",
+    "type": "槓桿 ETF",
+    "desc": "以 NVIDIA 普通股單日漲跌幅的 2 倍為費用前目標。標的只有一家公司，股價下跌時損失也會放大。",
+    "rel": [
+      "NVDL 的單日目標連動 NVDA。"
+    ],
+    "src": "GraniteShares 基金資料",
+    "url": "https://graniteshares.com/etfs/nvdl/",
+    "lev": true
+  },
+  {
+    "id": "QLD",
+    "name": "ProShares Ultra QQQ",
+    "zone": "lev",
+    "type": "槓桿 ETF",
+    "desc": "以 Nasdaq-100 指數單日漲跌幅的 2 倍為費用前目標。指數下跌時損失也會放大。",
+    "rel": [
+      "QLD 與 QQQ 參考同一指數，但單日投資目標不同。"
+    ],
+    "src": "ProShares 基金資料",
+    "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/qld",
+    "lev": true
+  },
+  {
+    "id": "QQQ",
+    "name": "Invesco QQQ",
+    "zone": "tech",
+    "type": "ETF",
+    "desc": "追蹤 Nasdaq-100 指數，涵蓋在 Nasdaq 掛牌的大型非金融企業，跨越科技及其他產業。",
+    "rel": [
+      "QQQM 也追蹤 Nasdaq-100。"
+    ],
+    "src": "Invesco 基金資料",
+    "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-qqq-trust-series-1.html"
+  },
+  {
+    "id": "QQQM",
+    "name": "Invesco NASDAQ 100 ETF",
+    "zone": "tech",
+    "type": "ETF",
+    "desc": "QQQM 與 QQQ 是分別發行的 ETF，兩者均追蹤 Nasdaq-100 指數。",
+    "rel": [
+      "QQQ 也追蹤 Nasdaq-100。"
+    ],
+    "src": "Invesco 基金資料",
+    "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-nasdaq-100-etf.html"
+  },
+  {
+    "id": "SNDK",
+    "name": "Sandisk",
+    "zone": "mem",
+    "type": "個股",
+    "desc": "Sandisk 提供快閃儲存產品，例如固態硬碟（SSD）、記憶卡與隨身碟。",
+    "rel": [],
+    "src": "Sandisk 公司問答",
+    "url": "https://www.sandisk.com/sandisk-separation-faqs"
+  },
+  {
+    "id": "SOXX",
+    "name": "iShares Semiconductor ETF",
+    "zone": "tech",
+    "type": "ETF",
+    "desc": "追蹤 NYSE Semiconductor Index，投資集中於半導體產業，產業景氣變動會影響基金表現。",
+    "rel": [],
+    "src": "iShares 基金資料",
+    "url": "https://www.ishares.com/us/products/239705/ISHARES-PHLX-SEMICONDUCTOR-ETF"
+  },
+  {
+    "id": "SPCX",
+    "name": "SpaceX",
+    "zone": "space",
+    "type": "個股",
+    "desc": "SpaceX 是航太公司，旗下業務包括火箭發射。SPCX 是其在 Nasdaq 掛牌的 A 類普通股代號。",
+    "rel": [],
+    "src": "Nasdaq 掛牌報導",
+    "url": "https://www.nasdaq.com/newsroom/spacex-ipo-rocket-company-launches-historic-ipo"
+  },
+  {
+    "id": "TSLA",
+    "name": "特斯拉 Tesla",
+    "zone": "space",
+    "type": "個股",
+    "desc": "Tesla 生產電動車與能源儲存系統，汽車及能源產品分屬不同業務。",
+    "rel": [],
+    "src": "Tesla 年報（SEC）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+  },
+  {
+    "id": "TSM",
+    "name": "台積電 ADR",
+    "zone": "fab",
+    "type": "美國存託憑證",
+    "desc": "TSM 是台積電在紐約證券交易所掛牌的美國存託股份（ADS）代號，屬於其美國存託憑證（ADR）計畫。",
+    "rel": [],
+    "src": "台積電股東問答",
+    "url": "https://investor.tsmc.com/english/faq"
+  },
+  {
+    "id": "VOO",
+    "name": "Vanguard S&P 500 ETF",
+    "zone": "broad",
+    "type": "ETF",
+    "desc": "追蹤 S&P 500 指數，投資範圍是美國大型上市公司。",
+    "rel": [],
+    "src": "Vanguard 基金資料",
+    "url": "https://institutional.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0968.pdf"
+  },
+  {
+    "id": "VT",
+    "name": "Vanguard Total World Stock ETF",
+    "zone": "broad",
+    "type": "ETF",
+    "desc": "在美國掛牌，追蹤 FTSE Global All Cap Index，持股涵蓋美國及其他市場。",
+    "rel": [],
+    "src": "Vanguard 基金資料",
+    "url": "https://advisors.vanguard.com/investments/products/vt/vanguard-total-world-stock-etf"
+  }
+];
+
+  var CAMP = [
+  {
+    "title": "交易時間與時差",
+    "body": "美股一般交易時段是美東 09:30 至 16:00。換成台灣時間，冬令為 22:30 至隔日 05:00，夏令為 21:30 至隔日 04:00。",
+    "src": "Nasdaq 交易日曆與時段",
+    "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+    "jump": "viewTime"
+  },
+  {
+    "title": "複委託是什麼",
+    "body": "投資人透過國內證券商委託海外券商買賣美股。可交易商品、費用及委託時段依各家券商規定。",
+    "src": "永豐金證券海外證券產品介紹",
+    "url": "https://www.sinotrade.com.tw/inside/pages/foreign-stocks-intro/product.html"
+  },
+  {
+    "title": "股息與預扣稅",
+    "body": "美國來源股息支付給非美國稅務居民時，可能須預扣美國所得稅。適用方式依股息性質、個人稅務身分與租稅協定而異。",
+    "src": "美國國稅局股息扣繳說明",
+    "url": "https://www.irs.gov/individuals/international-taxpayers/federal-income-tax-withholding-and-reporting-on-other-kinds-of-us-source-income-paid-to-nonresident-aliens"
+  },
+  {
+    "title": "匯率與風險",
+    "body": "以新台幣衡量美股投資時，除了股價，還要考慮美元兌新台幣匯率。即使美元股價持平，換算後的金額仍會變動。",
+    "src": "Investor.gov 國際投資說明",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/international-investing"
+  }
+];
+
+  var LINKS = [
+  {
+    "from": "lev",
+    "to": "chip",
+    "label": "NVDL 與 NVDA"
+  },
+  {
+    "from": "lev",
+    "to": "tech",
+    "label": "QLD 與 Nasdaq-100"
+  },
+  {
+    "from": "tech",
+    "to": "chip",
+    "label": "半導體產業主題"
+  }
+];
+
+  /* ---------- 工具 ---------- */
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs, parent) {
+    var n = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function el(tag, attrs, text, parent) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "className") n.className = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    if (text !== undefined && text !== null) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function must(id) {
+    var n = document.getElementById(id);
+    if (!n) throw new Error("找不到頁面元件：" + id);
+    return n;
+  }
+  function zoneById(id) {
+    for (var i = 0; i < ZONES.length; i++) if (ZONES[i].id === id) return ZONES[i];
+    throw new Error("未定義的島嶼：" + id);
+  }
+
+  /* ---------- 等角座標 ---------- */
+  var ORIGIN = { x: 600, y: 200 }, HW = 150, HH = 85;
+  const townCenters = [
+    [[366,220],[161,359],[305,463]],
+    [[837,219],[600,337],[481,549]],
+    [[1031,361],[894,482],[718,551]]
+  ];
+  function tileCenter(gx, gy) {
+    const point = townCenters[gx][gy];
+    return { x: point[0], y: point[1] };
+  }
+  function local(c, u, v) { return { x: c.x + u * HW + v * -HW, y: c.y + u * HH + v * HH }; }
+  function pts(arr) { return arr.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" "); }
+  function up(p, h) { return { x: p.x, y: p.y - h }; }
+
+  function prism(g, c, u, v, du, dv, h, colors) {
+    var a = local(c, u, v), b = local(c, u + du, v), d = local(c, u + du, v + dv), e = local(c, u, v + dv);
+    svgEl("polygon", { points: pts([e, d, up(d, h), up(e, h)]), fill: colors.left }, g);
+    svgEl("polygon", { points: pts([b, d, up(d, h), up(b, h)]), fill: colors.right }, g);
+    svgEl("polygon", { points: pts([up(a, h), up(b, h), up(d, h), up(e, h)]), fill: colors.top }, g);
+    return { a: up(a, h), b: up(b, h), d: up(d, h), e: up(e, h) };
+  }
+  var BLD = { left: "#3F5372", right: "#2A3A55", top: "#E4E9F4" };
+  var BLD2 = { left: "#ABBCCF", right: "#8FA2BA", top: "#FFFFFF" };
+  var RED = { left: "#C43826", right: "#9E2D1F", top: "#E4E9F4" };
+  var GOLD = { left: "#DAA360", right: "#B9884C", top: "#FFFFFF" };
+
+  function windows(g, c, u, v, du, h, rows) {
+    for (var r = 1; r <= rows; r++) {
+      for (var k = 0; k < 2; k++) {
+        var p = local(c, u + du * (0.3 + k * 0.4), v);
+        svgEl("rect", { x: p.x - 3, y: p.y - (h * r) / (rows + 1) - 3, width: 5, height: 6, fill: "#DAA360", opacity: 0.85, "class": "twinkle" + (r % 3 === 0 ? " d2" : r % 2 === 0 ? " d3" : "") }, g);
+      }
+    }
+  }
+  function lights(g, from, to, n) {
+    for (var i = 0; i <= n; i++) {
+      var t = i / n;
+      var x = from.x + (to.x - from.x) * t, y = from.y + (to.y - from.y) * t + Math.sin(t * Math.PI) * 6;
+      svgEl("circle", { cx: x, cy: y, r: 3, fill: i % 2 ? "#DAA360" : "#C43826", "class": "twinkle" + (i % 3 === 1 ? " d2" : i % 3 === 2 ? " d3" : "") }, g);
+    }
+  }
+  function pine(g, p, s) {
+    svgEl("polygon", { points: pts([{ x: p.x, y: p.y - 60 * s }, { x: p.x - 22 * s, y: p.y - 18 * s }, { x: p.x + 22 * s, y: p.y - 18 * s }]), fill: "#2F4A42" }, g);
+    svgEl("polygon", { points: pts([{ x: p.x, y: p.y - 44 * s }, { x: p.x - 28 * s, y: p.y }, { x: p.x + 28 * s, y: p.y }]), fill: "#2F4A42" }, g);
+    svgEl("polygon", { points: pts([{ x: p.x, y: p.y - 60 * s }, { x: p.x - 9 * s, y: p.y - 44 * s }, { x: p.x + 9 * s, y: p.y - 44 * s }]), fill: "#E4E9F4" }, g);
+    svgEl("rect", { x: p.x - 4 * s, y: p.y, width: 8 * s, height: 8 * s, fill: "#3F5372" }, g);
+  }
+
+  // 原創市集插畫。座標以中央廣場的地面為基準。
+  function winterFigure(x, y, scale, coat, hat, pose, skin) {
+    const arm = {
+      wave: 'M-5-12 Q-10-10-12-19 M5-12 Q8-9 9-7',
+      bag: 'M-5-12 Q-8-9-8-6 M5-12 Q9-11 10-6',
+      mug: 'M-5-12 Q-9-8-4-7 M5-12 Q9-7 2-9',
+      walk: 'M-5-12 L-10-8 M5-12 L9-15'
+    }[pose];
+    const accessory = pose === 'bag' ? '<path d="M7-5h8l2 9H5z" fill="#D99B79"/><path d="M9-5q1-7 4 0" fill="none" stroke="#78504D" stroke-width="1.7"/>' :
+      pose === 'mug' ? '<path d="M-3-11h7v5h-7z" fill="#FEF0C7"/><path d="M4-10q6 0 0 4" fill="none" stroke="#FEF0C7" stroke-width="2"/>' : '';
+    return '<g class="winter-person" transform="translate('+x+' '+y+') scale('+scale+')">'+
+      '<ellipse cx="1" cy="2" rx="10" ry="3" fill="#566D82" opacity=".21"/>'+
+      '<path d="'+(pose === 'walk' ? 'M-3-3l-5 5m10-5 5 4' : 'M-3-4v5m6-5 1 5')+'" fill="none" stroke="#39445C" stroke-width="4.8" stroke-linecap="round"/>'+
+      '<path d="M-4-18 Q-9-15-8-4 Q0 0 8-4 L6-14 Q4-18 2-18Z" fill="'+coat+'"/>'+
+      '<path d="'+arm+'" fill="none" stroke="'+coat+'" stroke-width="4.4" stroke-linecap="round"/>'+
+      '<path d="M-5-17q5 3 10 0l-1 4-3 1 2 6-4 1-2-8-3-1z" fill="'+hat+'"/>'+
+      '<circle cy="-22" r="6.6" fill="'+skin+'"/><path d="M-7-23q-1-10 6-10 7-1 8 8v2z" fill="'+hat+'"/>'+
+      '<path d="M-7-23q6-3 14-1" fill="none" stroke="'+hat+'" stroke-width="3" stroke-linecap="round"/>'+
+      '<circle cx="-1" cy="-33" r="2.7" fill="#FFF1DC"/><circle cx="-2.8" cy="-21" r=".85" fill="#493640"/><circle cx="2.3" cy="-21" r=".85" fill="#493640"/>'+
+      '<path d="M-1.2-18.5q1.4 1 2.7-.4" fill="none" stroke="#985D59" stroke-width=".8" stroke-linecap="round"/>'+accessory+'</g>';
+  }
+
+  function winterBooth(x, y, scale, canopy, side, goods) {
+    const stock = {
+      cocoa: '<path d="M-20-16h8v6h-8zm13 0h8v6h-8z" fill="#FCE9CA"/><path d="M-12-15q4 0 1 3m12-3q4 0 1 3" stroke="#FCE9CA" stroke-width="2" fill="none"/><path d="M8-12q0-5 4-6h8l2 8H8z" fill="#9CBDB6"/>',
+      toys: '<circle cx="-14" cy="-16" r="5.6" fill="#C78B64"/><circle cx="-18" cy="-20" r="2.5" fill="#C78B64"/><circle cx="-10" cy="-20" r="2.5" fill="#C78B64"/><path d="M0-19h11v10H0z" fill="#DC8E9B"/><path d="M4-19h3v10H4z" fill="#F7DD99"/><path d="m14-11 4-10 5 10z" fill="#829F98"/>',
+      pastry: '<path d="M-22-11q0-10 9-10t10 10zm25 0q0-8 8-8t9 8z" fill="#DAA360"/><path d="m-17-17 3 3m2-5 3 3m15 0 3 2" stroke="#FBE7B4" stroke-width="2" stroke-linecap="round"/>'
+    }[goods];
+    return '<g class="winter-booth" transform="translate('+x+' '+y+') scale('+scale+')">'+
+      '<ellipse cy="2" rx="40" ry="7" fill="#67768C" opacity=".2"/>'+
+      '<path d="M-31-44 23-44 35-35 35-2 23 4-31-1Z" fill="#976650"/><path d="M23-42 35-35V-2L23 4z" fill="#775563"/>'+
+      '<path d="M-26-34 19-31 19-10-26-13z" fill="#FFE0A1"/>'+
+      '<circle cx="1" cy="-25" r="5" fill="#D59E79"/><path d="M-5-26q1-10 10-3v3z" fill="'+side+'"/><path d="M-6-16q0-8 7-8t8 10z" fill="'+side+'"/>'+
+      '<path d="M-33-13 23-10 36-15v4L23-6l-56-4z" fill="#ECBB81"/>'+stock+
+      '<path d="M-38-42-24-59 29-55 38-38 24-34z" fill="'+canopy+'"/><path d="m-38-42 62 8v7l-62-7z" fill="'+canopy+'"/>'+
+      '<path d="m24-34 14-4v7l-14 4z" fill="'+side+'"/>'+
+      '<path d="m-28-41 13-16 7 1-12 16zm20 3 10-17 7 1-8 17zm20 3 7-18 7 1-5 19z" fill="#FFF0D6"/>'+
+      '<path d="m-26-58 55 4" stroke="#F9F4E9" stroke-width="5" stroke-linecap="round"/>'+
+      '<path d="M-34-34q27 12 56 7" fill="none" stroke="#6A5253" stroke-width="1.6"/>'+
+      '<g fill="#FFE6A4"><circle cx="-28" cy="-31.5" r="2.1"/><circle cx="-13" cy="-27" r="2.1"/><circle cx="3" cy="-25" r="2.1"/><circle cx="17" cy="-26" r="2.1"/></g></g>';
+  }
+
+  function winterTree() {
+    const baubles = ['#ECACA4','#F5CE84','#ABB8D5','#C95141','#A4C8C5'];
+    const ornaments = [[-38,-30,6],[11,-29,5],[42,-48,5],[-14,-52,5],[22,-69,6],[-38,-79,4],[4,-87,4],[-19,-104,5],[22,-118,4],[-5,-138,4],[6,-153,3]];
+    const boughs = [[0,-11,66,83],[0,-51,55,76],[0,-88,43,66],[0,-119,32,57],[0,-146,21,43]];
+    const layers = boughs.map(([x,y,w,h],i) => '<g transform="translate('+x+' '+y+') scale('+w+' '+h+')">'+
+      '<path d="M0-1 C-.17-.71-.58-.35-.97-.09 Q-1.1.01-.86.02 Q-.64.12-.47.055 Q-.2.19.03.09 Q.31.23.51.09 Q.8.16.96.01 Q1.03-.025.91-.12 C.51-.45.24-.72 0-1Z" fill="'+['#31585A','#3B6464','#47716D','#507974','#5A817B'][i]+'"/>'+
+      '<path d="M.02-.89Q.42-.39.91-.10Q1.02-.01.9.03Q.7.11.53.07Q.64-.02.57-.09Q.35-.32.02-.89Z" fill="#284B52" opacity=".49"/>'+
+      '<path d="M-.85-.15Q-.61-.38-.42-.53Q-.49-.3-.68-.18Q-.55-.15-.42-.22Q-.49-.09-.73-.085Q-.83-.06-.85-.15Z" fill="#E6EEE7"/>'+
+      '</g>').join('');
+    const balls = ornaments.map(([x,y,r], i) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+baubles[i%5]+'" stroke="#47605F" stroke-width="1"/><circle cx="'+(x-r*.32)+'" cy="'+(y-r*.34)+'" r="'+r*.25+'" fill="#FFF4D9"/>').join('');
+    return '<g class="winter-tree"><ellipse cy="5" rx="66" ry="13" fill="#81939B" opacity=".29"/><path d="M-8-25H7l3 29q-8 6-18 1z" fill="#806252"/>'+layers+
+      '<g fill="none" stroke="#E7BE7F" stroke-width="2.2" stroke-linecap="round"><path d="M-49-48Q-12-11 46-41"/><path d="M-40-85Q-7-54 39-71"/><path d="M-27-119Q0-96 26-106"/><path d="M-17-148Q2-134 18-136"/></g>'+balls+
+      '<g transform="translate(0 -195)"><circle r="29" fill="url(#marketStarGlow)"/><path d="m0-16 4.8 10 11.3 1.6-8 8.1 1.8 11.2L0 9.5l-9.9 5.4L-8 3.7l-8-8.1 11.2-1.6z" fill="#FFDA87" stroke="#E5A759" stroke-width="2.1" stroke-linejoin="round"/><path d="m0-10 1 9 9-1-8 4-2 6z" fill="#FFF0BF"/></g>'+
+      '<g transform="translate(-26 0)"><rect x="-12" y="-10" width="24" height="16" rx="2" fill="#C65754"/><path d="M-2-10h4V6h-4z" fill="#F8D68A"/><rect x="14" y="-8" width="17" height="13" rx="2" fill="#BCA7C7"/><path d="M20-8h3V5h-3z" fill="#F8E5B1"/></g></g>';
+  }
+
+  function drawWinterMarket(g, c) {
+    const group = svgEl('g', { transform: 'translate('+c.x+' '+c.y+')', 'aria-hidden':'true' }, g);
+    // 固定插圖，只有本檔定義的造型與色票會進入 SVG。
+    group.innerHTML = '<defs><radialGradient id="marketStarGlow"><stop stop-color="#FFF0AE" stop-opacity=".76"/><stop offset=".38" stop-color="#F7C881" stop-opacity=".33"/><stop offset="1" stop-color="#F7C881" stop-opacity="0"/></radialGradient></defs>'+
+      '<ellipse cy="8" rx="144" ry="35" fill="#D8C9BE" opacity=".39"/><ellipse cy="9" rx="133" ry="31" fill="#F3E6D2"/>'+
+      '<g fill="none" stroke="#DABDA2" stroke-width="1.7" opacity=".74"><ellipse cy="8" rx="119" ry="26"/><ellipse cy="8" rx="98" ry="21"/></g>'+
+      winterBooth(-112,-15,.78,'#BF6978','#944F62','cocoa')+winterBooth(110,-19,.81,'#72959A','#496C7B','toys')+
+      winterFigure(-72,-6,.73,'#AC7F9C','#F0BF86','mug','#BA8569')+winterFigure(73,-12,.70,'#71899C','#DD94A3','wave','#E8B490')+
+      winterTree()+
+      winterBooth(-109,25,.72,'#C9884C','#915754','pastry')+
+      winterFigure(-63,30,.84,'#C8594C','#EDD29B','mug','#E7AD8A')+winterFigure(-43,28,.61,'#8EA9AB','#D997A5','wave','#B78069')+
+      winterFigure(35,28,.83,'#7988AC','#DEA7B5','bag','#A87459')+winterFigure(57,34,.60,'#DCB778','#7B9598','walk','#E9BB9E')+
+      winterFigure(92,18,.79,'#AE7287','#F3CB8C','wave','#D29B79')+
+      '<g stroke="#835F53" stroke-width="3" stroke-linecap="round"><path d="M-152-15v-41m306 41v-41"/></g>'+
+      '<g fill="none" stroke="#A67B5C" stroke-width="1.6"><path d="M-152-56q35 23 68 4m165-1q35 20 73-3"/></g>'+
+      '<g fill="#F6CF86"><circle cx="-144" cy="-51.5" r="2.8"/><circle cx="-130" cy="-46" r="2.8"/><circle cx="-115" cy="-44.5" r="2.8"/><circle cx="-100" cy="-46" r="2.8"/><circle cx="95" cy="-47.9" r="2.8"/><circle cx="111" cy="-44.5" r="2.8"/><circle cx="128" cy="-45.5" r="2.8"/><circle cx="144" cy="-50.5" r="2.8"/></g>';
+  }
+
+  function drawNeighbourVisitors(g, z, c) {
+    const streets = {
+      chip:[[-57,10,.73,'#9A84A1','#EDD09F','walk'],[55,11,.66,'#BF716B','#B1CECC','wave']],
+      fab:[[56,8,.72,'#828CA5','#EAB991','bag']],
+      mem:[[-65,6,.76,'#CA846D','#EFE4BC','walk']],
+      plat:[[-61,7,.70,'#A6799A','#ECD398','mug']],
+      space:[[54,8,.77,'#B17F91','#E6BA84','wave'],[73,12,.53,'#768D9E','#DCA5AD','wave']],
+      broad:[[-42,15,.72,'#B57972','#F1C989','bag']],
+      tech:[[-59,12,.70,'#818AA8','#DFA2AF','walk']],
+      lev:[[-54,12,.78,'#B67D86','#ECCD94','mug']]
+    };
+    if (!streets[z.id]) return;
+    const group = svgEl('g', { transform: 'translate('+c.x+' '+c.y+')', 'aria-hidden':'true' }, g);
+    group.innerHTML = streets[z.id].map((args,i) => winterFigure(...args, i ? '#E6B592' : '#CA9478')).join('');
+  }
+
+  function drawDeco(g, z, c) {
+    switch (z.deco) {
+      case "towers": {
+        var t1 = prism(g, c, -0.38, -0.32, 0.22, 0.22, 120, BLD); windows(g, c, -0.38, -0.1, 0.22, 120, 5);
+        prism(g, c, -0.08, -0.4, 0.2, 0.2, 88, BLD2);
+        prism(g, c, 0.18, -0.3, 0.18, 0.18, 64, BLD); windows(g, c, 0.18, -0.12, 0.18, 64, 3);
+        lights(g, t1.a, t1.b, 5);
+        break;
+      }
+      case "factory": {
+        var f = prism(g, c, -0.36, -0.3, 0.5, 0.26, 40, BLD); windows(g, c, -0.36, -0.04, 0.5, 40, 1);
+        prism(g, c, 0.2, -0.36, 0.08, 0.08, 96, RED);
+        prism(g, c, 0.2, -0.36, 0.08, 0.08, 104, { left: "#E4E9F4", right: "#ABBCCF", top: "#FFFFFF" });
+        lights(g, f.e, f.d, 6);
+        break;
+      }
+      case "ice": {
+        prism(g, c, -0.34, -0.3, 0.3, 0.3, 24, BLD2);
+        prism(g, c, -0.3, -0.26, 0.22, 0.22, 48, BLD2);
+        var top = prism(g, c, -0.26, -0.22, 0.14, 0.14, 70, { left: "#ABBCCF", right: "#8FA2BA", top: "#E4E9F4" });
+        prism(g, c, 0.08, -0.36, 0.22, 0.14, 34, BLD);
+        lights(g, top.e, top.b, 4);
+        break;
+      }
+      case "antenna": {
+        var a1 = prism(g, c, -0.36, -0.3, 0.24, 0.24, 92, BLD); windows(g, c, -0.36, -0.06, 0.24, 92, 4);
+        var mid = { x: (a1.a.x + a1.d.x) / 2, y: (a1.a.y + a1.d.y) / 2 };
+        svgEl("line", { x1: mid.x, y1: mid.y, x2: mid.x, y2: mid.y - 36, stroke: "#ABBCCF", "stroke-width": 3 }, g);
+        svgEl("circle", { cx: mid.x, cy: mid.y - 38, r: 4, fill: "#C43826", "class": "twinkle" }, g);
+        prism(g, c, -0.04, -0.38, 0.22, 0.2, 58, BLD2);
+        prism(g, c, 0.22, -0.26, 0.14, 0.14, 40, BLD);
+        break;
+      }
+      case "tree":
+        drawWinterMarket(g, c);
+        break;
+      case "rocket": {
+        var pad = prism(g, c, -0.2, -0.3, 0.3, 0.3, 10, BLD);
+        var rb = prism(g, c, -0.1, -0.2, 0.1, 0.1, 110, { left: "#E4E9F4", right: "#ABBCCF", top: "#FFFFFF" });
+        var tip = { x: (rb.a.x + rb.d.x) / 2, y: (rb.a.y + rb.d.y) / 2 };
+        svgEl("polygon", { points: pts([rb.e, rb.d, rb.b, { x: tip.x, y: tip.y - 34 }]), fill: "#C43826" }, g);
+        prism(g, c, 0.2, -0.32, 0.18, 0.12, 30, BLD2);
+        lights(g, pad.e, pad.d, 5);
+        break;
+      }
+      case "boats": {
+        for (var i = 0; i < 3; i++) prism(g, c, -0.38 + i * 0.16, -0.36, 0.12, 0.2, 16 + i * 4, i === 1 ? GOLD : BLD);
+        prism(g, c, 0.14, -0.32, 0.12, 0.3, 8, BLD2);
+        pine(g, local(c, 0.3, -0.36), 0.7);
+        break;
+      }
+      case "crane": {
+        prism(g, c, -0.36, -0.3, 0.14, 0.12, 18, RED);
+        prism(g, c, -0.2, -0.3, 0.14, 0.12, 18, BLD);
+        prism(g, c, -0.36, -0.16, 0.14, 0.12, 18, GOLD);
+        var cb = prism(g, c, 0.14, -0.34, 0.06, 0.06, 100, BLD);
+        svgEl("line", { x1: cb.a.x, y1: cb.a.y, x2: cb.a.x - 90, y2: cb.a.y + 10, stroke: "#DAA360", "stroke-width": 4 }, g);
+        svgEl("line", { x1: cb.a.x - 80, y1: cb.a.y + 9, x2: cb.a.x - 80, y2: cb.a.y + 46, stroke: "#ABBCCF", "stroke-width": 2 }, g);
+        break;
+      }
+      case "lighthouse": {
+        var lb = local(c, 0.1, 0.1);
+        svgEl("polygon", { points: pts([{ x: lb.x - 14, y: lb.y }, { x: lb.x + 14, y: lb.y }, { x: lb.x + 9, y: lb.y - 84 }, { x: lb.x - 9, y: lb.y - 84 }]), fill: "#FFFFFF", stroke: "#3F5372", "stroke-width": 2 }, g);
+        [14, 42, 70].forEach(function (yy) {
+          var w0 = 14 - (yy / 84) * 5, w1 = 14 - ((yy + 12) / 84) * 5;
+          svgEl("polygon", { points: pts([{ x: lb.x - w0, y: lb.y - yy }, { x: lb.x + w0, y: lb.y - yy }, { x: lb.x + w1, y: lb.y - yy - 12 }, { x: lb.x - w1, y: lb.y - yy - 12 }]), fill: "#C43826" }, g);
+        });
+        svgEl("rect", { x: lb.x - 10, y: lb.y - 98, width: 20, height: 14, fill: "#DAA360", "class": "twinkle" }, g);
+        svgEl("polygon", { points: pts([{ x: lb.x - 12, y: lb.y - 98 }, { x: lb.x + 12, y: lb.y - 98 }, { x: lb.x, y: lb.y - 112 }]), fill: "#C43826" }, g);
+        var bg = svgEl("g", { transform: "translate(" + lb.x + "," + (lb.y - 91) + ")" }, g);
+        svgEl("polygon", { points: "0,0 80,-18 80,14", fill: "#DAA360", "class": "beam" }, bg);
+        svgEl("polygon", { points: "0,0 -70,-14 -70,12", fill: "#DAA360", "class": "beam" }, bg);
+        break;
+      }
+      default:
+        throw new Error("未定義的裝飾類型：" + z.deco);
+    }
+  }
+
+  /* ---------- 全景 ---------- */
+  function drawMap() {
+    var svg = must("map");
+    var defs = svgEl("defs", {}, svg);
+    var sky = svgEl("linearGradient", { id: "sky", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    svgEl("stop", { offset: "0", "stop-color": "#111B2C" }, sky);
+    svgEl("stop", { offset: "1", "stop-color": "#172439" }, sky);
+    var sea = svgEl("radialGradient", { id: "sea", cx: "50%", cy: "60%", r: "60%" }, defs);
+    svgEl("stop", { offset: "0", "stop-color": "#3F5372" }, sea);
+    svgEl("stop", { offset: "1", "stop-color": "#172439" }, sea);
+
+    svgEl("rect", { x: 0, y: 0, width: 1200, height: 720, fill: "url(#sky)" }, svg);
+    for (var s = 0; s < 70; s++) {
+      svgEl("circle", { cx: (s * 197) % 1200, cy: (s * 61) % 260, r: s % 5 === 0 ? 1.8 : 1, fill: "#E4E9F4", opacity: 0.6, "class": s % 4 === 0 ? "twinkle" : "" }, svg);
+    }
+    svgEl("circle", { cx: 1080, cy: 90, r: 34, fill: "#E4E9F4", opacity: 0.9 }, svg);
+    svgEl("circle", { cx: 1094, cy: 80, r: 30, fill: "#111B2C" }, svg);
+    svgEl("ellipse", { cx: 600, cy: 420, rx: 600, ry: 270, fill: "url(#sea)" }, svg);
+    for (var w = 0; w < 6; w++) {
+      svgEl("path", { d: "M" + (90 + w * 30) + "," + (520 + w * 26) + " q30,-8 60,0 t60,0", stroke: "#ABBCCF", "stroke-width": 1.5, fill: "none", opacity: 0.35 }, svg);
+      svgEl("path", { d: "M" + (960 - w * 24) + "," + (500 + w * 28) + " q30,-8 60,0 t60,0", stroke: "#ABBCCF", "stroke-width": 1.5, fill: "none", opacity: 0.35 }, svg);
+    }
+
+    // 一層霜雪、一層冰壁，沿高低錯落的廣場鋪出步道。
+    const shore = 'M71 295Q91 277 154 263L324 167Q347 150 381 150L512 125Q600 99 686 126L813 149Q854 151 880 169L1054 262Q1117 279 1137 306L1172 368Q1179 383 1162 393L868 563 727 632Q669 663 601 680Q534 667 473 638L295 544 45 399Q27 388 36 367Z';
+    svgEl("path",{d:shore,transform:"translate(0 19)",fill:"#344963"},svg);
+    svgEl("path",{d:shore,transform:"translate(0 9)",fill:"#839AB4"},svg);
+    svgEl("path",{d:shore,fill:"#C8D6E1",stroke:"#EBF0F5","stroke-width":4},svg);
+    const footways = ["M85 372Q310 334 390 244Q474 213 580 295Q645 327 721 279L857 213", "M174 386Q342 418 445 515Q560 575 707 578L868 509Q952 413 1075 379", "M318 466Q431 390 589 347Q777 376 908 475"];
+    footways.forEach(function(d){
+      svgEl("path",{d:d,stroke:"#E8E8E3","stroke-width":14,fill:"none","stroke-linecap":"round"},svg);
+      svgEl("path",{d:d,stroke:"#C7B9A6","stroke-width":1.8,fill:"none","stroke-dasharray":"3 8","stroke-linecap":"round"},svg);
+    });
+    [[111,306,.39],[124,311,.53],[230,251,.55],[245,245,.36],[465,165,.45],[478,164,.33],[736,158,.42],[945,238,.51],[959,239,.34],[1100,317,.46],[1053,427,.46],[183,440,.36],[377,541,.35],[603,624,.41],[617,626,.30]].forEach(function(p){
+      pine(svg,{x:p[0],y:p[1]},p[2]);
+    });
+    var zoneLayer = svgEl("g", {}, svg);
+    var linkLayer = svgEl("g", { "class": "links", id: "linkLayer", "pointer-events": "none" }, svg);
+    var labelLayer = svgEl("g", {}, svg);
+    var boxes = [{ x1:530, x2:670, y1:108, y2:355 }];
+    function hit(b) {
+      for (var i = 0; i < boxes.length; i++) {
+        var o = boxes[i];
+        if (b.x1 < o.x2 && b.x2 > o.x1 && b.y1 < o.y2 && b.y2 > o.y1) return true;
+      }
+      return false;
+    }
+
+    // 由後往前畫，前排蓋住後排
+    var order = ZONES.slice().sort(function (a, b) { return tileCenter(a.gx, a.gy).y - tileCenter(b.gx, b.gy).y; });
+    order.forEach(function (z) {
+      var c = tileCenter(z.gx, z.gy);
+      var count = z.id === "camp" ? CAMP.length + " 個觀念" : TICKERS.filter(function (t) { return t.zone === z.id; }).length + " 檔標的";
+      var g = svgEl("g", { "class": "zone" + (z.warn ? " warn" : ""), "data-zone": z.id, tabindex: 0, role: "button", "aria-label": z.name + "，" + count }, zoneLayer);
+      var lift = svgEl("g", { "class": "lift" }, g);
+      var k = z.id === "camp" ? 1.25 : 0.9;
+      var T = local(c, -0.5 * k, -0.5 * k), R = local(c, 0.5 * k, -0.5 * k), B = local(c, 0.5 * k, 0.5 * k), L = local(c, -0.5 * k, 0.5 * k);
+      svgEl("polygon", { points: pts([L, B, up(B, -16), up(L, -16)]), fill: z.warn ? "#9E2D1F" : "#3F5372" }, lift);
+      svgEl("polygon", { points: pts([B, R, up(R, -16), up(B, -16)]), fill: z.warn ? "#7E2418" : "#2A3A55" }, lift);
+      svgEl("polygon", { points: pts([T, R, B, L]), fill: "#E4E9F4", stroke: z.warn ? "#C43826" : "#FFFFFF", "stroke-width": 2, "class": "top-face" }, lift);
+      drawDeco(lift, z, c);
+      drawNeighbourVisitors(lift, z, c);
+      var lb = svgEl("g", { "class": "zlabel" + (z.warn ? " warn" : ""), "data-label": z.id }, labelLayer);
+      var ly = c.y + (z.id === "camp" ? 64 : z.warn ? 74 : 40);
+      var subText = z.sub + "・" + count;
+      var wdt = Math.max(z.name.length * 16 + 28, subText.length * 12 + 20, 130);
+      boxes.push({ x1: c.x - wdt / 2 - 4, x2: c.x + wdt / 2 + 4, y1: ly - 22, y2: ly + 30 });
+      svgEl("rect", { x: c.x - wdt / 2, y: ly - 18, width: wdt, height: 44, rx: 10 }, lb);
+      var t1 = svgEl("text", { x: c.x, y: ly + 1 }, lb); t1.textContent = z.name;
+      var t2 = svgEl("text", { x: c.x, y: ly + 18, "class": "sub" }, lb); t2.textContent = subText;
+      g.addEventListener("click", function () { openZone(z.id); });
+      lb.addEventListener("click", function () { openZone(z.id); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZone(z.id); } });
+    });
+
+    LINKS.forEach(function (lk) {
+      var a = zoneById(lk.from), b = zoneById(lk.to);
+      var p = tileCenter(a.gx, a.gy), q = tileCenter(b.gx, b.gy);
+      p = { x: p.x, y: p.y - 30 }; q = { x: q.x, y: q.y - 30 };
+      var mx = (p.x + q.x) / 2, my = Math.min(p.y, q.y) - 90;
+      svgEl("path", { d: "M" + p.x + "," + p.y + " Q" + mx + "," + my + " " + q.x + "," + q.y }, linkLayer);
+      var w2 = lk.label.length * 12 + 16;
+      var tries = [0.5, 0.4, 0.6, 0.3, 0.7, 0.25, 0.75, 0.2, 0.8, 0.15, 0.85], offs = [0, -28, 28, -56, 56, -84, 84, -110], lx = 0, ly2 = 0, found = false;
+      for (var j = 0; j < offs.length && !found; j++) {
+        for (var i = 0; i < tries.length; i++) {
+          var t = tries[i], a0 = (1 - t) * (1 - t), a1 = 2 * t * (1 - t), a2 = t * t;
+          lx = a0 * p.x + a1 * mx + a2 * q.x; ly2 = a0 * p.y + a1 * my + a2 * q.y + offs[j];
+          if (!hit({ x1: lx - w2 / 2, x2: lx + w2 / 2, y1: ly2 - 13, y2: ly2 + 11 })) { found = true; break; }
+        }
+      }
+      boxes.push({ x1: lx - w2 / 2 - 4, x2: lx + w2 / 2 + 4, y1: ly2 - 15, y2: ly2 + 13 });
+      var lg = svgEl("g", { "class": "lbl" }, linkLayer);
+      svgEl("rect", { x: lx - w2 / 2, y: ly2 - 12, width: w2, height: 22, rx: 11 }, lg);
+      var tt = svgEl("text", { x: lx, y: ly2 + 4 }, lg); tt.textContent = lk.label;
+    });
+  }
+
+  /* ---------- 卡片 ---------- */
+  function centerWinterViewport() {
+    const port = document.querySelector(".winter-viewport");
+    if (port && port.scrollWidth > port.clientWidth) port.scrollLeft = (port.scrollWidth - port.clientWidth) / 2;
+  }
+
+  function sourceLink(item, card) {
+    var line = el("p", { className: "src" }, "資料來源　", card);
+    el("a", { href: item.url, target: "_blank", rel: "noopener noreferrer" }, item.src, line);
+  }
+
+  var readings = [
+  {
+    "tickers": [
+      "NVDA"
+    ],
+    "label": "輝達（NVDA）深陷多重調查與治理風暴！美財長貝森特定調黃仁勳為「外部人」，股價重挫、台廠供應鏈影響一次看｜股市話題",
+    "url": "https://www.sinotrade.com.tw/richclub/hotstock/-6b039995af92d63acfa94848",
+    "published": "2026-11-23"
+  },
+  {
+    "tickers": [
+      "SPCX"
+    ],
+    "label": "SpaceX 曝燃料電池大單，Bloom Energy 飆 18%、台廠高力、康舒、宏致概念股同步漲停｜股市話題",
+    "url": "https://www.sinotrade.com.tw/richclub/hotstock/-6b0e472ce03d63013de6ed6c",
+    "published": "2026-12-01"
+  },
+  {
+    "tickers": [
+      "MU"
+    ],
+    "label": "HBM 需求爆發！記憶體概念股有哪些？美光（MU）、SK 海力士如何受惠？｜美股產業",
+    "url": "https://www.sinotrade.com.tw/richclub/USindustry/-6a4f568bb8eeece4f990c1b1",
+    "published": "2026-07-09"
+  },
+  {
+    "tickers": [
+      "QQQ",
+      "VOO"
+    ],
+    "label": "2026大家都在買哪些美股ETF？VOO、QQQ、SMH⋯10檔熱門排行榜：費用率、規模、績效一次看",
+    "url": "https://www.sinotrade.com.tw/richclub/USstock/-6abf1bcd739bb00079c3cf5a",
+    "published": "2026-10-02"
+  }
+];
+
+  function tickerCard(t, parent) {
+    var card = el("article", { className: "card", id: "card-" + t.id }, null, parent);
+    var r1 = el("div", { className: "row1" }, null, card);
+    el("span", { className: "tk" }, t.id, r1);
+    el("span", { className: "nm" }, t.name, r1);
+    el("span", { className: "tag" + (t.lev ? " lev" : "") }, t.type, r1);
+    var pr = el("div", { className: "price" }, null, card);
+    el("span", {}, "價格", pr);
+    el("b", {}, "示意，非即時行情", pr);
+    var d = el("p", {}, null, card);
+    el("span", { className: "k" }, "是什麼：", d);
+    d.appendChild(document.createTextNode(t.desc));
+    if (t.lev) el("div", { className: "risk", role: "note" }, "風險提醒：" + LEV_RISK, card);
+    if (t.rel.length) el("div", { className: "rel" }, "協作線：" + t.rel.join("；"), card);
+    var relatedId = { GOOG: "GOOGL", GOOGL: "GOOG", QQQ: "QQQM", QQQM: "QQQ", QLD: "QQQ", NVDL: "NVDA" }[t.id];
+    if (relatedId) {
+      var target = TICKERS.find(function (item) { return item.id === relatedId; });
+      var visit = el("button", { className: "go", type: "button" }, "查看關聯卡 " + relatedId, card);
+      visit.addEventListener("click", function () { openZone(target.zone, target.id); });
+    }
+    var reading = readings.find(function (item) { return item.tickers.includes(t.id); });
+    if (reading) {
+      var line = el("p", { className: "reading" }, "豐雲學堂延伸閱讀　", card);
+      el("a", { href: reading.url, target: "_blank", rel: "noopener noreferrer" }, reading.label + "（另開視窗）", line);
+      el("small", { style: "display:block" }, "發文日期 " + reading.published, line);
+    }
+    sourceLink(t, card);
+    if (t.lev) sourceLink({ src: "美國證管會槓桿 ETF 投資人說明", url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec" }, card);
+    el("div", { className: "disc" }, DISCLAIMER, card);
+    return card;
+  }
+
+  function campCard(c, parent) {
+    var card = el("article", { className: "card" }, null, parent);
+    var r1 = el("div", { className: "row1" }, null, card);
+    el("span", { className: "tk", style: "font-size:18px" }, c.title, r1);
+    el("p", {}, c.body, card);
+    sourceLink(c, card);
+    if (c.title === "複委託是什麼") {
+      el("button", { type: "button", className: "go", "data-open-practice": "true", "aria-haspopup": "dialog" }, "用虛構股票試填限價單", card);
+    }
+    if (c.jump) {
+      var b = el("button", { className: "go" }, "打開時間軸", card);
+      b.addEventListener("click", function () { closeDrawer(); switchView(c.jump); });
+    }
+  }
+
+  /* ---------- 側欄 ---------- */
+  var lastFocus = null;
+  function openZone(zoneId, focusTicker) {
+    var z = zoneById(zoneId);
+    if (!must("drawer").classList.contains("open")) lastFocus = document.activeElement;
+    must("drawerTitle").textContent = z.name;
+    must("drawerDesc").textContent = z.desc;
+    var body = must("drawerBody");
+    body.textContent = "";
+    if (z.id === "camp") CAMP.forEach(function (c) { campCard(c, body); });
+    else TICKERS.filter(function (t) { return t.zone === z.id; }).forEach(function (t) { tickerCard(t, body); });
+    document.querySelectorAll(".zone").forEach(function (n) { n.classList.toggle("selected", n.getAttribute("data-zone") === zoneId); });
+    var dr = must("drawer");
+    dr.inert = false;
+    dr.classList.add("open"); dr.setAttribute("aria-hidden", "false");
+    must("scrim").classList.add("show");
+    body.scrollTop = 0;
+    if (focusTicker) {
+      var c = document.getElementById("card-" + focusTicker);
+      if (c) { c.scrollIntoView({ block: "start" }); c.classList.add("flash"); setTimeout(function () { c.classList.remove("flash"); }, 1600); }
+    }
+    must("drawerClose").focus();
+  }
+  function closeDrawer() {
+    var dr = must("drawer");
+    if (!dr.classList.contains("open")) return;
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+    dr.classList.remove("open"); dr.inert = true; dr.setAttribute("aria-hidden", "true");
+    must("scrim").classList.remove("show");
+    document.querySelectorAll(".zone").forEach(function (n) { n.classList.remove("selected"); });
+    lastFocus = null;
+  }
+
+  /* ---------- 清單 ---------- */
+  var activeFilter = "all", query = "";
+  function buildFilters() {
+    var box = must("filters");
+    var opts = [{ id: "all", name: "全部" }].concat(ZONES.filter(function (z) { return z.id !== "camp"; }));
+    opts.forEach(function (o) {
+      var b = el("button", { className: "chip", "aria-pressed": o.id === "all" ? "true" : "false", "data-f": o.id }, o.name, box);
+      b.addEventListener("click", function () {
+        activeFilter = o.id;
+        box.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+        renderList();
+      });
+    });
+    var s = el("input", { className: "search", type: "search", placeholder: "搜尋代號或名稱，例如 NVDA", "aria-label": "搜尋標的" }, null, box);
+    s.addEventListener("input", function () { query = s.value.trim().toLowerCase(); renderList(); });
+  }
+  function renderList() {
+    var root = must("listGroups");
+    root.textContent = "";
+    var shown = 0;
+    ZONES.forEach(function (z) {
+      if (z.id === "camp") return;
+      if (activeFilter !== "all" && activeFilter !== z.id) return;
+      var items = TICKERS.filter(function (t) {
+        return t.zone === z.id && (!query || t.id.toLowerCase().indexOf(query) > -1 || t.name.toLowerCase().indexOf(query) > -1);
+      });
+      if (!items.length) return;
+      var g = el("section", { className: "group" }, null, root);
+      el("h3", {}, z.name + "（" + items.length + "）", g);
+      var grid = el("div", { className: "grid" }, null, g);
+      items.forEach(function (t) {
+        shown++;
+        var b = el("button", { className: "mini" + (t.lev ? " lev" : ""), "aria-label": t.id + " " + t.name + "，開啟卡片" }, null, grid);
+        el("b", {}, t.id, b);
+        el("span", {}, t.name, b);
+        el("div", { className: "t" }, t.type + "・價格示意", b);
+        b.addEventListener("click", function () { openZone(t.zone, t.id); });
+      });
+    });
+    if (!shown) el("p", { className: "empty" }, "找不到符合條件的標的。", root);
+  }
+
+  /* ---------- 時間 ---------- */
+  var SEASONS = [
+    { id: "winter", name: "冬令時間", note: "約 11 月至 3 月", segs: [[0, 300, "reg", "盤中"], [300, 540, "aft", "盤後"], [540, 1020, "off", "本圖時段外"], [1020, 1350, "pre", "盤前"], [1350, 1440, "reg", "盤中"]] },
+    { id: "summer", name: "夏令時間", note: "約 3 月至 11 月", segs: [[0, 240, "reg", "盤中"], [240, 480, "aft", "盤後"], [480, 960, "off", "本圖時段外"], [960, 1290, "pre", "盤前"], [1290, 1440, "reg", "盤中"]] }
+  ];
+  function etInfo(now) {
+    var f = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false, timeZoneName: "short" });
+    var parts = {};
+    f.formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+    var h = parseInt(parts.hour, 10) % 24, m = parseInt(parts.minute, 10);
+    if (isNaN(h) || isNaN(m)) throw new Error("無法取得美東時間");
+    return { mins: h * 60 + m, text: (h < 10 ? "0" : "") + h + ":" + parts.minute, wd: parts.weekday, winter: parts.timeZoneName === "EST" };
+  }
+  function twInfo(now) {
+    var f = new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", hour12: false });
+    var parts = {};
+    f.formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+    var h = parseInt(parts.hour, 10) % 24, m = parseInt(parts.minute, 10);
+    return { mins: h * 60 + m, text: (h < 10 ? "0" : "") + h + ":" + parts.minute };
+  }
+  function session(et) {
+    if (et.wd === "Sat" || et.wd === "Sun") return "週末休市";
+    if (et.mins >= 240 && et.mins < 570) return "盤前";
+    if (et.mins >= 570 && et.mins < 960) return "盤中";
+    if (et.mins >= 960 && et.mins < 1200) return "盤後";
+    return "本圖時段外";
+  }
+  function fmt(m) { var h = Math.floor(m / 60) % 24, mm = m % 60; return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm; }
+
+  function buildTimeline() {
+    var root = must("timeline");
+    var now = new Date(), et = etInfo(now), tw = twInfo(now);
+    var current = et.winter ? "winter" : "summer";
+    must("seasonNow").textContent = "目前是" + (et.winter ? "冬令時間" : "夏令時間") + "（依美東時區換算）";
+    SEASONS.forEach(function (s) {
+      var row = el("div", { className: "tl-row" + (s.id === current ? "" : " dim") }, null, root);
+      var lab = el("div", { className: "lab" }, null, row);
+      el("b", {}, s.name + (s.id === current ? "（現在）" : ""), lab);
+      el("span", {}, s.note, lab);
+      var tr = el("div", { className: "track", role: "img" }, null, row);
+      var desc = [];
+      s.segs.forEach(function (g) {
+        var seg = el("div", { className: "seg " + g[2], style: "left:" + (g[0] / 14.4) + "%;width:" + ((g[1] - g[0]) / 14.4) + "%" }, null, tr);
+        seg.textContent = g[1] - g[0] >= 120 ? g[3] + " " + fmt(g[0]) + "~" + fmt(g[1] === 1440 ? 0 : g[1]) : fmt(g[0]);
+        seg.title = g[3] + " " + fmt(g[0]) + " 至 " + fmt(g[1] === 1440 ? 0 : g[1]);
+        desc.push(g[3] + " " + fmt(g[0]) + " 至 " + fmt(g[1] === 1440 ? 0 : g[1]));
+      });
+      tr.setAttribute("aria-label", s.name + "，台灣時間：" + desc.join("，"));
+      if (s.id === current) el("div", { className: "now", style: "left:" + (tw.mins / 14.4) + "%", title: "台灣時間 " + tw.text }, null, row.querySelector(".track").parentNode).style.left = "calc(" + (tw.mins / 14.4) + "% )";
+    });
+    var ticks = el("div", { className: "ticks" }, null, root);
+    for (var h = 0; h <= 24; h += 3) el("span", { style: "left:" + (h / 24 * 100) + "%" }, (h < 10 ? "0" : "") + h + ":00", ticks);
+
+    var log = must("dayLog");
+    [["17:00", "盤前開始（美東 04:00）"], ["22:30", "開盤，一般交易時段開始（美東 09:30）"], ["05:00", "隔天清晨收盤，盤後開始（美東 16:00）"], ["09:00", "盤後結束（美東 20:00）"]].forEach(function (r) {
+      var li = el("li", {}, null, log);
+      el("b", {}, r[0] + " ", li);
+      li.appendChild(document.createTextNode(r[1]));
+    });
+  }
+
+  function updateLog() {
+    var now = new Date(), et = etInfo(now), tw = twInfo(now);
+    must("logTw").textContent = tw.text;
+    must("logEt").textContent = et.text + (et.winter ? "（EST）" : "（EDT）");
+    must("logStatus").textContent = session(et);
+    must("logSeason").textContent = et.winter ? "冬令：盤中為台灣 22:30 至 05:00" : "夏令：盤中為台灣 21:30 至 04:00";
+  }
+
+  /* ---------- 檢視切換 ---------- */
+  function switchView(id) {
+    document.querySelectorAll(".view").forEach(function (v) { v.classList.toggle("active", v.id === id); });
+    document.querySelectorAll("#viewTabs button").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-view") === id ? "true" : "false"); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 導覽 ---------- */
+  var STEPS = [
+    { sel: null, title: "歡迎來到美股介紹模擬島", text: "這是一座聖誕雪島。每一格島嶼是一個美股主題，點進去就能看到標的卡片。跟著 6 個步驟走一圈，大約 1 分鐘。", view: "viewMap" },
+    { sel: "#map", title: "全景：一格一主題", text: "9 格島嶼由後往前排：晶片、製造、記憶體在後排，ETF 與槓桿燈塔在前排，新手營地在正中央。", view: "viewMap" },
+    { sel: '[data-zone="fab"]', title: "點一格，看卡片", text: "點晶圓製造港灣，讀一張美股公司卡片。卡片裡有公司介紹及官方資料連結。", view: "viewMap" },
+    { sel: "#toggleLinks", title: "協作線", text: "金色虛線把有關係的島嶼連起來，例如 NVDL 的單日目標連動 NVDA。可以用這顆按鈕開關。", view: "viewMap" },
+    { sel: "#viewTabs", title: "三種檢視", text: "全景看關係，清單用代號搜尋，時間看美股在台灣幾點開盤。", view: "viewMap" },
+    { sel: "#islandLog", title: "島嶼日誌", text: "對照台灣與美東的時鐘，看看一般交易日的標準時段。實際開休市依交易所日曆。", view: "viewMap" },
+    { sel: "#disclaimer", title: "先看清楚再出發", text: "所有內容僅為說明，非投資建議。價格都是示意，槓桿 ETF 請先讀燈塔的風險說明。", view: "viewMap" }
+  ];
+  var stepIdx = 0;
+  function placeTour() {
+    var st = STEPS[stepIdx];
+    var ring = must("tourRing"), box = must("tourBox");
+    must("tourStep").textContent = stepIdx === 0 ? "HELLO / 00" : (stepIdx < 10 ? "0" : "") + stepIdx + " / 0" + (STEPS.length - 1);
+    must("tourTitle").textContent = st.title;
+    must("tourText").textContent = st.text;
+    must("tourBar").style.width = (stepIdx / (STEPS.length - 1) * 100) + "%";
+    must("tourPrev").disabled = stepIdx === 0;
+    must("tourNext").textContent = stepIdx === STEPS.length - 1 ? "開始探索" : "下一步";
+    ring.style.display = "block"; box.style.display = "block";
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (!st.sel) {
+      ring.style.left = vw / 2 + "px"; ring.style.top = vh / 2 + "px"; ring.style.width = "0px"; ring.style.height = "0px";
+      box.style.left = Math.max(12, vw / 2 - box.offsetWidth / 2) + "px"; box.style.top = Math.max(12, vh / 2 - box.offsetHeight / 2) + "px";
+      return;
+    }
+    var t = document.querySelector(st.sel);
+    if (!t) throw new Error("導覽目標不存在：" + st.sel);
+    t.scrollIntoView({ block: "center" });
+    var r = t.getBoundingClientRect(), pad = 6;
+    ring.style.left = (r.left - pad) + "px"; ring.style.top = (r.top - pad) + "px";
+    ring.style.width = (r.width + pad * 2) + "px"; ring.style.height = (r.height + pad * 2) + "px";
+    var bw = box.offsetWidth, bh = box.offsetHeight;
+    var top = r.bottom + 14 + bh < vh ? r.bottom + 14 : (r.top - 14 - bh > 0 ? r.top - 14 - bh : vh - bh - 12);
+    var left = Math.min(Math.max(12, r.left + r.width / 2 - bw / 2), vw - bw - 12);
+    box.style.top = top + "px"; box.style.left = left + "px";
+  }
+  function startTour() { closeDrawer(); switchView("viewMap"); stepIdx = 0; placeTour(); must("tourNext").focus(); }
+  function endTour() { must("tourRing").style.display = "none"; must("tourBox").style.display = "none"; }
+
+  /* ---------- 下雪 ---------- */
+  var snowOn = true, flakes = [], ctx = null, rafId = 0;
+  function initSnow() {
+    var cv = must("snow");
+    ctx = cv.getContext("2d");
+    if (!ctx) throw new Error("瀏覽器不支援 Canvas，無法顯示下雪效果");
+    function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+    resize(); window.addEventListener("resize", resize);
+    for (var i = 0; i < 90; i++) flakes.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: 1 + Math.random() * 2.4, s: 0.4 + Math.random() * 1.1, d: Math.random() * 6.28 });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { snowOn = false; must("toggleSnow").setAttribute("aria-pressed", "false"); return; }
+    loop();
+  }
+  function loop() {
+    var cv = ctx.canvas;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = "rgba(228,233,244,0.85)";
+    flakes.forEach(function (f) {
+      f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.4;
+      if (f.y > cv.height) { f.y = -4; f.x = Math.random() * cv.width; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    });
+    rafId = window.requestAnimationFrame(loop);
+  }
+
+  /* ---------- 燈串 ---------- */
+  function drawGarland() {
+    var g = must("garland");
+    svgEl("path", { d: "M0,3 Q100,12 200,3 T400,3 T600,3 T800,3 T1000,3 T1200,3", stroke: "#3F5372", "stroke-width": 1.5, fill: "none" }, g);
+    for (var i = 0; i < 24; i++) {
+      var x = 25 + i * 50, y = 3 + Math.abs(Math.sin((x / 200) * Math.PI)) * 7;
+      svgEl("circle", { cx: x, cy: y, r: 3, fill: i % 2 ? "#DAA360" : "#C43826", "class": "twinkle" + (i % 3 ? " d2" : "") }, g);
+    }
+  }
+
+  /* ---------- 綁定 ---------- */
+  function bind() {
+    document.querySelectorAll("#viewTabs button").forEach(function (b) {
+      b.addEventListener("click", function () { switchView(b.getAttribute("data-view")); });
+    });
+    document.querySelectorAll("[data-jump]").forEach(function (b) {
+      b.addEventListener("click", function () { switchView(b.getAttribute("data-jump")); });
+    });
+    must("toggleLinks").addEventListener("click", function () {
+      var on = this.getAttribute("aria-pressed") !== "true";
+      this.setAttribute("aria-pressed", on ? "true" : "false");
+      must("linkLayer").classList.toggle("hidden", !on);
+    });
+    must("toggleSnow").addEventListener("click", function () {
+      snowOn = !snowOn;
+      this.setAttribute("aria-pressed", snowOn ? "true" : "false");
+      if (snowOn) loop(); else { window.cancelAnimationFrame(rafId); ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height); }
+    });
+    must("drawerClose").addEventListener("click", closeDrawer);
+    must("scrim").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !document.querySelector("dialog[open]")) { closeDrawer(); endTour(); }
+    });
+    must("startTour").addEventListener("click", startTour);
+    must("tourSkip").addEventListener("click", endTour);
+    must("tourPrev").addEventListener("click", function () { if (stepIdx > 0) { stepIdx--; placeTour(); } });
+    must("tourNext").addEventListener("click", function () {
+      if (stepIdx < STEPS.length - 1) { stepIdx++; placeTour(); } else endTour();
+    });
+    window.addEventListener("resize", function () { if (must("tourBox").style.display === "block") placeTour(); });
+  }
+
+  function showError(err) {
+    var box = document.createElement("div");
+    box.className = "err";
+    box.setAttribute("role", "alert");
+    box.textContent = "頁面載入失敗：" + (err && err.message ? err.message : String(err)) + "。請重新整理，或改用最新版 Chrome、Edge 開啟。";
+    document.body.insertBefore(box, document.body.firstChild);
+  }
+
+  try {
+    drawGarland();
+    drawMap();
+    centerWinterViewport();
+    buildFilters();
+    renderList();
+    buildTimeline();
+    updateLog();
+    setInterval(function () {
+      try { updateLog(); } catch (e) { showError(e); }
+    }, 30000);
+    bind();
+    initSnow();
+  } catch (err) {
+    showError(err);
+  }
+})();
+</script>
 <script>
 (() => {
   'use strict';
-  const stops = [
-    {id:'tree',name:'聖誕樹廣場',short:'交易時間',point:[51,34],focus:[50,24,1.42],scene:'樹頂的金星亮了。台北入夜時，紐約已經開盤了嗎？',topic:'台灣幾點能看一般盤？',fact:'紐約證券交易所一般股票的核心交易時段是美東時間 9:30 至 16:00。換算台灣時間，紐約夏令時間為 21:30 至翌日 4:00，標準時間為 22:30 至翌日 5:00。遇休市或提早收盤，請查當日行事曆。',label:'查交易時段與休市日（NYSE）',url:'https://www.nyse.com/trade/hours-calendars'},
-    {id:'cocoa',name:'熱可可攤',short:'股票',point:[21,44],focus:[17,45,2.25],scene:'你買一杯可可，拿到的是飲料。如果你買一家公司的股票，拿到的是什麼？',topic:'買一股，持有什麼？',fact:'一股股票代表公司所有權的一部分。公司的營運和市場變化都可能影響股價。如果股價下跌，賣出時可能拿回比買入成本更少的金額。',label:'認識股票（Investor.gov）',url:'https://www.investor.gov/introduction-investing/investing-basics/glossary/stock'},
-    {id:'ginger',name:'薑餅麵包攤',short:'ETF',point:[13,69],focus:[7,59,2.55],scene:'禮盒裝了不同餅乾，也可能整盒都是同一種口味。一檔 ETF 裡面又裝了什麼？',topic:'一籃子資產，風險分散了嗎？',fact:'ETF 匯集投資人的資金，持有股票、債券或其他資產。基金份額可在交易所買賣。即使持有多項資產，如果集中在同一產業，價格仍可能一起下跌。先看基金的投資範圍與持有內容。',label:'認識 ETF（Investor.gov）',url:'https://www.investor.gov/introduction-investing/investing-basics/glossary/exchange-traded-fund-etf'},
-    {id:'toys',name:'木屋玩具攤',short:'匯率與費用',point:[82,55],focus:[88,49,2.15],scene:'玩具木屋用美元標價。回到自己的帳戶，看到的美元金額，會等於最後要準備的台幣嗎？',topic:'股價乘以股數後，還要查什麼？',fact:'美元計價的成交價乘以股數，是交易價款。請另確認交割幣別、適用手續費及其他費用。若涉及台幣與美元兌換，匯率也會影響實際台幣成本。正式交易前請以自己的帳戶條件與最新公告核對。',label:'看交割與換匯說明（永豐金證券）',url:'https://www.sinotrade.com.tw/richclub/invest/guide/us-stock-account'}
-  ];
-  const el = id => document.getElementById(id);
-  const dialog = el('visitDialog');
-  const sections = ['map','list','time'];
-  let index = 0;
-  let guided = false;
-  let opener;
-  function setCrop(image,stop) {
-    image.style.setProperty('--x',stop.focus[0]+'%');
-    image.style.setProperty('--y',stop.focus[1]+'%');
-    image.style.setProperty('--zoom',stop.focus[2]);
+
+  const dialog = document.createElement('dialog');
+  dialog.id = 'practiceDialog';
+  dialog.setAttribute('aria-labelledby', 'practiceHeading');
+  dialog.setAttribute('aria-describedby', 'practiceIntro');
+  dialog.innerHTML = `
+    <div class="practice-top">
+      <span>新手營地・紙上練習</span>
+      <button type="button" id="practiceClose" aria-label="關閉練習">×</button>
+    </div>
+    <div class="practice-body">
+      <p class="practice-step" id="practiceStep"></p>
+      <h2 id="practiceHeading" tabindex="-1"></h2>
+      <p id="practiceIntro"></p>
+      <section id="practiceWrite">
+        <form id="practiceForm" method="dialog" novalidate>
+          <div class="practice-fields">
+            <div>
+              <label for="practicePrice">每股限價（美元）</label>
+              <input id="practicePrice" type="text" inputmode="decimal" autocomplete="off" maxlength="28" placeholder="例：25.10" aria-describedby="practicePriceHint practicePriceError">
+              <small id="practicePriceHint">練習範圍為 0.01 至 9999.99 美元，最多兩位小數。</small>
+              <p class="practice-error" id="practicePriceError" hidden></p>
+            </div>
+            <div>
+              <label for="practiceQuantity">買進股數（整股）</label>
+              <input id="practiceQuantity" type="text" inputmode="numeric" autocomplete="off" maxlength="28" placeholder="例：3" aria-describedby="practiceQuantityHint practiceQuantityError">
+              <small id="practiceQuantityHint">這張練習單可填 1 至 9999 股。</small>
+              <p class="practice-error" id="practiceQuantityError" hidden></p>
+            </div>
+          </div>
+          <button id="practiceExample" class="practice-text-btn" type="button">帶入範例：每股 25.10 美元、3 股</button>
+          <div class="practice-actions"><button class="practice-primary" type="submit">查看金額與成交條件</button></div>
+        </form>
+      </section>
+      <section id="practiceReview" hidden>
+        <div class="practice-receipt">
+          <h3>假設全部依限價成交的交易價金</h3>
+          <strong id="practiceTotal"></strong>
+          <p id="practiceEquation"></p>
+          <p>僅計美元價金。實際扣款另須考量費用及適用匯率。</p>
+        </div>
+        <ul class="practice-checks">
+          <li><b>成交條件</b><span id="practiceLimitNote"></span></li>
+          <li><b>交割款項</b><span>確認自己的交割幣別及帳戶可用餘額，預留足夠款項支付價金與手續費。換匯時，台幣金額會受匯率影響。</span></li>
+        </ul>
+        <a class="practice-source" href="https://www.sinotrade.com.tw/richclub/invest/guide/us-stock-account" target="_blank" rel="noopener noreferrer">看永豐金證券交割與換匯說明（另開視窗）</a>
+        <div class="practice-actions">
+          <button id="practiceEdit" type="button">返回修改</button>
+          <button id="practiceFinish" class="practice-primary" type="button">完成練習</button>
+        </div>
+      </section>
+      <section id="practiceDone" hidden>
+        <div class="practice-receipt">
+          <h3>你的紙上委託</h3>
+          <strong id="practiceDoneTotal"></strong>
+          <p id="practiceDoneNote"></p>
+        </div>
+        <p class="practice-next">紙上練習已完成。回到新手營地後，可關閉營地卡片，從地圖選下一座島。</p>
+        <div class="practice-actions practice-exits">
+          <button id="practiceBack" type="button">回到營地</button>
+        </div>
+        <button id="practiceRestart" class="practice-text-btn" type="button">重新試填一筆</button>
+      </section>
+    </div>`;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #practiceDialog { width:min(610px,calc(100% - 24px)); max-height:90vh; max-height:90dvh; padding:0; overflow:auto; overscroll-behavior:contain; background:#fffbf2; color:#172439; border:1px solid #bba484; border-radius:12px; box-shadow:0 24px 80px #17243970; text-align:left; }
+    #practiceDialog::backdrop { background:#111d30bc; }
+    #practiceDialog * { box-sizing:border-box; }
+    #practiceDialog [hidden] { display:none!important; }
+    #practiceDialog :is(h2,h3,p,ul) { margin:0; }
+    #practiceDialog .practice-top { display:flex; align-items:center; justify-content:space-between; gap:16px; background:#172439; color:#f7e6cc; padding:3px 8px 3px 22px; font-weight:700; }
+    #practiceClose { border:0; width:44px; height:44px; font-size:27px; line-height:1; background:none; color:white; cursor:pointer; }
+    #practiceDialog .practice-body { padding:clamp(18px,4vw,34px); }
+    #practiceDialog .practice-step { color:#654c31; font-size:14px; font-weight:700; }
+    #practiceHeading { font-size:clamp(27px,4vw,38px); line-height:1.25; margin:5px 0 8px!important; color:#842f38; }
+    #practiceDialog .practice-fields { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding-top:20px; }
+    #practiceDialog label, #practiceDialog small { display:block; }
+    #practiceDialog label, #practiceDialog .practice-checks b { font-weight:750; }
+    #practiceDialog small { margin-top:5px; color:#3f5372; font-size:13px; }
+    #practiceDialog input { display:block; min-width:0; width:100%; min-height:46px; background:#fff; color:#172439; border:1.5px solid #79899a; border-radius:5px; margin-top:5px; padding:8px 10px; font-family:inherit; font-size:18px; font-weight:600; line-height:1.35; font-variant-numeric:tabular-nums; }
+    #practiceDialog input[aria-invalid=true] { border:2px solid #a33125; }
+    #practiceDialog .practice-error { color:#962d20; font-size:14px; font-weight:700; margin-top:4px; }
+    #practiceDialog .practice-actions { display:flex; align-items:stretch; flex-wrap:wrap; gap:9px; padding-top:16px; }
+    #practiceDialog .practice-actions :is(button,a) { min-height:46px; border:1px solid #8f7963; border-radius:6px; background:#fffaf0; color:#172439; font:inherit; font-weight:700; line-height:1.4; padding:10px 16px; text-decoration:none; text-align:center; cursor:pointer; }
+    #practiceDialog .practice-actions .practice-primary { background:#842f38; color:white; border-color:#842f38; }
+    #practiceDialog .practice-text-btn, #practiceDialog .practice-source { display:inline-flex; min-height:44px; align-items:center; padding:6px 0; border:0; color:#782b34; background:transparent; font:inherit; font-weight:650; text-align:left; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    #practiceDialog :is(button,a,input):focus-visible { outline:3px solid #3f5372; outline-offset:3px; }
+    #practiceDialog .practice-receipt { margin:18px 0; padding:16px 18px; border:1px dashed #b48e5f; border-left:5px solid #daa360; border-radius:4px; background:#f7efdf; }
+    #practiceDialog .practice-receipt h3 { font-family:inherit; font-size:15px; color:#594936; }
+    #practiceDialog .practice-receipt strong { display:block; font-size:clamp(24px,5vw,36px); line-height:1.35; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+    #practiceDialog .practice-receipt p { font-size:14px; margin:3px 0 0; }
+    #practiceDialog .practice-checks { list-style:none; padding:0; }
+    #practiceDialog .practice-checks li { display:grid; grid-template-columns:5em 1fr; gap:8px; padding:8px 0; border-bottom:1px solid #d6c9b3; }
+    #practiceDialog .practice-exits :is(a,button) { flex:1 1 155px; }
+    #practiceDialog .practice-exits span { display:block; font-weight:400; font-size:13px; }
+    @media(max-width:500px) { #practiceDialog .practice-fields { grid-template-columns:1fr; gap:10px; } }
+    @media(max-width:360px) { #practiceDialog .practice-checks li { grid-template-columns:1fr; gap:2px; } }
+  `;
+  document.head.append(style);
+  document.body.append(dialog);
+
+  const element = id => dialog.querySelector('#' + id);
+  const priceField = element('practicePrice');
+  const quantityField = element('practiceQuantity');
+  const moneyFormat = new Intl.NumberFormat('zh-TW', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const money = cents => moneyFormat.format(cents / 100);
+  const stages = {
+    Write: ['第 1 步／填寫', '試填一筆限價單', '用一檔虛構股票練習買進。填入每股最高買價與股數，試算美元價金，未含手續費等費用及換匯成本。練習不連接帳戶，也不會送單。'],
+    Review: ['第 2 步／核對', '這筆練習的美元價金是多少？', '先核對每股限價與股數。按「返回修改」就能換一組數字比較。'],
+    Done: ['第 3 步／完成', '你已走完一次委託前核對', '這是紙上練習，沒有送出委託，也沒有成交或扣款。']
+  };
+  let trigger;
+
+  function changeStage(key) {
+    for (const name of Object.keys(stages)) element('practice' + name).hidden = name !== key;
+    const [step, title, description] = stages[key];
+    element('practiceStep').textContent = step;
+    element('practiceHeading').textContent = title;
+    element('practiceIntro').textContent = description;
+    dialog.scrollTop = 0;
+    if (dialog.open) element('practiceHeading').focus({preventScroll:true});
   }
-  for (const stop of stops) {
-    const pin = document.createElement('button');
-    pin.className='pin';
-    pin.dataset.stop=stop.id;
-    pin.setAttribute('aria-label',stop.name+'，'+stop.topic);
-    pin.setAttribute('aria-haspopup','dialog');
-    pin.style.setProperty('--px',stop.point[0]+'%');
-    pin.style.setProperty('--py',stop.point[1]+'%');
-    const title = document.createElement('span');
-    title.textContent=stop.short;
-    pin.append(title);
-    el('landscape').append(pin);
-    const listing = document.createElement('button');
-    listing.className='listing';
-    listing.dataset.stop=stop.id;
-    listing.setAttribute('aria-haspopup','dialog');
-    const thumb = document.createElement('span');
-    thumb.className='thumb';
-    const image = new Image();
-    image.className='crop';image.src='christmas-village.webp';image.alt='';
-    setCrop(image,stop);
-    thumb.append(image);
-    const words = document.createElement('span');
-    const name = document.createElement('b');
-    const topic = document.createElement('small');
-    name.textContent=stop.topic;topic.textContent=stop.name;
-    words.append(name,topic);
-    listing.append(thumb,words);
-    el('listings').append(listing);
+
+  function setError(field, message) {
+    const error = element(field.id + 'Error');
+    field.setAttribute('aria-invalid', String(Boolean(message)));
+    error.textContent = message;
+    error.hidden = !message;
   }
-  const clocks = [['nyClock','America/New_York'],['twClock','Asia/Taipei']].map(([id,timeZone]) => [el(id),new Intl.DateTimeFormat('zh-TW',{timeZone,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})]);
-  function tick() {
-    const now = new Date();
-    for (const [clock,formatter] of clocks) {
-      clock.dateTime=now.toISOString();
-      clock.textContent=formatter.format(now);
+
+  function resetPractice() {
+    element('practiceForm').reset();
+    setError(priceField, '');
+    setError(quantityField, '');
+    changeStage('Write');
+  }
+
+  function readOrder() {
+    const price = priceField.value.trim();
+    const quantity = quantityField.value.trim();
+    const parts = /^(\d{1,4})(?:\.(\d{1,2}))?$/.exec(price);
+    const cents = parts ? Number(parts[1]) * 100 + Number((parts[2] || '').padEnd(2, '0')) : 0;
+    const shares = /^\d{1,4}$/.test(quantity) ? Number(quantity) : 0;
+    setError(priceField, cents > 0 ? '' : '請填 0.01 至 9999.99 的美元數字，小數最多兩位。');
+    setError(quantityField, shares > 0 ? '' : '請填 1 至 9999 的整數股數。');
+    if (!cents || !shares) {
+      (cents ? quantityField : priceField).focus();
+      return null;
     }
+    return {cents, shares, total:cents * shares};
   }
-  const hints = {map:'點選插畫上的主題，翻開攤主的美股明信片。',list:'點選你有興趣的問題，從其中一站開始。',time:'兩地時鐘顯示你裝置的目前時間。'};
-  function view(which) {
-    for (const section of sections) {
-      el(section+'Panel').hidden=section!==which;
-      el(section+'Mode').setAttribute('aria-pressed',String(section===which));
-    }
-    el('mapHint').textContent=hints[which];
-    if(which==='time') tick();
+
+  function showReview(order) {
+    const price = money(order.cents);
+    const total = money(order.total) + ' 美元';
+    const equation = '每股 ' + price + ' 美元 × ' + order.shares + ' 股';
+    element('practiceEquation').textContent = equation;
+    element('practiceTotal').textContent = total;
+    element('practiceLimitNote').textContent = '這筆限價買單只能以每股 ' + price + ' 美元或更低價格成交，仍可能只成交部分股數，或完全沒有成交。';
+    element('practiceDoneTotal').textContent = total;
+    element('practiceDoneNote').textContent = equation + '，假設全數以限價成交，未計費用與換匯。';
+    changeStage('Review');
   }
-  function flip(open,focus) {
-    el('cardBack').hidden=!open;
-    el('cardFront').hidden=open;
-    el('flipCard').setAttribute('aria-expanded',String(open));
-    el('flipCard').textContent=open?'翻回正面':'翻開明信片';
-    if(focus) el(open?'lesson':'visitName').focus();
-  }
-  function showStop() {
-    const stop = stops[index];
-    el('stepLabel').textContent=guided?'市集導覽　第 '+(index+1)+' 站，共 '+stops.length+' 站':'市集明信片';
-    el('visitName').textContent=stop.name;
-    el('sceneNote').textContent=stop.scene;
-    el('lesson').textContent=stop.topic;
-    el('definition').textContent=stop.fact;
-    el('officialLink').textContent=stop.label;
-    el('officialLink').href=stop.url;
-    el('externalNotice').textContent=stop.id==='toys'?'永豐金證券官方網站，另開視窗。':'以下連結前往第三方英文官方網站，另開視窗。內容由該網站提供。';
-    setCrop(el('detailArt'),stop);
-    el('nextStop').hidden=!guided || index===stops.length-1;
-    el('visitPractice').hidden=index!==stops.length-1;
-    dialog.scrollTop=0;
-    flip(false,false);
-  }
-  function openStop(i,asGuide,source) {
-    index=i;guided=asGuide;opener=source;
-    showStop();dialog.showModal();
-    el('visitName').focus();
-  }
-  document.querySelectorAll('#marketApp [data-stop]').forEach(button=>button.addEventListener('click',()=>{
-    openStop(stops.findIndex(stop=>stop.id===button.dataset.stop),false,button);
-  }));
-  for(const section of sections) el(section+'Mode').addEventListener('click',()=>view(section));
-  for(const id of ['guideMode','bottomGuide']) el(id).addEventListener('click',()=>openStop(0,true,el(id)));
-  el('closeVisit').addEventListener('click',()=>dialog.close());
-  el('backMap').addEventListener('click',()=>{view('map');opener=el('mapMode');dialog.close();});
-  el('flipCard').addEventListener('click',()=>flip(el('cardBack').hidden,true));
-  el('nextStop').addEventListener('click',()=>{index++;showStop();el('visitName').focus();});
-  el('visitPractice').addEventListener('click',()=>{opener=null;dialog.close();},true);
-  dialog.addEventListener('close',()=>{if(opener) opener.focus({preventScroll:true});opener=null;});
-  setInterval(()=>{if(!el('timePanel').hidden) tick();},10000);
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-open-practice]');
+    if (!button || dialog.open) return;
+    trigger = button;
+    const currentDialog = document.querySelector('dialog[open]');
+    if (currentDialog) currentDialog.close();
+    resetPractice();
+    dialog.showModal();
+    element('practiceHeading').focus({preventScroll:true});
+  });
+
+  element('practiceForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const order = readOrder();
+    if (order) showReview(order);
+  });
+  element('practiceExample').addEventListener('click', () => {
+    priceField.value = '25.10';
+    quantityField.value = '3';
+    setError(priceField, '');
+    setError(quantityField, '');
+    priceField.focus();
+  });
+  element('practiceEdit').addEventListener('click', () => {
+    changeStage('Write');
+    priceField.focus();
+  });
+  element('practiceFinish').addEventListener('click', () => changeStage('Done'));
+  element('practiceRestart').addEventListener('click', () => {
+    resetPractice();
+    priceField.focus();
+  });
+  element('practiceClose').addEventListener('click', () => dialog.close());
+  element('practiceBack').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    const candidates = [trigger, document.getElementById('heroPractice'), document.getElementById('mapMode')];
+    const nextFocus = candidates.find(button => button && button.isConnected && button.getClientRects().length);
+    if (nextFocus) nextFocus.focus();
+    trigger = null;
+  });
 })();
+
 </script>
-<script src="practice.js" defer></script>
 </body>
 </html>
