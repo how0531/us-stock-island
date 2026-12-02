@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>美股聖誕市集：6 大科技街區與新手營地預覽</title>
+<title>美股聖誕市集｜生活與科技地圖</title>
 <style>
 :root{
   --navy:#172439;
@@ -1517,12 +1517,12 @@ body.reduced-motion .glow-spot,
 body.reduced-motion .wave-fill{transition:none}
 </style>
 </head>
-<body>
+<body data-flowers="device">
 <header class="topbar">
   <div class="brand">
     <span class="brand-title">美股聖誕市集</span>
     <span class="preview-badge">內部試看樣式，非正式對客內容</span>
-    <span class="brand-sub">6 大科技街區 ＋ 新手營地（20 檔標的與 4 項美股觀念）</span>
+    
   </div>
   <nav class="mode-bar" aria-label="互動體驗模式">
     <button type="button" class="mode-btn" data-mode="overview" aria-pressed="true">全景總覽</button>
@@ -1536,15 +1536,15 @@ body.reduced-motion .wave-fill{transition:none}
 <main class="workspace">
   <div class="stage-column">
     <div class="mode-banner" id="modeBanner" aria-live="polite">
-      <span class="mode-banner-text"><strong id="modeBannerTitle">全景總覽</strong><span id="modeBannerDesc">點選市集裡任一個街區（或下方 3 階段路線），看懂美股規則、6 大科技街區分工與 ETF 關聯。</span></span>
-      <span class="mode-banner-hint" id="visitedCounter">已探索 0 / 7 個街區</span>
+      <span class="mode-banner-text"><strong id="modeBannerTitle">全景總覽</strong><span id="modeBannerDesc">從一場電影、一趟旅行，逛到背後的美股公司。點選攤位看故事，也可以在中央花園獻花。</span></span>
+      <span class="mode-banner-hint" id="visitedCounter">產業導覽已探索 0 / 7 個街區</span>
     </div>
 
-    <nav class="chain-rail" id="chainRail" aria-label="美股聖誕市集 3 階段路線"></nav>
+    
 
     <div class="stage-scroll">
       <div class="stage" id="stage" data-market-state="open">
-        <img class="stage-bg" id="stageBg" src="././market.webp" alt="美股聖誕市集 6 大科技街區與中央新手營地插畫">
+        <img class="stage-bg" id="stageBg" src="market.webp" alt="雪地市集中央的聖誕樹，四周有可點選的攤位">
         <div class="night-veil" aria-hidden="true"></div>
         <div class="glow-layer" aria-hidden="true" id="glowLayer"></div>
 
@@ -1612,11 +1612,193 @@ body.reduced-motion .wave-fill{transition:none}
           <circle class="flow-dot" id="etfDot3" cx="890" cy="700" r="8" fill="#DAA360" stroke="#111B2C" stroke-width="2.5"></circle>
         </svg>
 
-        <div class="hotspot-layer" id="hotspotLayer"></div>
+        <div class="hotspot-layer" id="hotspotLayer"></div><div class="life-stalls" role="group" aria-label="生活與科技各四個攤位">
+  <button type="button" style="--x:29%;--y:17%;--row:11%" data-kind="life" data-stall="週末電影院" data-intro="週末想看一個好故事。買票走進樂園和在家訂閱影集，買到的體驗有什麼不同？" data-brands="DIS NFLX"><span>週末電影院</span><small>生活｜看電影、追影集</small></button>
+  <button type="button" style="--x:71%;--y:17%;--row:11%" data-kind="tech" data-stall="AI 工具屋" data-intro="搜尋一個答案、修好一段程式，兩種 AI 工具各能幫你做到哪一步？" data-brands="ANT GOOGL"><span>AI 工具屋</span><small>科技｜寫程式、找答案</small></button>
+  <button type="button" style="--x:14%;--y:40%;--row:27%" data-kind="life" data-stall="街角雜貨店" data-intro="同一張採買清單，走進倉儲賣場和開車到門市取貨，店家要做哪些不同的準備？" data-brands="COST WMT"><span>街角雜貨店</span><small>生活｜週末買齊日用品</small></button>
+  <button type="button" style="--x:86%;--y:40%;--row:27%" data-kind="tech" data-stall="數位工作室" data-intro="視訊背景要即時處理，拍完的影片要好好保存。電腦靠哪些零件完成這兩件事？" data-brands="INTC SNDK"><span>數位工作室</span><small>科技｜開視訊、存影片</small></button>
+  <button type="button" style="--x:16%;--y:64%;--row:73%" data-kind="life" data-stall="手機商店街" data-intro="小店想讓人看見商品，也要把商品送到家。誰能替它刊廣告，誰能替它寄包裹？" data-brands="AMZN META"><span>手機商店街</span><small>生活｜逛貼文、收包裹</small></button>
+  <button type="button" style="--x:84%;--y:64%;--row:73%" data-kind="tech" data-stall="晶片工坊" data-intro="一座資料中心需要算得快，也需要資料送得快。輝達和台積電各做了哪一段？" data-brands="NVDA TSM"><span>晶片工坊</span><small>科技｜看晶片如何分工</small></button>
+  <button type="button" style="--x:28%;--y:84%;--row:89%" data-kind="life" data-stall="旅行售票亭" data-intro="一筆房費、一趟車資，從感應卡片到銀行帳單，中間經過了誰？" data-brands="MA V"><span>旅行售票亭</span><small>生活｜搭捷運、付房費</small></button>
+  <button type="button" style="--x:72%;--y:84%;--row:89%" data-kind="tech" data-stall="遠行補給站" data-intro="同一趟公路旅行，車子要補電，營地要上網。充電站和衛星各解決了什麼問題？" data-brands="TSLA SPCX"><span>遠行補給站</span><small>科技｜沿途充電、上網</small></button>
+</div>
+<style>
+  #buffett-garden {
+    position:absolute; z-index:8; left:50%; bottom:10%; transform:translateX(-50%);
+    width:clamp(172px,19cqw,232px); text-align:center; color:#172439;
+  }
+  #buffett-garden button { font-family:inherit; cursor:pointer; }
+  #buffett-garden button:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+  .memorial-plaque {
+    position:relative; display:block; width:100%; padding:10px 10px 8px;
+    border:2px solid #b18d61; border-radius:45% 45% 9px 9px / 12px 12px 9px 9px;
+    color:#172439; background:linear-gradient(155deg,#fff9ea,#eee1c3);
+    box-shadow:inset 0 0 0 2px #f9f6eb,inset 0 0 0 3px #bba074,0 5px 2px #493e37;
+    text-shadow:none;
+  }
+  .memorial-plaque strong { display:block; font:700 clamp(17px,1.7cqw,23px)/1.35 Georgia,"PMingLiU",serif; letter-spacing:.04em; }
+  .memorial-total { display:block; margin-top:2px; font-size:12px; line-height:1.5; font-weight:650; }
+  .memorial-action {
+    display:inline-flex;align-items:center;gap:5px; margin-top:4px; padding:3px 12px;
+    border-radius:12px; background:#8c322c; color:#fff; font-size:13px; font-weight:700;
+  }
+  .memorial-action::before { content:""; width:6px; height:6px; background:#ead1a4; transform:rotate(45deg); }
+  .memorial-plaque:disabled { cursor:default !important; }
+  .memorial-plaque:disabled .memorial-action { background:#3f5372; }
+  .memorial-bed { position:relative; margin:5px auto 0; width:94%; height:24px; pointer-events:none; }
+  .memorial-bed::before { content:""; position:absolute; z-index:1; bottom:3px; left:0; width:100%; height:17px;
+    border-radius:50%; border:1px solid #d3d9d7;
+    background:radial-gradient(ellipse,#84978c 0%,#a4b3a6 43%,#e4e9f4 63%,#fffcf6 72%);
+    box-shadow:0 3px 0 #8b8072,0 6px 0 #776958,0 9px 8px #17243960; }
+  .memorial-stem { position:absolute; display:block; z-index:2; width:2px; height:15px; bottom:10px;
+    background:#526c5a; transform-origin:bottom; transform:rotate(var(--lean,0deg)); }
+  .memorial-stem::before { content:""; position:absolute; width:6px; height:6px; border-radius:50%; left:-2px; top:0;
+    background:#d5a15f; box-shadow:0 -4px 0 #f6ebdc,4px -1px 0 #fffbf1,2px 3px 0 #eee5d9,-3px 3px 0 #fff4e8,-4px -2px 0 #f9efdc; }
+  .memorial-stem::after { content:""; position:absolute; background:#657e6b; width:6px; height:4px; top:8px; border-radius:90% 0; }
+  .memorial-stem:nth-child(1) { left:22%; --lean:-22deg; height:12px; }
+  .memorial-stem:nth-child(2) { left:28%; --lean:8deg; height:14px; }
+  .memorial-stem:nth-child(3) { left:73%; --lean:17deg; height:13px; }
+  .memorial-stem:nth-child(4) { left:79%; --lean:30deg; height:11px; }
+  .memorial-stem.given { left:50%; height:24px; --lean:-8deg; }
+  .memorial-stem.given::before { transform:scale(1.4); }
+  .memorial-stem.given[hidden], .memorial-notice:empty { display:none; }
+  .memorial-read { min-height:44px; padding:4px 11px; border:0; background:transparent; color:#fff; text-shadow:0 1px 2px #172439; }
+  .memorial-read span { display:block; padding:4px 12px; border:1px solid #abbccf; border-radius:16px; background:#243750; font-size:13px; }
+  .memorial-notice { position:absolute; z-index:2; left:50%; bottom:100%; transform:translateX(-50%); width:max-content;
+    max-width:240px; margin:0 0 5px; padding:6px 10px; border-radius:6px; background:#172439; color:#fff; font-size:13px; line-height:1.5; }
+  .memorial-plaque:hover:enabled { background:linear-gradient(155deg,#fffdf5,#f8ebd1); }
+  @media (prefers-reduced-motion:no-preference) {
+    .memorial-stem.given:not([hidden]) { animation:memorial-bloom .45s ease-out both; }
+    @keyframes memorial-bloom { from { opacity:0; transform:translateY(-9px) rotate(-18deg); } to { opacity:1; transform:rotate(-8deg); } }
+  }
+</style>
+<div id="buffett-garden" role="group" aria-label="巴菲特紀念花園">
+  <button class="memorial-plaque" id="garden-offer" type="button" title="永豐金證券製作的追思花園，未獲波克夏或巴菲特家族背書。" aria-label="巴菲特紀念花園，點擊獻花" aria-describedby="garden-count">
+    <strong>巴菲特紀念花園</strong>
+    <span id="garden-count" class="memorial-total" title="依瀏覽器計數。同一瀏覽器限計一次，清除資料或換裝置會另計。">讀取累積獻花人數中</span>
+    <span id="garden-action" class="memorial-action">點擊獻花</span>
+  </button>
+  <div class="memorial-bed" aria-hidden="true"><i class="memorial-stem"></i><i class="memorial-stem"></i><i class="memorial-stem"></i><i class="memorial-stem"></i><i class="memorial-stem given" id="garden-flower" hidden></i></div>
+  <button id="garden-read" class="memorial-read" type="button" aria-haspopup="dialog" aria-controls="garden-biography"><span>讀巴菲特小傳</span></button>
+  <p class="memorial-notice" id="garden-notice" role="status" aria-live="polite"></p>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const byId = id => document.getElementById(id);
+  const offer = byId('garden-offer'), action = byId('garden-action'), count = byId('garden-count');
+  const notice = byId('garden-notice'), flower = byId('garden-flower');
+  const read = byId('garden-read'), biography = byId('garden-biography');
+  const prefix = 'us-stock-island:buffett-garden:';
+  const identityKey = prefix + 'visitor:v2', confirmationKey = prefix + 'accepted:v2';
+  const localOnly = location.protocol === 'file:' || document.body.dataset.flowers === 'device';
+  let version = 0;
+
+  function displayFlower() {
+    flower.hidden = false;
+    offer.disabled = true;
+    action.textContent = '已獻花';
+    offer.setAttribute('aria-label', '巴菲特紀念花園，已獻花');
+  }
+  function restore() {
+    try {
+      if (localOnly ? localStorage.getItem(prefix + 'flower:v1') === 'yes' :
+          localStorage.getItem(identityKey) && localStorage.getItem(identityKey) === localStorage.getItem(confirmationKey)) displayFlower();
+    } catch {
+      notice.textContent = '瀏覽器未開放儲存獻花紀錄。';
+    }
+  }
+  function identity() {
+    let id = localStorage.getItem(identityKey);
+    if (!/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(id || '')) {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      bytes[6] = (bytes[6] & 15) | 64;
+      bytes[8] = (bytes[8] & 63) | 128;
+      const hex = Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('');
+      id = [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join('-');
+      localStorage.setItem(identityKey, id);
+    }
+    return id;
+  }
+  async function request(options = {}) {
+    const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 8000);
+    try {
+      const result = await fetch('/api/flowers', { ...options, cache:'no-store', signal:abort.signal });
+      if (!result.ok) throw new Error('人數服務無法連線');
+      const data = await result.json();
+      if (!Number.isSafeInteger(data.count) || data.count < 0) throw new Error('人數資料格式錯誤');
+      return data;
+    } finally { clearTimeout(timer); }
+  }
+  function showCount(value) {
+    count.textContent = '累積 ' + value.toLocaleString('zh-TW') + ' 人獻花';
+  }
+  async function refresh() {
+    if (localOnly) {
+      count.textContent = '試看版，獻花只存於此瀏覽器';
+      count.title = '此試看方式只保留你的一朵花，沒有跨裝置的累積人數。';
+      return;
+    }
+    const previous = ++version;
+    try {
+      const data = await request();
+      if (previous === version) showCount(data.count);
+    } catch {
+      if (previous === version) count.textContent = '暫時無法取得獻花人數';
+    }
+  }
+  offer.addEventListener('click', async () => {
+    if (offer.disabled) return;
+    if (localOnly) {
+      displayFlower();
+      try {
+        localStorage.setItem(prefix + 'flower:v1', 'yes');
+        notice.textContent = '你的花已留在這台裝置。';
+      } catch { notice.textContent = '花已放好，僅保留到本頁關閉。'; }
+      return;
+    }
+    offer.disabled = true;
+    action.textContent = '獻花中';
+    notice.textContent = '';
+    let visitor;
+    try {
+      visitor = navigator.locks ? await navigator.locks.request(identityKey, identity) : identity();
+    } catch {
+      action.textContent = '點擊獻花';
+      offer.disabled = false;
+      notice.textContent = '請允許瀏覽器儲存獻花紀錄後再試。';
+      return;
+    }
+    try {
+      const data = await request({method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({visitorId:visitor})});
+      if (typeof data.added !== 'boolean') throw new Error('獻花回應格式錯誤');
+      ++version;
+      displayFlower();
+      showCount(data.count);
+      notice.textContent = data.added ? '謝謝你，花已放在花園裡。' : '你先前獻的花，還在這裡。';
+      try { localStorage.setItem(confirmationKey, visitor); }
+      catch { notice.textContent = '獻花完成，本機無法保存確認紀錄。'; }
+    } catch {
+      offer.disabled = false;
+      action.textContent = '點擊獻花';
+      notice.textContent = '尚未確認獻花，請再點一次。';
+      refresh();
+    }
+  });
+  read.addEventListener('click', () => biography.showModal());
+  biography.addEventListener('close', () => read.focus({preventScroll:true}));
+  restore();
+  refresh();
+  window.addEventListener('storage', event => {
+    if (event.key === confirmationKey || event.key === prefix + 'flower:v1') {restore(); refresh();}
+  });
+  document.addEventListener('visibilitychange', () => {if (!document.hidden) refresh();});
+});
+</script>
+
       </div>
     </div>
 
-    <p class="swipe-hint">左右滑動市集地圖，或用下方街區路線直接選逛</p>
+    <nav class="chain-rail" id="chainRail" aria-label="美股聖誕市集 3 階段路線"></nav>
 
     <section class="time-dock" aria-label="美股開盤日夜切換控制列">
       <div class="time-row-top">
@@ -1716,7 +1898,7 @@ body.reduced-motion .wave-fill{transition:none}
   var MODE_META = {
     overview: {
       title: "全景總覽",
-      desc: "點選市集裡任一個街區（或下方 3 階段路線），看懂美股規則、6 大科技街區分工與 ETF 關聯。",
+      desc: "從一場電影、一趟旅行，逛到背後的美股公司。點選攤位看故事，也可以在中央花園獻花。",
       focusZones: null
     },
     chain: {
@@ -1731,7 +1913,7 @@ body.reduced-motion .wave-fill{transition:none}
     },
     leverage: {
       title: "槓桿波浪試算",
-      desc: "點亮加倍體驗區燈塔與風險光束，在右側拉動兩天漲跌幅，實測每日重設帶來的複利耗損。",
+      desc: "調整兩天的漲跌幅，觀察每日重設對累積報酬的影響。",
       focusZones: ["leverage", "compute", "select_etf"]
     }
   };
@@ -2371,7 +2553,7 @@ body.reduced-motion .wave-fill{transition:none}
 
   function updateVisitedCounter() {
     var count = Object.keys(state.visited).length;
-    must("visitedCounter").textContent = "已探索 " + count + " / " + ZONES.length + " 個街區";
+    must("visitedCounter").textContent = "產業導覽已探索 " + count + " / " + ZONES.length + " 個街區";
   }
 
   function collectNeighbors(zoneId) {
@@ -2611,6 +2793,10 @@ body.reduced-motion .wave-fill{transition:none}
     must("drawer").setAttribute("aria-hidden", "true");
     state.selectedZone = null;
     updateZoneVisualState();
+    if (profileOrigin) {
+      profileOrigin.focus({preventScroll:true});
+      profileOrigin = null;
+    }
     if (allVisited() && !state.doneShown) showDoneOverlay();
   }
 
@@ -2715,7 +2901,18 @@ body.reduced-motion .wave-fill{transition:none}
     state.rafId = window.requestAnimationFrame(tick);
   }
 
+  var profileOrigin = null;
   function bindEvents() {
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("#everyday-market [data-profile]");
+      if (!link) return;
+      var ticker = TICKERS.find(function (item) { return item.id === link.dataset.profile; });
+      if (!ticker) throw new Error("找不到對應的產業卡：" + link.dataset.profile);
+      profileOrigin = document.querySelector('.life-stalls [data-brands~="' + ticker.id + '"]');
+      document.getElementById("everyday-market").close();
+      openZone(ticker.zone, ticker.id);
+      must("drawerClose").focus({preventScroll:true});
+    });
     document.querySelectorAll(".mode-btn").forEach(function (btn) {
       btn.addEventListener("click", function () { setMode(btn.getAttribute("data-mode")); });
     });
@@ -2728,7 +2925,7 @@ body.reduced-motion .wave-fill{transition:none}
     must("drawerClose").addEventListener("click", closeDrawer);
     must("scrim").addEventListener("click", closeDrawer);
     document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape") return;
+      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
       if (must("doneOverlay").classList.contains("show")) { hideDoneOverlay(); return; }
       closeDrawer();
     });
@@ -2785,6 +2982,252 @@ body.reduced-motion .wave-fill{transition:none}
   if (!sc) { return; }
   window.addEventListener("load", function () {
     if (sc.scrollWidth > sc.clientWidth) { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; }
+  });
+})();
+</script>
+<style>
+#everyday-market {
+  max-width: 1220px;
+  margin: 20px auto;
+  padding: clamp(18px, 4vw, 48px);
+  color: #172439;
+  background: #f8f7f3;
+  border: 1px solid #abbccf;
+  border-top: 5px solid #daa360;
+  border-radius: 18px;
+  box-sizing: border-box;
+  text-align: left;
+}
+#everyday-market * { box-sizing: border-box; }
+#everyday-market .everyday-head { display: flex; gap: 22px; flex-wrap: wrap; justify-content: space-between; align-items: end; }
+#everyday-market h2 { margin: 0; color: #172439; font: 700 clamp(27px, 4.5vw, 48px)/1.24 "Noto Serif TC", "PMingLiU", serif; letter-spacing: .02em; }
+#everyday-market .everyday-intro { margin: 9px 0 0; color: #3f5372; line-height: 1.65; font-size: 16px; }
+#everyday-market nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
+#everyday-market nav a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+#everyday-market .everyday-garden { color: #fff; background: #3f5372; padding: 9px 16px; border-radius: 6px; text-decoration: none; }
+#everyday-market .everyday-map { color: #3f5372; }
+#everyday-market .everyday-stops { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; align-items: start; margin-top: 24px; }
+#everyday-market details { margin: 0; padding: 0; background: white; border: 1px solid #abbccf; border-radius: 8px; overflow: hidden; }
+#everyday-market summary { cursor: pointer; padding: 17px 16px; display: grid; grid-template-columns: 1fr 12px; align-items: center; gap: 4px 10px; list-style: none; color: #172439; }
+#everyday-market summary::-webkit-details-marker { display: none; }
+#everyday-market summary::after { grid-column: 2; grid-row: 1 / 3; content: ""; width: 8px; height: 8px; border: solid #3f5372; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#everyday-market details[open] > summary::after { transform: rotate(225deg); }
+#everyday-market summary:hover, #everyday-market details[open] > summary { background: #eef1f6; }
+#everyday-market summary:focus-visible, #everyday-market a:focus-visible { outline: 3px solid #c43826; outline-offset: -3px; }
+#everyday-market .everyday-brand { color: #3f5372; font-size: 14px; font-weight: 600; grid-column: 1; }
+#everyday-market .everyday-story { grid-column: 1; color: #172439; font-size: clamp(18px,2vw,23px); font-weight: 750; line-height: 1.4; }
+#everyday-market .everyday-body { padding: 14px 16px 16px; }
+#everyday-market .everyday-body p { margin: 0 0 10px; color: #172439; font-size: 16px; line-height: 1.8; }
+#everyday-market .everyday-body a { color: #3f5372; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+#everyday-market .everyday-note { margin: 14px 0 0; color: #3f5372; font-size: 13px; line-height: 1.6; }
+#everyday-market .everyday-more { background: transparent; border: 0; border-radius: 0; margin-top: 10px; }
+#everyday-market .everyday-more > summary { width: fit-content; min-height: 44px; padding: 8px 12px 8px 2px; display: flex; gap: 10px; color: #3f5372; font-size: 16px; font-weight: 700; }
+#everyday-market .everyday-more[open] > summary, #everyday-market .everyday-more > summary:hover { color: #172439; background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+#everyday-market .everyday-more > .everyday-stops { margin-top: 4px; }
+@media(max-width: 760px) {
+  #everyday-market { margin: 12px 10px; }
+  #everyday-market .everyday-head { gap: 10px; }
+  #everyday-market .everyday-stops { grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+  #everyday-market summary { padding: 11px 14px; }
+}
+</style>
+<dialog id="everyday-market" aria-labelledby="everyday-title">
+  <div class="everyday-head">
+    <h2 id="everyday-title">生活品牌</h2>
+    <button type="button" class="stall-close" autofocus>回到地圖</button>
+  </div>
+  <p class="everyday-intro" id="stall-intro"></p>
+  <div class="everyday-stops">
+    <details data-brand="DIS" name="everyday-stories">
+      <summary><span class="everyday-brand">迪士尼 Disney（DIS）</span><span class="everyday-story">艾莎住在銀幕裡，也住在樂園裡</span></summary>
+      <div class="everyday-body">
+        <p>在香港迪士尼樂園坐上小船，電影裡的歌聲會陪你一路駛向艾莎的冰宮。迪士尼先用動畫讓觀眾認識這些角色，再把故事裡的場景做成遊樂設施，讓影迷親自走進去。</p>
+        <a href="https://www.hongkongdisneyland.com/zh-hk/attractions/frozen-ever-after/" target="_blank" rel="noopener noreferrer">香港迪士尼樂園設施介紹</a>
+      </div>
+    </details>
+    <details data-brand="COST" name="everyday-stories">
+      <summary><span class="everyday-brand">好市多 Costco（COST）</span><span class="everyday-story">咖啡和洗衣精，怎麼都寫著 Kirkland Signature？</span></summary>
+      <div class="everyday-body">
+        <p>兩件商品用的是好市多的自有品牌。會員繳年費進倉儲賣場採買，從食品架走到清潔用品區，都能認出同一個名字。好市多既經營賣場，也經營貨架上的品牌。</p>
+        <a href="https://investor.costco.com/company-profile/default.aspx" target="_blank" rel="noopener noreferrer">好市多公司與自有品牌介紹</a>
+      </div>
+    </details>
+    <details data-brand="AMZN" name="everyday-stories">
+  <summary><span class="everyday-brand">Amazon（AMZN）</span><span class="everyday-story">咖啡壺是小店賣的，包裹怎麼從 Amazon 寄來？</span></summary>
+  <div class="everyday-body">
+    <p>假設店家選用 Amazon 的物流服務（FBA），就會先把咖啡壺送進 Amazon 倉庫。你下單後，店家賣出商品，Amazon 則替它揀貨、包裝和配送，向店家收取服務費。</p>
+    <a href="https://sell.amazon.com/fulfillment-by-amazon" target="_blank" rel="noopener noreferrer">Amazon 的賣家出貨服務</a> <span aria-hidden="true"> · </span> <a target="_blank" rel="noopener noreferrer" href="https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1AMZN--Q3%E4%BA%9E%E9%A6%AC%E9%81%9C%E8%B2%A1%E5%A0%B1-%E4%BA%9E%E9%A6%AC%E9%81%9C%E5%B8%82%E5%80%BC%E7%A0%B42%E5%85%86%E7%BE%8E%E5%85%83-%E8%82%A1%E7%A5%A8%E6%80%8E%E9%BA%BC%E8%B2%B7%E8%B3%A3--AMAZON%E9%85%8D%E6%81%AF-%E8%82%A1%E5%83%B9%E8%B3%87%E8%A8%8A%E7%B8%BD%E6%95%B4%E7%90%86-NASDAQ%E4%BA%A4%E6%98%93%E6%89%80%E8%B3%87%E8%A8%8A%E7%B5%B1%E6%95%B4--66820b3740e4894ea0e3f0ec">豐雲學堂的公司介紹</a>
+  </div>
+</details>
+<details data-brand="META" name="everyday-stories">
+  <summary><span class="everyday-brand">Meta（META）</span><span class="everyday-story">滑過朋友的聚餐照，下一則是餐廳廣告</span></summary>
+  <div class="everyday-body">
+    <p>朋友把照片放上 Instagram，餐廳也可以付費，把新菜色介紹給潛在顧客。你看到的是同一排貼文，背後付廣告費的是店家。廣告是 Instagram 母公司 Meta 的主要收入來源。</p>
+    <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx" target="_blank" rel="noopener noreferrer">Meta 的服務與收入來源</a> <span aria-hidden="true"> · </span> <a target="_blank" rel="noopener noreferrer" href="https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1META---META%E8%B2%A1%E5%A0%B1%E8%88%87%E9%85%8D%E6%81%AF-%E8%87%89%E6%9B%B8%E8%82%A1%E7%A5%A8%E6%80%8E%E9%BA%BC%E8%B2%B7%E8%B3%A3-ETF-%E6%A6%82%E5%BF%B5%E8%82%A1%E8%B3%87%E6%96%99%E7%B8%BD%E6%95%B4%E7%90%86-NASDAQ%E4%BA%A4%E6%98%93%E6%89%80%E8%B3%87%E8%A8%8A%E7%B5%B1%E6%95%B4--668b4c5f5504794d6045064d">豐雲學堂的公司介紹</a>
+  </div>
+</details>
+<details data-brand="NFLX" name="everyday-stories">
+  <summary><span class="everyday-brand">Netflix（NFLX）</span><span class="everyday-story">今晚只想追一集，打開電視就能自己選</span></summary>
+  <div class="everyday-body">
+    <p>Netflix 把電影和影集放進線上片庫。會員按月付費，今晚用電視看一集，明天也可以用手機挑另一部。這筆訂閱費買的是一段時間內觀看片庫的權利。</p>
+    <a href="https://help.netflix.com/zh-tw/node/412" target="_blank" rel="noopener noreferrer">Netflix 的訂閱與觀看方式</a> <span aria-hidden="true"> · </span> <a target="_blank" rel="noopener noreferrer" href="https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1Netflix-NFLX-%E7%B6%B2%E9%A3%9B%E5%85%AC%E5%8F%B8-%E4%B8%B2%E6%B5%81%E5%AA%92%E9%AB%94%E9%BE%8D%E9%A0%ADNetflix%E9%85%8D%E6%81%AF-%E6%9C%80%E6%96%B0%E8%B2%A1%E5%A0%B1%E8%88%87%E8%B2%B7%E8%B3%A3%E6%96%B9%E5%BC%8F%E5%85%A8%E8%A7%A3%E6%9E%90--69704385e4a2e42657db4542">豐雲學堂的公司介紹</a>
+  </div>
+</details>
+<details data-brand="WMT" name="everyday-stories">
+  <summary><span class="everyday-brand">Walmart（WMT）</span><span class="everyday-story">把車停好，晚餐的食材就能裝進後車廂</span></summary>
+  <div class="everyday-body">
+    <p>在美國支援車邊取貨的 Walmart 門市，顧客先上網選牛奶和蔬菜，再約取貨時間。店員照清單揀貨，等車到了就送出來。這間店也是附近網路訂單的取貨點。</p>
+    <a href="https://corporate.walmart.com/news/2018/09/17/cross-country-convenience-walmart-reaches-50th-grocery-delivery-metro-area-and-2-000th-grocery-pickup-location" target="_blank" rel="noopener noreferrer">Walmart 的生鮮取貨流程</a> <span aria-hidden="true"> · </span> <a target="_blank" rel="noopener noreferrer" href="https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1%E6%B2%83%E7%88%BE%E7%91%AA--WMT--%E6%B2%83%E7%88%BE%E7%91%AA%E6%98%AF%E5%81%9A%E4%BB%80%E9%BA%BC%E7%9A%84-%E6%B2%83%E7%88%BE%E7%91%AA%E6%9C%80%E6%96%B0%E8%B2%A1%E5%A0%B1-%E9%85%8D%E6%81%AF%E8%88%87%E6%A5%AD%E5%8B%99%E5%B8%83%E5%B1%80%E4%B8%80%E6%AC%A1%E7%9C%8B%E6%87%82--6a164dd6853fb618b12e36c5">豐雲學堂的公司介紹</a>
+  </div>
+</details>
+<details data-brand="MA" name="everyday-stories">
+  <summary><span class="everyday-brand">Mastercard（MA）</span><span class="everyday-story">飯店刷卡付房費，是誰決定「核准」？</span></summary>
+  <div class="everyday-body">
+    <p>櫃檯刷卡後，飯店的收單機構把授權請求送進 Mastercard 支付網路。你的發卡銀行決定是否核准，再沿原路把結果傳回櫃檯。Mastercard 在這筆交易裡負責傳遞訊息。</p>
+    <a href="https://www.mastercard.com/us/en/for-the-world/prosperity/financial-inclusion-products-and-solutions/masteryourcard/resource-center/how-credit-card-transactions-work.html" target="_blank" rel="noopener noreferrer">Mastercard 的刷卡流程說明</a> <span aria-hidden="true"> · </span> <a target="_blank" rel="noopener noreferrer" href="https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1Mastercard-MA-%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1%E6%98%AF%E4%BB%80%E9%BA%BC-MA%E8%B2%A1%E5%A0%B1-MA%E9%85%8D%E6%81%AF%E8%88%87%E6%8A%95%E8%B3%87%E9%A2%A8%E9%9A%AA%E4%B8%80%E6%AC%A1%E7%9C%8B-69f85a5674fe280086b6aa47">豐雲學堂的公司介紹</a>
+  </div>
+</details>
+<details data-brand="V" name="everyday-stories">
+  <summary><span class="everyday-brand">Visa（V）</span><span class="everyday-story">用卡搭捷運，進出站為什麼要用同一張？</span></summary>
+  <div class="everyday-body">
+    <p>在台北捷運標示支援感應付款的閘門，乘客可用符合資格的 Visa 卡進出站。捷運公司要配對兩次感應，才能算出車資並向銀行請款。用實體卡進站，出站也要拿實體卡，即使手機綁了同一張也一樣。</p>
+    <a href="https://www.visa.com.tw/pay-with-visa/contactless-payments/contactless-payments.html" target="_blank" rel="noopener noreferrer">Visa 的北捷感應乘車說明</a> <span aria-hidden="true"> · </span> <a target="_blank" rel="noopener noreferrer" href="https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1Visa--V--Visa%E6%98%AF%E5%81%9A%E4%BB%80%E9%BA%BC%E7%9A%84-Visa%E8%B2%A1%E5%A0%B1-%E9%85%8D%E6%81%AF%E8%88%87%E6%A5%AD%E5%8B%99%E5%B8%83%E5%B1%80%E4%B8%80%E6%AC%A1%E7%9C%8B%E6%87%82--69f163c23767e50020fea64e">豐雲學堂的公司介紹</a>
+  </div>
+</details>
+<details name="everyday-stories" data-brand="ANT">
+          <summary><span class="everyday-brand">Anthropic</span><span class="everyday-story">結帳按鈕沒反應，工程師從哪裡找錯？</span></summary>
+          <div class="everyday-body"><p>工程師可以請 Anthropic 的 Claude Code 閱讀專案裡的程式，找出點擊按鈕後會執行哪段指令。它可以提出修改並執行測試，工程師再確認顧客能順利結帳。</p>
+            <button type="button" class="profile-link" data-profile="ANT">看完整產業卡</button>
+            <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Anthropic 官方產品說明</a>
+          </div></details>
+<details name="everyday-stories" data-brand="GOOGL">
+          <summary><span class="everyday-brand">Alphabet 旗下的 Google</span><span class="everyday-story">查一個陌生名詞，搜尋結果裡多了一段摘要</span></summary>
+          <div class="everyday-body"><p>Google 搜尋有時會顯示 AI 摘要，把重點和相關網頁放在一起。想弄懂「衛星怎麼上網」，可以先讀摘要，再點進來源查看天線和衛星如何配合。</p>
+            <button type="button" class="profile-link" data-profile="GOOGL">看完整產業卡</button>
+            <a href="https://support.google.com/websearch/answer/14901683?hl=zh-Hant" target="_blank" rel="noopener noreferrer">Alphabet 旗下的 Google 官方產品說明</a>
+          </div></details>
+<details name="everyday-stories" data-brand="INTC">
+          <summary><span class="everyday-brand">英特爾 Intel</span><span class="everyday-story">開視訊時，筆電怎麼把背後的書架變模糊？</span></summary>
+          <div class="everyday-body"><p>使用支援這項功能的軟體時，搭載 Intel Core Ultra 處理器的筆電可以在本機區分人物和背景。軟體把背景模糊後才送出畫面，對方看到的你仍然清楚。</p>
+            <button type="button" class="profile-link" data-profile="INTC">看完整產業卡</button>
+            <a href="https://www.intel.com/content/www/us/en/products/docs/processors/vpro/vpro-core-ultra-series-1-product-brief.html" target="_blank" rel="noopener noreferrer">英特爾 Intel 官方產品說明</a>
+          </div></details>
+<details name="everyday-stories" data-brand="SNDK">
+          <summary><span class="everyday-brand">Sandisk</span><span class="everyday-story">拍完市集的燈飾，怎麼把影片交給剪輯師？</span></summary>
+          <div class="everyday-body"><p>攝影師可以把影片複製到 Sandisk Extreme Portable SSD，再帶到剪輯室接上電腦。SSD 是固態硬碟，這裡負責保存和搬運檔案，剪輯師拿到的仍是拍攝時的素材。</p>
+            <button type="button" class="profile-link" data-profile="SNDK">看完整產業卡</button>
+            <a href="https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/portable-drives/extreme-portable-ssd/data-sheet-extreme-portable-ssd.pdf" target="_blank" rel="noopener noreferrer">Sandisk 官方產品說明</a>
+          </div></details>
+<details name="everyday-stories" data-brand="NVDA">
+          <summary><span class="everyday-brand">輝達 NVIDIA</span><span class="everyday-story">聊天機器人學著回答問題，誰負責算？</span></summary>
+          <div class="everyday-body"><p>訓練語言模型時，電腦要反覆用大量範例調整模型。輝達設計的 H100 是資料中心使用的圖形處理器（GPU），能把許多數學運算分開、同時處理。</p>
+            <button type="button" class="profile-link" data-profile="NVDA">看完整產業卡</button>
+            <a href="https://www.nvidia.com/en-us/data-center/h100/" target="_blank" rel="noopener noreferrer">輝達 NVIDIA 官方產品說明</a>
+          </div></details>
+<details name="everyday-stories" data-brand="TSM">
+          <summary><span class="everyday-brand">台積電 TSMC</span><span class="everyday-story">運算晶片做好了，資料怎麼跟得上？</span></summary>
+          <div class="everyday-body"><p>晶片運算時，需要從記憶體反覆讀寫資料。台積電除了替客戶製造晶片，也提供 CoWoS 封裝，把運算晶片和高頻寬記憶體放在同一個封裝裡，讓兩者近距離傳送資料。</p>
+            <button type="button" class="profile-link" data-profile="TSM">看完整產業卡</button>
+            <a href="https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm" target="_blank" rel="noopener noreferrer">台積電 TSMC 官方產品說明</a>
+          </div></details>
+<details name="everyday-stories" data-brand="TSLA">
+          <summary><span class="everyday-brand">特斯拉 Tesla</span><span class="everyday-story">開電動車跑長途，沿途在哪裡充電？</span></summary>
+          <div class="everyday-body"><p>在支援旅程規劃的地區，駕駛把目的地輸入 Model 3，導航會視需要把超級充電站排進路線。駕駛出發前就能看到哪一段開車、哪一站停下補電。</p>
+            <button type="button" class="profile-link" data-profile="TSLA">看完整產業卡</button>
+            <a href="https://www.tesla.com/ownersmanual/model3/zh_tw/GUID-01F1A582-99D1-4933-B5FB-B2F0203FFE6F.html" target="_blank" rel="noopener noreferrer">特斯拉 Tesla 官方產品說明</a>
+          </div></details>
+<details name="everyday-stories" data-brand="SPCX">
+          <summary><span class="everyday-brand">SpaceX</span><span class="everyday-story">沒有光纖的營地，怎麼把照片寄出去？</span></summary>
+          <div class="everyday-body"><p>在 Starlink 提供服務的地區，營地可利用地面天線連上經過上空的衛星。架設時要看天空是否開闊，因為擋在天線和衛星之間的樹枝，也會影響連線。</p>
+            <button type="button" class="profile-link" data-profile="SPCX">看完整產業卡</button>
+            <a href="https://starlink.com/us/support/article/3fbaf3ce-31f8-9f69-389f-3f1a120dd81d" target="_blank" rel="noopener noreferrer">SpaceX 官方產品說明</a>
+          </div></details>
+  </div>
+  <p class="everyday-note">品牌與企業案例僅為說明，非投資建議。</p>
+</dialog>
+<style>
+  #garden-biography { width:min(590px,calc(100% - 28px)); max-height:min(84dvh,760px); margin:auto; padding:0; color:#172439; border:1px solid #daa360; border-radius:15px; background:#faf8f3; box-shadow:0 20px 75px #101a2b80; overscroll-behavior:contain; }
+  #garden-biography::backdrop { background:#111d30aa; }
+  #garden-biography .memorial-heading { padding:22px 24px 16px; border-bottom:1px solid #c9bcab; }
+  #garden-biography .memorial-heading form { float:right; margin:0; }
+  #garden-biography .memorial-heading button { min-height:44px; padding:5px 11px; color:#172439; border:1px solid #abbccf; background:#fff; border-radius:5px; font:inherit; font-size:14px; cursor:pointer; }
+  #garden-biography .garden-years { margin:0 0 4px; color:#655543; font:600 13px/1.6 Georgia,serif; letter-spacing:.04em; }
+  #garden-biography h2 { margin:0; color:#172439; font:700 clamp(24px,4vw,31px)/1.35 Georgia,"PMingLiU",serif; }
+  #garden-biography .garden-dates, #garden-biography .garden-story p { margin:8px 0 0; color:#34475e; font-size:16px; line-height:1.7; }
+  #garden-biography .garden-story { padding:20px 24px 24px; }
+  #garden-biography .garden-story h3 { margin:0; color:#172439; font-size:18px; }
+  #garden-biography article + article { border-top:1px solid #d4dae0; margin-top:14px; padding-top:14px; }
+  #garden-biography .garden-story .garden-sources { margin-top:18px; font-size:14px; }
+  #garden-biography a { color:#3f5372; text-decoration:underline; }
+  #garden-biography :focus-visible { outline:3px solid #3f5372; outline-offset:2px; }
+</style>
+<dialog id="garden-biography" aria-labelledby="garden-title">
+  <header class="memorial-heading">
+    <form method="dialog"><button type="submit" autofocus>回到花園</button></form>
+    <p class="garden-years">Warren Buffett　1930 至 2026</p>
+    <h2 id="garden-title">巴菲特小傳</h2>
+    <p class="garden-dates">巴菲特於美國時間 2026 年 12 月 1 日辭世，享壽 96 歲。</p>
+  </header>
+  <div class="garden-story">
+      <article><h3>騎著單車送報的少年</h3><p>巴菲特出生於美國奧馬哈，少年時靠送報賺錢。14 歲第一次報稅，他連送報用的腳踏車費用也記了進去。</p></article>
+      <article><h3>從紡織廠到鐵路與保險</h3><p>1965 年，他接手經營困難的紡織公司波克夏海瑟威。後來，波克夏的生意從替人保險，到用貨運列車送貨，都和生活有關。</p></article>
+      <article><h3>一張支票以外的心意</h3><p>2010 年，巴菲特承諾把超過 99% 的財富用於公益。他在信裡舉例，一個遇到困難的孩子，如果有人願意陪伴、引導他，這份幫助會比一張支票更珍貴。</p></article>
+      <article><h3>先弄懂一門生意</h3><p>巴菲特在 1996 年的股東信裡談到「能力圈」。在他看來，一個人不必懂很多家公司，但要清楚自己看得懂哪些生意，能力的邊界在哪裡。</p></article><p class="garden-sources">本區為永豐金證券製作的追思內容，與波克夏海瑟威公司及巴菲特家族無關，不代表其推薦或背書。</p>
+      <p class="garden-sources">生平資料取自<a href="https://www.berkshirehathaway.com/news/dec0126.pdf" target="_blank" rel="noopener noreferrer">波克夏公告與追思文</a>、<a href="https://www.givingpledge.org/pledger/warren-buffett/" target="_blank" rel="noopener noreferrer">巴菲特的公益承諾信</a>與<a href="https://www.berkshirehathaway.com/letters/1996.html" target="_blank" rel="noopener noreferrer">1996 年股東信</a>。另可閱讀<a href="https://www.sinotrade.com.tw/richclub/hotstock/%E8%82%A1%E7%A5%9E%E5%B7%B4%E8%8F%B2%E7%89%B9%E8%BE%AD%E4%B8%96%E4%BA%AB%E8%80%86%E5%A3%BD-96-%E6%AD%B2-%E5%9B%9E%E9%A1%A7%E5%82%B3%E5%A5%87%E4%B8%80%E7%94%9F-%E4%BA%94%E5%A4%A7%E6%8A%95%E8%B3%87%E5%BD%B1%E9%9F%BF%E8%88%87-%E8%87%B4%E8%82%A1%E6%9D%B1%E4%BF%A1-%E7%B6%93%E5%85%B8%E5%90%8D%E8%A8%80-%E7%BE%8E%E8%82%A1%E8%A7%80%E5%AF%9F-6b0f5c88870b0f00badcacff?strProd=0068&amp;strWeb=0090" target="_blank" rel="noopener noreferrer">豐雲學堂的巴菲特生平回顧</a>。</p>
+    </div>
+</dialog>
+<style>
+.hotspot-layer,.route-svg,.glow-layer {display:none}
+.profile-link {display:block;min-height:44px;margin:10px 0;padding:8px 14px;border:0;border-radius:6px;background:#3f5372;color:white;font:inherit;cursor:pointer}
+.life-stalls {position:absolute;inset:0;pointer-events:none;z-index:6}
+.life-stalls button {position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  pointer-events:auto;display:grid;justify-items:center;gap:2px;padding:7px 14px;
+  color:#172439;border:2px solid #b47f4b;border-radius:6px;background:linear-gradient(#fff2d8,#eed1a8);
+  box-shadow:0 3px 0 #64452e,0 6px 10px #17243969;min-height:46px}
+.life-stalls button {width:clamp(132px,15.5cqw,190px)}
+.life-stalls button[data-kind="tech"] {background:linear-gradient(#f2f6fa,#c7d7e5);border-color:#8399b0;box-shadow:0 3px 0 #43556c,0 6px 10px #17243969}
+.life-stalls button:hover,.life-stalls button:focus-visible {outline:3px solid #172439;outline-offset:2px}
+.life-stalls span {font:700 clamp(15px,1.6vw,22px)/1.25 Georgia,"PMingLiU",serif;letter-spacing:.09em}
+.life-stalls small {font:500 12px/1.4 system-ui,sans-serif}
+@media(max-width:767px){
+  .stage {min-width:0;aspect-ratio:auto;height:clamp(450px,112vw,610px)}
+  .stage-scroll {overflow:hidden}
+  .life-stalls button {left:25%;top:var(--row);width:min(44cqw,176px);padding:5px 6px}
+  .life-stalls button[data-kind="tech"] {left:75%}
+  #buffett-garden {top:50%;bottom:auto;transform:translate(-50%,-50%)}
+  .topbar {position:static}
+}
+#everyday-market {width:min(570px,calc(100vw - 28px));max-height:85dvh;max-width:unset;margin:auto;padding:24px}
+#everyday-market::backdrop {background:rgba(13,23,39,.72)}
+#everyday-market h2{font-size:26px}
+#everyday-market .everyday-head{display:flex;flex-wrap:nowrap;align-items:center}
+#everyday-market .everyday-stops{grid-template-columns:1fr;margin-top:14px}
+#everyday-market .everyday-story{font-size:18px}
+#everyday-market .stall-close {background:white;border:1px solid #abbccf;border-radius:6px;min-height:44px;padding:6px 12px;color:#172439}
+#everyday-market [hidden] {display:none}
+</style>
+<script>
+(() => {
+  const stories = document.getElementById('everyday-market');
+  let lastStall;
+  document.querySelector('.life-stalls').addEventListener('click', event => {
+    const stall = event.target.closest('button');
+    if (!stall) return;
+    lastStall = stall;
+    const brands = stall.dataset.brands.split(' ');
+    document.getElementById('everyday-title').textContent = stall.dataset.stall;
+    document.getElementById('stall-intro').textContent = stall.dataset.intro;
+    for (const item of stories.querySelectorAll('details')) {
+      const ticker = item.dataset.brand || item.querySelector('.everyday-brand').textContent.match(/（([A-Z]+)）/)[1];
+      item.hidden = !brands.includes(ticker);
+      item.open = ticker === brands[0];
+    }
+    stories.showModal();
+    stories.scrollTop = 0;
+  });
+  stories.querySelector('.stall-close').addEventListener('click', () => stories.close());
+  stories.addEventListener('close', () => {
+    if (!document.body.classList.contains('drawer-open')) lastStall?.focus({preventScroll:true});
   });
 })();
 </script>
