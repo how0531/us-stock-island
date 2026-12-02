@@ -976,6 +976,391 @@ button:focus-visible,[tabindex]:focus-visible,a:focus-visible,input:focus-visibl
   }
 }
 
+/* v5：4 階段產業鏈總覽條、連線修復、抽屜座標與可點擊關聯 */
+.route-group.ambient{
+  opacity:0.26;
+}
+.route-group.ambient .route-line{
+  stroke-dasharray:5 9;
+}
+.route-group.ambient .route-pill{
+  opacity:0;
+}
+.route-pill text{
+  font-size:13.5px;
+}
+.island-label.neighbor{
+  border-color:rgba(218,163,96,0.78);
+  box-shadow:0 0 14px rgba(218,163,96,0.28);
+}
+
+.chain-rail{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:14px;
+  background:rgba(17,27,44,0.88);
+  border:1px solid rgba(171,188,207,0.24);
+}
+.rail-stage{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:6px 9px;
+  border-radius:10px;
+  background:rgba(23,36,57,0.86);
+  border:1px solid rgba(171,188,207,0.22);
+  transition:border-color 0.2s ease,background 0.2s ease;
+}
+.rail-stage.active-stage{
+  border-color:rgba(218,163,96,0.78);
+  background:rgba(30,46,72,0.94);
+}
+.rail-stage-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.rail-stage-title{
+  font-size:11.5px;
+  font-weight:800;
+  color:var(--gold);
+  letter-spacing:0.02em;
+}
+.rail-stage-sub{
+  font-size:11px;
+  color:var(--bluegrey);
+}
+.rail-nodes{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.rail-node.quick-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-height:30px;
+  padding:4px 9px;
+  border-radius:999px;
+  border:1px solid rgba(171,188,207,0.34);
+  background:rgba(17,27,44,0.84);
+  color:var(--ice);
+  font-size:12px;
+  font-weight:600;
+  line-height:1.25;
+  transition:border-color 0.2s ease,background 0.2s ease,color 0.2s ease;
+}
+.rail-node.quick-chip:hover,.rail-node.quick-chip:focus-visible{
+  border-color:var(--gold);
+  color:var(--white);
+}
+.rail-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--steel);
+  flex:0 0 auto;
+}
+.rail-node.visited .rail-dot{
+  background:var(--gold);
+}
+.rail-node.neighbor{
+  border-color:rgba(218,163,96,0.78);
+  background:rgba(218,163,96,0.12);
+}
+.rail-node.selected{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--navy-deep);
+  font-weight:700;
+}
+.rail-node.selected .rail-dot{
+  background:var(--navy-deep);
+}
+.rail-node.warn{
+  border-color:rgba(196,56,38,0.68);
+}
+.rail-node.warn .rail-dot{
+  background:var(--red);
+}
+.rail-node.warn.selected{
+  background:var(--red);
+  border-color:var(--red);
+  color:var(--white);
+}
+.rail-node.warn.selected .rail-dot{
+  background:var(--white);
+}
+.rail-arrow{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+  opacity:0.78;
+  user-select:none;
+}
+@media (min-width:1080px){
+  body.drawer-open .rail-stage-sub{
+    display:none;
+  }
+  body.drawer-open .rail-stage{
+    padding:5px 8px;
+  }
+  body.drawer-open .rail-node.quick-chip{
+    padding:3px 8px;
+    font-size:11.5px;
+  }
+}
+.island-quick-strip{
+  display:none !important;
+}
+
+/* 抽屜頂部：產業鏈 6 步導覽卡與座標串場卡 */
+.story-card{
+  background:var(--navy);
+  color:var(--ice);
+  border:1.5px solid var(--gold);
+  border-radius:12px;
+  padding:11px 13px;
+  margin-bottom:11px;
+}
+.story-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:7px;
+}
+.story-kicker{
+  font-size:12px;
+  font-weight:800;
+  color:var(--gold);
+}
+.story-step-badge{
+  font-size:11px;
+  font-weight:700;
+  padding:1px 8px;
+  border-radius:999px;
+  background:rgba(218,163,96,0.18);
+  color:var(--gold);
+  border:1px solid rgba(218,163,96,0.45);
+}
+.story-steps{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+  margin-bottom:8px;
+}
+.story-pill{
+  border:1px solid rgba(171,188,207,0.34);
+  background:rgba(63,83,114,0.32);
+  color:var(--ice);
+  border-radius:8px;
+  padding:5px 6px;
+  font-size:11.5px;
+  font-weight:600;
+  text-align:left;
+  line-height:1.3;
+}
+.story-pill:hover{
+  border-color:var(--gold);
+}
+.story-pill.active{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--navy-deep);
+  font-weight:800;
+}
+.story-title{
+  margin:0 0 4px;
+  font-size:14px;
+  font-weight:800;
+  color:var(--white);
+}
+.story-summary{
+  margin:0 0 9px;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--ice);
+}
+.story-nav{
+  display:flex;
+  gap:8px;
+}
+.story-btn{
+  flex:1;
+  min-height:36px;
+  border-radius:999px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  font-size:12.5px;
+  font-weight:700;
+  padding:5px 10px;
+}
+.story-btn.primary{
+  background:var(--gold);
+  color:var(--navy-deep);
+}
+.story-btn:disabled{
+  opacity:0.4;
+  cursor:not-allowed;
+}
+
+.zone-chain-card{
+  background:var(--white);
+  border:1px solid rgba(171,188,207,0.85);
+  border-left:4px solid var(--gold);
+  border-radius:12px;
+  padding:11px 13px;
+  margin-bottom:11px;
+}
+.zone-chain-card.warn{
+  border-left-color:var(--red);
+}
+.zc-badge{
+  display:inline-block;
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--navy);
+  color:var(--gold);
+  font-size:11.5px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+.zone-chain-card.warn .zc-badge{
+  background:var(--red);
+  color:var(--white);
+}
+.zc-bridge{
+  margin:0 0 8px;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--navy);
+}
+.zc-flow{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.zc-nav-btn{
+  border:1px solid rgba(63,83,114,0.45);
+  background:var(--ice);
+  color:var(--navy);
+  border-radius:999px;
+  padding:4px 10px;
+  min-height:32px;
+  font-size:12px;
+  font-weight:700;
+}
+.zc-nav-btn:hover{
+  border-color:var(--gold);
+  background:#DCE4F2;
+}
+.zc-here{
+  font-size:12px;
+  font-weight:800;
+  color:var(--steel);
+  padding:2px 4px;
+}
+.zc-cross{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:7px;
+  padding-top:7px;
+  border-top:1px solid rgba(171,188,207,0.45);
+}
+
+/* 標的卡可點擊產業鏈關聯 */
+.card-chain{
+  margin:8px 0;
+  padding:9px 11px;
+  border-radius:10px;
+  background:#F4F6FB;
+  border-left:3px solid var(--gold);
+}
+.card-chain-title{
+  font-size:12px;
+  font-weight:800;
+  color:var(--steel);
+  margin:0 0 3px;
+}
+.card-chain-line{
+  margin:0 0 7px;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--navy);
+}
+.card-chain-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.chain-jump{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:4px 11px;
+  border-radius:999px;
+  border:1px solid var(--navy);
+  background:var(--navy);
+  color:var(--white);
+  font-size:12px;
+  font-weight:700;
+}
+.chain-jump:hover{
+  background:var(--steel);
+  border-color:var(--steel);
+}
+.chain-jump.warn{
+  background:var(--white);
+  color:var(--red);
+  border:1.5px solid var(--red);
+}
+.chain-jump.warn:hover{
+  background:var(--red-soft);
+}
+
+/* 九區完成畫面 4 階段總結 */
+.done-stages{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:0 0 14px;
+}
+.done-stage{
+  padding:8px 10px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(171,188,207,0.26);
+}
+.done-stage-title{
+  font-size:12px;
+  font-weight:800;
+  color:var(--gold);
+  margin:0 0 5px;
+}
+.done-stage .done-list{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  margin:0;
+}
+@media (max-width:480px){
+  .done-stages{
+    grid-template-columns:1fr;
+  }
+}
+
 /* 右側浮動質感卡片抽屜 */
 .scrim{
   position:fixed;
@@ -1317,11 +1702,29 @@ footer{
     font-size:11px;
     padding:3px 8px;
   }
+  .mode-banner{
+    order:1;
+  }
+  .stage-scroll{
+    order:2;
+  }
   .swipe-hint{
     display:block;
+    order:3;
   }
-  .island-quick-strip{
-    display:flex;
+  .chain-rail{
+    order:4;
+    flex-direction:column;
+  }
+  .rail-stage{
+    width:100%;
+  }
+  .rail-node.quick-chip{
+    min-height:34px;
+    padding:5px 10px;
+  }
+  .time-dock{
+    order:5;
   }
   .drawer{
     top:auto;
@@ -1372,9 +1775,11 @@ body.reduced-motion .wave-fill{
 <main class="workspace">
   <div class="stage-column">
     <div class="mode-banner" id="modeBanner" aria-live="polite">
-      <span class="mode-banner-text"><strong id="modeBannerTitle">全景總覽</strong><span id="modeBannerDesc">點選島上任一個產業區，在右側閱讀標的介紹、來源與關聯跳轉；或切換上方三種互動模式直接體驗。</span></span>
+      <span class="mode-banner-text"><strong id="modeBannerTitle">全景總覽</strong><span id="modeBannerDesc">點選島上任一個產業區（或下方 4 階段路線），看懂從美股規則、AI 硬體鏈、下游應用到 ETF 與槓桿的完整關聯。</span></span>
       <span class="mode-banner-hint" id="visitedCounter">已探索 0 / 9 個產業區</span>
     </div>
+
+    <nav class="chain-rail" id="chainRail" aria-label="美股產業鏈 4 階段路線"></nav>
 
     <div class="stage-scroll">
       <div class="stage" id="stage" data-market-state="open">
@@ -1383,61 +1788,88 @@ body.reduced-motion .wave-fill{
         <div class="glow-layer" aria-hidden="true" id="glowLayer"></div>
 
         <svg class="route-svg" id="routeSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g class="route-group" id="routeFabChip" data-kind="chain">
-            <path id="pathFabChip" class="route-line" d="M 990 326 L 930 296 L 830 346 L 775 318"></path>
+          <g class="route-group" id="routeChipFab" data-kind="chain" data-zones="chip,fab">
+            <path id="pathChipFab" class="route-line" d="M 754 208 Q 885 108 1002 222"></path>
             <g class="route-pill">
-              <rect x="860" y="226" width="144" height="32" rx="16"></rect>
-              <text x="932" y="242">TSM 晶圓代工</text>
+              <rect x="784" y="126" width="182" height="30" rx="15"></rect>
+              <text x="875" y="141">1. 設計圖交給代工</text>
             </g>
           </g>
-          <g class="route-group" id="routeMemChip" data-kind="chain">
-            <path id="pathMemChip" class="route-line" d="M 1095 378 L 990 326 L 930 296 L 830 346 L 775 318"></path>
+          <g class="route-group" id="routeFabMem" data-kind="chain" data-zones="fab,mem">
+            <path id="pathFabMem" class="route-line" d="M 1084 292 Q 1146 330 1170 382"></path>
             <g class="route-pill">
-              <rect x="938" y="386" width="148" height="32" rx="16"></rect>
-              <text x="1012" y="402">MU 供應 HBM</text>
+              <rect x="1154" y="274" width="174" height="30" rx="15"></rect>
+              <text x="1241" y="289">2. 搭配 HBM 與儲存</text>
             </g>
           </g>
-          <g class="route-group" id="routeChipTech" data-kind="etf">
-            <path id="pathChipTech" class="route-line" d="M 660 332 C 600 430, 570 520, 668 628"></path>
+          <g class="route-group" id="routeChipPlat" data-kind="chain" data-zones="chip,plat">
+            <path id="pathChipPlat" class="route-line" d="M 610 242 Q 535 224 488 286"></path>
             <g class="route-pill">
-              <rect x="436" y="560" width="160" height="32" rx="16"></rect>
-              <text x="516" y="576">SOXX 半導體成分</text>
+              <rect x="358" y="206" width="192" height="30" rx="15"></rect>
+              <text x="454" y="221">3. 算力驅動雲端與 AI</text>
             </g>
           </g>
-          <g class="route-group" id="routePlatTech" data-kind="etf">
-            <path id="pathPlatTech" class="route-line" d="M 500 388 C 500 500, 570 580, 668 628"></path>
+          <g class="route-group" id="routeMemSpace" data-kind="chain" data-zones="mem,space">
+            <path id="pathMemSpace" class="route-line" d="M 1142 454 Q 1112 496 1058 524"></path>
             <g class="route-pill">
-              <rect x="428" y="486" width="196" height="32" rx="16"></rect>
-              <text x="526" y="502">Nasdaq-100 含 GOOGL</text>
+              <rect x="1100" y="528" width="190" height="30" rx="15"></rect>
+              <text x="1195" y="543">4. 延伸車用與太空科技</text>
             </g>
           </g>
-          <g class="route-group" id="routeLevChip" data-kind="leverage">
-            <path id="pathLevChip" class="route-line" d="M 1352 608 C 1210 560, 980 170, 720 215"></path>
+          <g class="route-group" id="routeChipTech" data-kind="etf" data-zones="chip,tech">
+            <path id="pathChipTech" class="route-line" d="M 646 378 C 588 475, 578 565, 650 640"></path>
             <g class="route-pill">
-              <rect x="1160" y="552" width="156" height="32" rx="16"></rect>
-              <text x="1238" y="568">NVDL 連動 NVDA</text>
+              <rect x="444" y="552" width="168" height="30" rx="15"></rect>
+              <text x="528" y="567">SOXX 打包半導體鏈</text>
             </g>
           </g>
-          <g class="route-group" id="routeLevTech" data-kind="leverage">
+          <g class="route-group" id="routePlatTech" data-kind="etf" data-zones="plat,tech">
+            <path id="pathPlatTech" class="route-line" d="M 476 440 C 492 522, 558 588, 646 644"></path>
+            <g class="route-pill">
+              <rect x="384" y="488" width="196" height="30" rx="15"></rect>
+              <text x="482" y="503">QQQ 涵蓋 Nasdaq 百大</text>
+            </g>
+          </g>
+          <g class="route-group" id="routeTechBroad" data-kind="etf" data-zones="tech,broad">
+            <path id="pathTechBroad" class="route-line" d="M 596 672 Q 492 642 428 576"></path>
+            <g class="route-pill">
+              <rect x="396" y="676" width="164" height="30" rx="15"></rect>
+              <text x="478" y="691">VOO / VT 擴大分散</text>
+            </g>
+          </g>
+          <g class="route-group" id="routeLevChip" data-kind="leverage" data-zones="lev,chip" data-only-zone="lev">
+            <path id="pathLevChip" class="route-line" d="M 1365 604 C 1320 350, 1140 86, 745 196"></path>
+            <g class="route-pill">
+              <rect x="1136" y="546" width="156" height="30" rx="15"></rect>
+              <text x="1214" y="561">NVDL 連動 NVDA</text>
+            </g>
+          </g>
+          <g class="route-group" id="routeLevTech" data-kind="leverage" data-zones="lev,tech" data-only-zone="lev">
             <path id="pathLevTech" class="route-line" d="M 1340 692 C 1150 800, 900 815, 740 722"></path>
             <g class="route-pill">
-              <rect x="912" y="776" width="196" height="32" rx="16"></rect>
-              <text x="1010" y="792">QLD 連動 Nasdaq-100</text>
+              <rect x="912" y="776" width="196" height="30" rx="15"></rect>
+              <text x="1010" y="791">QLD 連動 Nasdaq-100</text>
             </g>
           </g>
 
-          <circle class="focus-ring" id="ringChip" cx="690" cy="255" r="128"></circle>
-          <circle class="focus-ring" id="ringPlat" cx="485" cy="335" r="104"></circle>
-          <circle class="focus-ring" id="ringTech" cx="662" cy="655" r="108"></circle>
-          <circle class="focus-ring warn" id="ringLev" cx="1380" cy="665" r="98"></circle>
+          <circle class="focus-ring" id="ringChip" cx="688" cy="248" r="118"></circle>
+          <circle class="focus-ring" id="ringFab" cx="1066" cy="274" r="104"></circle>
+          <circle class="focus-ring" id="ringMem" cx="1200" cy="418" r="108"></circle>
+          <circle class="focus-ring" id="ringPlat" cx="476" cy="326" r="98"></circle>
+          <circle class="focus-ring" id="ringSpace" cx="1024" cy="536" r="104"></circle>
+          <circle class="focus-ring" id="ringBroad" cx="398" cy="526" r="104"></circle>
+          <circle class="focus-ring" id="ringTech" cx="660" cy="656" r="106"></circle>
+          <circle class="focus-ring warn" id="ringLev" cx="1384" cy="664" r="96"></circle>
 
-          <g class="boat-marker" id="sealBoatMarker" transform="translate(930,296)">
+          <g class="boat-marker" id="chainDot1" transform="translate(885,160)">
             <circle cx="0" cy="0" r="13" fill="#DAA360" opacity="0.28"></circle>
             <circle cx="0" cy="0" r="7" fill="#FFF2CB" stroke="#DAA360" stroke-width="2.5"></circle>
           </g>
-
-          <circle class="etf-dot" id="etfDotChip" cx="660" cy="332" r="9" fill="#DAA360" stroke="#111B2C" stroke-width="2.5"></circle>
-          <circle class="etf-dot" id="etfDotPlat" cx="500" cy="388" r="9" fill="#DAA360" stroke="#111B2C" stroke-width="2.5"></circle>
+          <circle class="etf-dot" id="chainDot2" cx="1130" cy="332" r="8" fill="#FFF2CB" stroke="#DAA360" stroke-width="2.5"></circle>
+          <circle class="etf-dot" id="chainDot3" cx="545" cy="248" r="8" fill="#FFF2CB" stroke="#DAA360" stroke-width="2.5"></circle>
+          <circle class="etf-dot" id="etfDotChip" cx="646" cy="378" r="9" fill="#DAA360" stroke="#111B2C" stroke-width="2.5"></circle>
+          <circle class="etf-dot" id="etfDotPlat" cx="476" cy="440" r="9" fill="#DAA360" stroke="#111B2C" stroke-width="2.5"></circle>
+          <circle class="etf-dot" id="etfDotBroad" cx="512" cy="632" r="9" fill="#DAA360" stroke="#111B2C" stroke-width="2.5"></circle>
         </svg>
 
         <div class="hotspot-layer" id="hotspotLayer"></div>
@@ -1493,7 +1925,7 @@ body.reduced-motion .wave-fill{
     <span class="done-ribbon">探索完成</span>
     <h2 id="doneTitle">九個產業區都逛完了</h2>
     <p class="done-lead">你已經看過美股從晶片設計、製造到平台、太空，再到 ETF 與槓桿風險的整條產業地圖。</p>
-    <ul class="done-list" id="doneList"></ul>
+    <div class="done-stages" id="doneList"></div>
     <div class="done-next">
       <h3>下一步：從「了解」走到「會下單」</h3>
       <ol>
@@ -1880,30 +2312,24 @@ body.reduced-motion .wave-fill{
   });
 
 
-  var RELATED_JUMP = {
-    GOOG: "GOOGL",
-    GOOGL: "GOOG",
-    QQQ: "QQQM",
-    QQQM: "QQQ",
-    QLD: "QQQ",
-    NVDL: "NVDA"
-  };
+  // 全島 4 階段產業鏈結構與 20 檔關聯：建置時由 _v5_patch.py 從 _chain.json 注入
+  var CHAIN = {"story_order": ["camp", "chip", "fab", "mem", "plat", "space", "tech", "broad", "lev"], "stages": [{"id": "start", "label": "0. 規則起點", "summary": "先懂開盤時差、複委託、稅與匯率", "zones": ["camp"]}, {"id": "hardware", "label": "1. AI 硬體鏈", "summary": "畫設計圖 → 晶圓製造 → 記憶體與儲存", "zones": ["chip", "fab", "mem"]}, {"id": "apps", "label": "2. 下游應用", "summary": "把晶片變成雲端服務與實體科技", "zones": ["plat", "space"]}, {"id": "tools", "label": "3. ETF 與槓桿", "summary": "一次打包產業或大盤，再看高風險放大鏡", "zones": ["tech", "broad", "lev"]}], "zones": {"camp": {"id": "camp", "stage": "start", "rail_title": "新手營地", "rail_sub": "規則起點", "badge": "起點・先懂美股四個基本規則", "prev_zone": null, "next_zone": "chip", "next_hook": "懂了交易時段與複委託規則，現在從 AI 產業鏈第 1 站「畫晶片設計圖」出發。", "bridge_text": "先搞懂開盤時差、複委託、稅和匯率，就能沿著「畫圖 → 製造 → 記憶體 → 應用 → ETF」逛完整座島。", "cross_links": [{"label": "開始逛 AI 產業鏈：晶片設計", "zone": "chip"}]}, "chip": {"id": "chip", "stage": "hardware", "rail_title": "晶片設計", "rail_sub": "畫設計圖", "badge": "AI 硬體鏈 1/3・畫晶片設計圖", "prev_zone": "camp", "next_zone": "fab", "next_hook": "設計圖畫好了，下一步看誰把藍圖做成實體晶片：前往晶圓製造廠。", "bridge_text": "這裡的公司像建築師只畫晶片設計圖，完成後交給晶圓製造廠代工，再配上記憶體跑 AI。", "cross_links": [{"label": "搭配記憶體：MU", "zone": "mem", "ticker": "MU"}, {"label": "打包半導體鏈：SOXX", "zone": "tech", "ticker": "SOXX"}]}, "fab": {"id": "fab", "stage": "hardware", "rail_title": "晶圓製造", "rail_sub": "代工生產", "badge": "AI 硬體鏈 2/3・把設計圖做成晶片", "prev_zone": "chip", "next_zone": "mem", "next_hook": "晶片做出來了，還需要高速書桌和倉庫放資料：前往記憶體堆疊塔。", "bridge_text": "承接上游晶片設計園區的設計圖並製造為實體晶片，接著搭配記憶體與儲存元件組成伺服器。", "cross_links": [{"label": "回看上游設計：NVDA", "zone": "chip", "ticker": "NVDA"}, {"label": "打包半導體鏈：SOXX", "zone": "tech", "ticker": "SOXX"}]}, "mem": {"id": "mem", "stage": "hardware", "rail_title": "記憶體", "rail_sub": "HBM 與儲存", "badge": "AI 硬體鏈 3/3・晶片的書桌與倉庫", "prev_zone": "fab", "next_zone": "plat", "next_hook": "運算晶片和記憶體備齊後，看誰把它做成日常服務：前往平台與 AI 應用總部。", "bridge_text": "AI 運算需要 HBM 與 DRAM 暫放大量資料，並靠 SSD 長期保存，讓硬體能支撐下游雲端與 AI 應用。", "cross_links": [{"label": "搭配運算晶片：NVDA", "zone": "chip", "ticker": "NVDA"}, {"label": "延伸實體應用：太空電動車", "zone": "space"}]}, "plat": {"id": "plat", "stage": "apps", "rail_title": "平台與 AI", "rail_sub": "雲端服務", "badge": "下游應用 1/2・把算力變成日常服務", "prev_zone": "mem", "next_zone": "space", "next_hook": "看完搜尋、雲端與 AI 助理，接著對照實體製造與航太模式：前往太空與電動車基地。", "bridge_text": "站在硬體算力下游，把晶片與資料中心化為搜尋、影音、雲端與 AI 助理服務，直接面向使用者與企業。", "cross_links": [{"label": "回看底層晶片：晶片設計園區", "zone": "chip"}, {"label": "看科技指數便當：QQQ", "zone": "tech", "ticker": "QQQ"}]}, "space": {"id": "space", "stage": "apps", "rail_title": "太空電動車", "rail_sub": "實體科技", "badge": "下游應用 2/2・實體製造、電池與航太", "prev_zone": "plat", "next_zone": "tech", "next_hook": "逛完單一公司後，如果想一次打包整條半導體鏈或大型指數：前往指數與半導體 ETF 碼頭。", "bridge_text": "把電池、衛星、火箭與 AI 帶入實體世界，和純設計或軟體平台形成商業模式對照。", "cross_links": [{"label": "回看軟體平台：GOOGL", "zone": "plat", "ticker": "GOOGL"}, {"label": "分散看大盤：VOO", "zone": "broad", "ticker": "VOO"}]}, "tech": {"id": "tech", "stage": "tools", "rail_title": "產業/指數 ETF", "rail_sub": "SOXX / QQQ", "badge": "投資工具 1/3・打包特定產業或指數", "prev_zone": "space", "next_zone": "broad", "next_hook": "想比單一產業或單一交易所更分散？前往大盤 ETF 貨櫃港看全美與全球市場。", "bridge_text": "不想自己挑單一家公司，可用 SOXX 一次涵蓋半導體鏈，或用 QQQ、QQQM 涵蓋 Nasdaq 百大非金融公司。", "cross_links": [{"label": "拆開看半導體鏈：晶片設計", "zone": "chip"}, {"label": "對照 2 倍風險：QLD", "zone": "lev", "ticker": "QLD", "warn": true}]}, "broad": {"id": "broad", "stage": "tools", "rail_title": "大盤 ETF", "rail_sub": "VOO / VT", "badge": "投資工具 2/3・一檔涵蓋全美或全球", "prev_zone": "tech", "next_zone": "lev", "next_hook": "最後一站：認識高風險的 2 倍單日放大鏡，先用試算看懂耗損規則。", "bridge_text": "把範圍從單一產業擴大到美國 500 家大型公司（VOO）甚至全球市場（VT），對照集中與分散的差別。", "cross_links": [{"label": "對照單一指數：QQQ", "zone": "tech", "ticker": "QQQ"}, {"label": "複習匯率與規則：新手營地", "zone": "camp"}]}, "lev": {"id": "lev", "stage": "tools", "rail_title": "2× 槓桿警示", "rail_sub": "高風險先看", "badge": "投資工具 3/3・高風險單日 2 倍放大鏡", "prev_zone": "broad", "next_zone": null, "next_hook": "九區路線走到終點了，可點下方查看探索完成畫面，或跳回 1 倍原型標的對照。", "bridge_text": "槓桿 ETF 連動單一股票（NVDA）或指數（Nasdaq-100）的「單日」2 倍漲跌，務必先對照原型標的並試算耗損。", "cross_links": [{"label": "看 1 倍原型股：NVDA", "zone": "chip", "ticker": "NVDA", "warn": true}, {"label": "看 1 倍原型指數：QQQ", "zone": "tech", "ticker": "QQQ", "warn": true}]}}, "chain_tour": [{"step": 1, "short": "1. 畫設計圖", "title": "第 1 站：晶片設計園區（上游畫藍圖）", "summary": "NVDA、AMD、AVGO、MRVL 負責設計 AI 運算與連線晶片，多數自己不蓋工廠。", "zone": "chip", "focus_ticker": "NVDA", "routes": ["routeChipFab", "routeChipPlat"]}, {"step": 2, "short": "2. 做出晶片", "title": "第 2 站：晶圓製造廠（把藍圖做成實體）", "summary": "TSM 專注替客戶把設計圖製成實體晶片；INTC 兼有自家設計與工廠，也對外提供代工。", "zone": "fab", "focus_ticker": "TSM", "routes": ["routeChipFab", "routeFabMem"]}, {"step": 3, "short": "3. 配記憶體", "title": "第 3 站：記憶體堆疊塔（高速書桌與倉庫）", "summary": "晶片跑 AI 必須搭配大量記憶體：MU 供應 HBM 與 DRAM，SNDK 專攻 SSD 長期儲存。", "zone": "mem", "focus_ticker": "MU", "routes": ["routeFabMem", "routeMemSpace"]}, {"step": 4, "short": "4. 做成服務", "title": "第 4 站：平台與 AI 應用總部（交到你手上）", "summary": "GOOGL、GOOG 的搜尋、影音與雲端，以及 ANT 的 AI 助理 Claude，靠底層算力提供日常服務。", "zone": "plat", "focus_ticker": "GOOGL", "routes": ["routeChipPlat", "routePlatTech"]}, {"step": 5, "short": "5. 實體延伸", "title": "第 5 站：太空與電動車基地（延伸到實體世界）", "summary": "TSLA 的電動車與儲能電池、SPCX 的火箭、Starlink 與 AI 事業，呈現另一種實體科技模式。", "zone": "space", "focus_ticker": "TSLA", "routes": ["routeMemSpace"]}, {"step": 6, "short": "6. 整條打包", "title": "第 6 站：指數與半導體 ETF 碼頭（一次打包）", "summary": "不想只挑單一家？SOXX 打包整條半導體鏈，QQQ、QQQM 涵蓋 Nasdaq 百大，也能再擴大到 VOO、VT。", "zone": "tech", "focus_ticker": "SOXX", "routes": ["routeChipTech", "routePlatTech", "routeTechBroad"]}], "tickers": {"NVDA": {"chain_line": "畫好 AI 晶片設計圖後，交給晶圓代工廠製造，並搭配高頻寬記憶體跑 AI；另有 2 倍槓桿 ETF 連動它。", "links": [{"label": "看代工：TSM", "zone": "fab", "ticker": "TSM"}, {"label": "看記憶體：MU", "zone": "mem", "ticker": "MU"}, {"label": "看 2 倍槓桿風險：NVDL", "zone": "lev", "ticker": "NVDL", "warn": true}]}, "AMD": {"chain_line": "和 NVDA 同屬晶片設計區，CPU 與 GPU 皆委託台積電等外部晶圓代工廠生產。", "links": [{"label": "看代工：TSM", "zone": "fab", "ticker": "TSM"}, {"label": "同區對照：NVDA", "zone": "chip", "ticker": "NVDA"}, {"label": "打包半導體：SOXX", "zone": "tech", "ticker": "SOXX"}]}, "AVGO": {"chain_line": "替大客戶客製 AI 晶片與網路晶片，也提供企業軟體，屬於半導體與雲端基礎建設的一環。", "links": [{"label": "看下游雲端：GOOGL", "zone": "plat", "ticker": "GOOGL"}, {"label": "看代工區：晶圓製造廠", "zone": "fab"}, {"label": "打包半導體：SOXX", "zone": "tech", "ticker": "SOXX"}]}, "MRVL": {"chain_line": "負責資料中心伺服器之間的高速連線晶片，生產外包給晶圓代工廠，支撐雲端與 AI 基礎設施。", "links": [{"label": "看代工區：晶圓製造廠", "zone": "fab"}, {"label": "看資料儲存：SNDK", "zone": "mem", "ticker": "SNDK"}, {"label": "打包半導體：SOXX", "zone": "tech", "ticker": "SOXX"}]}, "TSM": {"chain_line": "把晶片設計區的藍圖做成實體晶片，是純晶圓代工代表；和台股 2330 是同一家公司。", "links": [{"label": "看上游設計：NVDA", "zone": "chip", "ticker": "NVDA"}, {"label": "同區對照：INTC", "zone": "fab", "ticker": "INTC"}, {"label": "打包半導體：SOXX", "zone": "tech", "ticker": "SOXX"}]}, "INTC": {"chain_line": "自己畫圖、自己蓋廠，也開放對外接代工訂單，可和純設計的 AMD 與純代工的 TSM 對照。", "links": [{"label": "對照純代工：TSM", "zone": "fab", "ticker": "TSM"}, {"label": "對照純設計：AMD", "zone": "chip", "ticker": "AMD"}, {"label": "打包半導體：SOXX", "zone": "tech", "ticker": "SOXX"}]}, "MU": {"chain_line": "供應 DRAM、HBM 與儲存產品，幫 AI 運算晶片暫放與高速搬運資料，是資料中心的關鍵配件。", "links": [{"label": "看搭配晶片：NVDA", "zone": "chip", "ticker": "NVDA"}, {"label": "對照長期儲存：SNDK", "zone": "mem", "ticker": "SNDK"}, {"label": "打包半導體：SOXX", "zone": "tech", "ticker": "SOXX"}]}, "SNDK": {"chain_line": "專攻 SSD 與快閃儲存，負責把資料中心與個人裝置的資料長期保存，和 DRAM 的暫存角色互補。", "links": [{"label": "對照記憶體：MU", "zone": "mem", "ticker": "MU"}, {"label": "看雲端應用：GOOGL", "zone": "plat", "ticker": "GOOGL"}]}, "GOOGL": {"chain_line": "站在硬體算力下游，把搜尋、影音與 Google Cloud 做成日常與企業服務；和 GOOG 屬同一家公司。", "links": [{"label": "對照無投票權：GOOG", "zone": "plat", "ticker": "GOOG"}, {"label": "看雲端上架 AI：ANT", "zone": "plat", "ticker": "ANT"}, {"label": "看 Nasdaq ETF：QQQ", "zone": "tech", "ticker": "QQQ"}]}, "GOOG": {"chain_line": "和 GOOGL 是同一家公司 Alphabet，差別在一般沒有股東會表決權，下單前務必確認代號。", "links": [{"label": "對照有投票權：GOOGL", "zone": "plat", "ticker": "GOOGL"}, {"label": "看 Nasdaq ETF：QQQ", "zone": "tech", "ticker": "QQQ"}]}, "ANT": {"chain_line": "開發 AI 助理 Claude，並透過 Amazon、Google、Microsoft 雲端平台提供服務，位在 AI 應用端。", "links": [{"label": "看雲端平台：GOOGL", "zone": "plat", "ticker": "GOOGL"}, {"label": "看底層 AI 晶片：晶片設計園區", "zone": "chip"}]}, "SPCX": {"chain_line": "以火箭發射、Starlink 衛星上網與 AI 事業為主，可和晶片與雲端公司對照實體航太商業模式。", "links": [{"label": "同區對照：TSLA", "zone": "space", "ticker": "TSLA"}, {"label": "看 AI 應用區：平台與 AI 應用總部", "zone": "plat"}]}, "TSLA": {"chain_line": "橫跨電動車與大型儲能電池，是實體製造與能源代表，可對照純設計或純軟體的商業模式。", "links": [{"label": "同區對照：SPCX", "zone": "space", "ticker": "SPCX"}, {"label": "看全美大盤：VOO", "zone": "broad", "ticker": "VOO"}]}, "VOO": {"chain_line": "不想只挑單一產業或單一家公司？VOO 一次涵蓋美國 500 家大型公司，範圍比單一產業 ETF 更廣。", "links": [{"label": "看更廣全球：VT", "zone": "broad", "ticker": "VT"}, {"label": "對照特定指數：QQQ", "zone": "tech", "ticker": "QQQ"}]}, "VT": {"chain_line": "把分散範圍從美國再擴大到全世界，橫跨已開發與新興市場，是島上涵蓋範圍最廣的 ETF。", "links": [{"label": "對照美國 500 大：VOO", "zone": "broad", "ticker": "VOO"}, {"label": "複習匯率風險：新手營地", "zone": "camp"}]}, "QQQ": {"chain_line": "一次打包 Nasdaq 上 100 家大型非金融公司，橫跨晶片與平台等產業；另有費用率較低的 QQQM。", "links": [{"label": "比較費用率：QQQM", "zone": "tech", "ticker": "QQQM"}, {"label": "對照全美大盤：VOO", "zone": "broad", "ticker": "VOO"}, {"label": "看 2 倍槓桿風險：QLD", "zone": "lev", "ticker": "QLD", "warn": true}]}, "QQQM": {"chain_line": "和 QQQ 追蹤同一個 Nasdaq-100 指數，只是發行架構與費用率不同，可先對照兩檔差異。", "links": [{"label": "對照老牌版：QQQ", "zone": "tech", "ticker": "QQQ"}, {"label": "對照半導體專攻：SOXX", "zone": "tech", "ticker": "SOXX"}]}, "SOXX": {"chain_line": "把晶片設計、晶圓製造與半導體設備公司裝進同一盒，是把整條半導體硬體鏈打包的產業 ETF。", "links": [{"label": "看晶片設計區：NVDA", "zone": "chip", "ticker": "NVDA"}, {"label": "看晶圓製造區：TSM", "zone": "fab", "ticker": "TSM"}, {"label": "看記憶體區：MU", "zone": "mem", "ticker": "MU"}]}, "NVDL": {"chain_line": "以單一公司 NVDA 的「當天」漲跌 2 倍為目標，風險高度集中，務必先看原型股與上方波浪試算。", "links": [{"label": "看 1 倍原型股：NVDA", "zone": "chip", "ticker": "NVDA", "warn": true}, {"label": "對照指數 2 倍：QLD", "zone": "lev", "ticker": "QLD"}]}, "QLD": {"chain_line": "和 QQQ 參考同一個 Nasdaq-100 指數，但把單日漲跌放大 2 倍，多日持有會有波動耗損。", "links": [{"label": "看 1 倍原型 ETF：QQQ", "zone": "tech", "ticker": "QQQ", "warn": true}, {"label": "對照單股 2 倍：NVDL", "zone": "lev", "ticker": "NVDL"}]}}};
 
   var MODE_META = {
     overview: {
       title: "全景總覽",
-      desc: "點選島上任一個產業區，在右側閱讀標的介紹、來源與關聯跳轉；或切換上方三種互動模式直接體驗。",
+      desc: "點選島上任一個產業區（或下方 4 階段路線），看懂從美股規則、AI 硬體鏈、下游應用到 ETF 與槓桿的完整關聯。",
       focusZones: null
     },
     chain: {
       title: "產業鏈傳導",
-      desc: "亮起晶圓製造（TSM）與記憶體（MU）連向晶片設計園區（NVDA 等）的光軌，觀察上游分工關係（僅為說明，非投資建議）。",
-      focusZones: ["chip", "fab", "mem"]
+      desc: "沿著 6 步產業鏈路線走一遍：晶片設計 → 晶圓製造 → 記憶體 → 平台應用 → 實體科技 → ETF 打包（僅為說明，非投資建議）。",
+      focusZones: ["chip", "fab", "mem", "plat", "space", "tech"]
     },
     etf: {
       title: "ETF 拆箱",
-      desc: "從晶片設計園區與平台與 AI 應用總部匯入指數與半導體 ETF 碼頭，對照單一公司與一籃子指數（QQQ、SOXX，僅為說明，非投資建議）。",
-      focusZones: ["chip", "plat", "tech"]
+      desc: "對照單一公司、半導體與 Nasdaq 指數 ETF（SOXX、QQQ），再延伸到大盤 ETF（VOO、VT）（僅為說明，非投資建議）。",
+      focusZones: ["chip", "fab", "mem", "plat", "tech", "broad"]
     },
     leverage: {
       title: "槓桿波浪試算",
@@ -1915,6 +2341,7 @@ body.reduced-motion .wave-fill{
   var state = {
     mode: "overview",
     selectedZone: null,
+    chainStep: 0,
     visited: {},
     season: "winter",
     twMins: 1350,
@@ -1967,6 +2394,35 @@ body.reduced-motion .wave-fill{
     });
   }
 
+  function renderChainRail() {
+    var rail = must("chainRail");
+    rail.textContent = "";
+    CHAIN.stages.forEach(function (st) {
+      var card = el("div", { className: "rail-stage", "data-stage": st.id }, null, rail);
+      var head = el("div", { className: "rail-stage-head" }, null, card);
+      el("span", { className: "rail-stage-title" }, st.label, head);
+      el("span", { className: "rail-stage-sub" }, st.summary, head);
+      var row = el("div", { className: "rail-nodes" }, null, card);
+      st.zones.forEach(function (zid, idx) {
+        var z = zoneById(zid);
+        var cz = CHAIN.zones[zid];
+        if (idx > 0 && st.id !== "tools") {
+          el("span", { className: "rail-arrow", "aria-hidden": "true" }, "→", row);
+        }
+        var btn = el("button", {
+          type: "button",
+          className: "rail-node quick-chip" + (z.warn ? " warn" : ""),
+          "data-quick-zone": zid,
+          "data-rail-zone": zid,
+          "aria-label": z.name + "，" + cz.rail_sub
+        }, null, row);
+        el("span", { className: "rail-dot", "aria-hidden": "true" }, null, btn);
+        el("span", {}, cz.rail_title, btn);
+        btn.addEventListener("click", function () { openZone(zid); });
+      });
+    });
+  }
+
   function renderHotspots() {
     var layer = must("hotspotLayer");
     var strip = must("quickStrip");
@@ -1993,17 +2449,11 @@ body.reduced-motion .wave-fill{
       el("span", { className: "visit-dot", "aria-hidden": "true" }, null, lb);
       el("span", {}, z.name, lb);
 
-      var chip = el("button", {
-        type: "button",
-        className: "quick-chip",
-        "data-quick-zone": z.id
-      }, z.name, strip);
-
       var openHandler = function () { openZone(z.id); };
       hit.addEventListener("click", openHandler);
       lb.addEventListener("click", openHandler);
-      chip.addEventListener("click", openHandler);
     });
+    renderChainRail();
   }
 
   function appendSource(item, parent) {
@@ -2043,23 +2493,7 @@ body.reduced-motion .wave-fill{
       });
     }
 
-    if (t.rel && t.rel.length) {
-      el("div", { className: "card-rel" }, "產業關聯：" + t.rel.join(" "), card);
-    }
-
-    var jumpId = RELATED_JUMP[t.id];
-    if (jumpId) {
-      var target = TICKERS.find(function (item) { return item.id === jumpId; });
-      if (target) {
-        var jumpBtn = el("button", {
-          type: "button",
-          className: "card-go" + (t.lev ? " warn-jump" : "")
-        }, "查看關聯卡 " + jumpId, card);
-        jumpBtn.addEventListener("click", function () {
-          openZone(target.zone, target.id);
-        });
-      }
-    }
+    buildTickerChain(t, card);
 
     if (t.lev) {
       el("div", { className: "card-risk", role: "note" }, "風險提醒：" + LEV_RISK, card);
@@ -2096,6 +2530,129 @@ body.reduced-motion .wave-fill{
     });
     el("div", { className: "card-disc" }, DISCLAIMER, card);
     return card;
+  }
+
+  function tourStepForZone(zoneId) {
+    for (var i = 0; i < CHAIN.chain_tour.length; i++) {
+      if (CHAIN.chain_tour[i].zone === zoneId) return CHAIN.chain_tour[i];
+    }
+    return null;
+  }
+
+  function buildChainStoryCard(zoneId, parent) {
+    var active = null;
+    for (var i = 0; i < CHAIN.chain_tour.length; i++) {
+      if (CHAIN.chain_tour[i].step === state.chainStep && CHAIN.chain_tour[i].zone === zoneId) {
+        active = CHAIN.chain_tour[i];
+        break;
+      }
+    }
+    if (!active) active = tourStepForZone(zoneId);
+    state.chainStep = active ? active.step : 0;
+
+    var card = el("section", { className: "story-card", id: "chainStoryCard", "aria-label": "產業鏈 6 步導覽" }, null, parent);
+    var head = el("div", { className: "story-head" }, null, card);
+    el("span", { className: "story-kicker" }, "一步步看懂：AI 晶片怎麼串起美股", head);
+    el("span", { className: "story-step-badge" }, active ? ("步驟 " + active.step + " / " + CHAIN.chain_tour.length) : "其他區域", head);
+
+    var steps = el("div", { className: "story-steps" }, null, card);
+    CHAIN.chain_tour.forEach(function (st) {
+      var isOn = active && active.step === st.step;
+      var btn = el("button", {
+        type: "button",
+        className: "story-pill" + (isOn ? " active" : ""),
+        "data-tour-step": String(st.step),
+        "aria-pressed": isOn ? "true" : "false"
+      }, st.short, steps);
+      btn.addEventListener("click", function () {
+        state.chainStep = st.step;
+        openZone(st.zone, st.focus_ticker, true);
+      });
+    });
+
+    if (active) {
+      el("h3", { className: "story-title" }, active.title, card);
+      el("p", { className: "story-summary" }, active.summary, card);
+      var nav = el("div", { className: "story-nav" }, null, card);
+      var prevStep = active.step > 1 ? CHAIN.chain_tour[active.step - 2] : null;
+      var nextStep = active.step < CHAIN.chain_tour.length ? CHAIN.chain_tour[active.step] : null;
+      var prevBtn = el("button", { type: "button", className: "story-btn", id: "storyPrevBtn" },
+                       prevStep ? ("上一步：" + prevStep.short) : "已是最上游", nav);
+      if (!prevStep) prevBtn.disabled = true;
+      else prevBtn.addEventListener("click", function () {
+        state.chainStep = prevStep.step;
+        openZone(prevStep.zone, prevStep.focus_ticker, true);
+      });
+      var nextBtn = el("button", { type: "button", className: "story-btn primary", id: "storyNextBtn" },
+                       nextStep ? ("下一步：" + nextStep.short) : "延伸到：大盤 ETF", nav);
+      nextBtn.addEventListener("click", function () {
+        if (nextStep) {
+          state.chainStep = nextStep.step;
+          openZone(nextStep.zone, nextStep.focus_ticker, true);
+        } else {
+          openZone("broad", "VOO");
+        }
+      });
+    } else {
+      el("h3", { className: "story-title" }, "目前位在「" + zoneById(zoneId).name + "」", card);
+      el("p", { className: "story-summary" }, "這區不在 6 步產業鏈主線內，可點上方任一步驟回到主線探索。", card);
+    }
+  }
+
+  function buildZoneChainCard(zoneId, parent) {
+    var cz = CHAIN.zones[zoneId];
+    var z = zoneById(zoneId);
+    var box = el("section", { className: "zone-chain-card" + (z.warn ? " warn" : ""), id: "zoneChainCard", "aria-label": "產業鏈位置" }, null, parent);
+    el("span", { className: "zc-badge" }, cz.badge, box);
+    el("p", { className: "zc-bridge" }, cz.bridge_text, box);
+
+    var flow = el("div", { className: "zc-flow" }, null, box);
+    if (cz.prev_zone) {
+      var pz = CHAIN.zones[cz.prev_zone];
+      var pb = el("button", { type: "button", className: "zc-nav-btn", id: "zcPrevBtn", "data-zc-zone": cz.prev_zone },
+                  "← 上一站：" + pz.rail_title, flow);
+      pb.addEventListener("click", function () { openZone(cz.prev_zone); });
+    }
+    el("span", { className: "zc-here" }, "所在：" + cz.rail_title, flow);
+    if (cz.next_zone) {
+      var nz = CHAIN.zones[cz.next_zone];
+      var nb = el("button", { type: "button", className: "zc-nav-btn", id: "zcNextBtn", "data-zc-zone": cz.next_zone },
+                  "下一站：" + nz.rail_title + " →", flow);
+      nb.addEventListener("click", function () { openZone(cz.next_zone); });
+    }
+
+    if (cz.cross_links && cz.cross_links.length) {
+      var cr = el("div", { className: "zc-cross" }, null, box);
+      cz.cross_links.forEach(function (lk) {
+        var cb = el("button", {
+          type: "button",
+          className: "chain-jump" + (lk.warn ? " warn" : ""),
+          "data-jump-zone": lk.zone,
+          "data-jump-ticker": lk.ticker || ""
+        }, lk.label, cr);
+        cb.addEventListener("click", function () { openZone(lk.zone, lk.ticker || null); });
+      });
+    }
+  }
+
+  function buildTickerChain(t, parent) {
+    var info = CHAIN.tickers[t.id];
+    if (!info) return;
+    var box = el("div", { className: "card-chain" }, null, parent);
+    el("div", { className: "card-chain-title" }, "產業鏈位置與關聯", box);
+    el("p", { className: "card-chain-line" }, info.chain_line, box);
+    if (info.links && info.links.length) {
+      var row = el("div", { className: "card-chain-links" }, null, box);
+      info.links.forEach(function (lk) {
+        var btn = el("button", {
+          type: "button",
+          className: "chain-jump" + (lk.warn ? " warn" : ""),
+          "data-jump-zone": lk.zone,
+          "data-jump-ticker": lk.ticker || ""
+        }, lk.label, row);
+        btn.addEventListener("click", function () { openZone(lk.zone, lk.ticker || null); });
+      });
+    }
   }
 
   function buildEli5(t, parent) {
@@ -2241,9 +2798,37 @@ body.reduced-motion .wave-fill{
     must("visitedCounter").textContent = "已探索 " + count + " / " + ZONES.length + " 個產業區";
   }
 
+  var RING_IDS = {
+    chip: "ringChip", fab: "ringFab", mem: "ringMem", plat: "ringPlat",
+    space: "ringSpace", broad: "ringBroad", tech: "ringTech", lev: "ringLev"
+  };
+
+  function collectNeighbors(zoneId) {
+    var out = {};
+    if (!zoneId) return out;
+    var cz = CHAIN.zones[zoneId];
+    if (cz) {
+      if (cz.prev_zone) out[cz.prev_zone] = true;
+      if (cz.next_zone) out[cz.next_zone] = true;
+    }
+    document.querySelectorAll(".route-group").forEach(function (rg) {
+      var only = rg.getAttribute("data-only-zone");
+      if (only && only !== zoneId) return;
+      var zs = (rg.getAttribute("data-zones") || "").split(",");
+      if (zs.indexOf(zoneId) > -1) {
+        zs.forEach(function (z) { if (z && z !== zoneId) out[z] = true; });
+      }
+    });
+    return out;
+  }
+
   function updateZoneVisualState() {
     var meta = MODE_META[state.mode];
     var focus = meta.focusZones;
+    var neighbors = collectNeighbors(state.selectedZone);
+    var activeStage = state.selectedZone ? CHAIN.zones[state.selectedZone].stage : null;
+    var tourActive = state.mode === "chain" ? CHAIN.chain_tour.find(function (s) { return s.step === state.chainStep; }) : null;
+    var tourRoutes = tourActive ? tourActive.routes : [];
 
     document.querySelectorAll(".island-hit").forEach(function (elHit) {
       var id = elHit.getAttribute("data-zone");
@@ -2254,34 +2839,81 @@ body.reduced-motion .wave-fill{
       var id = elLbl.getAttribute("data-label-zone");
       elLbl.classList.toggle("selected", state.selectedZone === id);
       elLbl.classList.toggle("visited", Boolean(state.visited[id]));
+      elLbl.classList.toggle("neighbor", Boolean(neighbors[id] && state.selectedZone !== id));
       elLbl.classList.toggle("dimmed", Boolean(focus && focus.indexOf(id) === -1));
     });
-    document.querySelectorAll(".quick-chip").forEach(function (elChip) {
-      var id = elChip.getAttribute("data-quick-zone");
-      elChip.classList.toggle("selected", state.selectedZone === id);
+    document.querySelectorAll(".rail-node").forEach(function (elNode) {
+      var id = elNode.getAttribute("data-rail-zone");
+      elNode.classList.toggle("selected", state.selectedZone === id);
+      elNode.classList.toggle("visited", Boolean(state.visited[id]));
+      elNode.classList.toggle("neighbor", Boolean(neighbors[id] && state.selectedZone !== id));
+    });
+    document.querySelectorAll(".rail-stage").forEach(function (stEl) {
+      stEl.classList.toggle("active-stage", Boolean(activeStage && stEl.getAttribute("data-stage") === activeStage));
     });
 
     document.querySelectorAll(".route-group").forEach(function (rg) {
       var kind = rg.getAttribute("data-kind");
-      var isActive = state.mode === kind;
-      var isDimmed = state.mode !== "overview" && !isActive;
+      var rgId = rg.getAttribute("id");
+      var zs = (rg.getAttribute("data-zones") || "").split(",");
+      var only = rg.getAttribute("data-only-zone");
+      var isActive = false;
+      var isAmbient = false;
+      var isDimmed = false;
+
+      if (state.mode === "overview") {
+        if (state.selectedZone) {
+          var touches = zs.indexOf(state.selectedZone) > -1;
+          if (only) isActive = state.selectedZone === only;
+          else if (touches) isActive = true;
+          else if (kind === "chain" || kind === "etf") isDimmed = true;
+        } else if (kind === "chain" || kind === "etf") {
+          isAmbient = true;
+        }
+      } else if (state.mode === "chain") {
+        isActive = kind === "chain" || tourRoutes.indexOf(rgId) > -1;
+        isDimmed = !isActive;
+      } else {
+        isActive = state.mode === kind;
+        isDimmed = !isActive;
+      }
+
       rg.classList.toggle("active", isActive);
+      rg.classList.toggle("ambient", isAmbient);
       rg.classList.toggle("dimmed", isDimmed);
     });
 
-    must("ringChip").classList.toggle("show", state.mode === "chain" || state.mode === "etf");
-    must("ringPlat").classList.toggle("show", state.mode === "etf");
-    must("ringTech").classList.toggle("show", state.mode === "etf");
-    must("ringLev").classList.toggle("show", state.mode === "leverage");
-    must("sealBoatMarker").classList.toggle("show", state.mode === "chain");
-    must("etfDotChip").classList.toggle("show", state.mode === "etf");
-    must("etfDotPlat").classList.toggle("show", state.mode === "etf");
+    Object.keys(RING_IDS).forEach(function (zid) {
+      var ring = must(RING_IDS[zid]);
+      var show = false;
+      if (state.mode === "overview" || state.mode === "chain") {
+        show = state.selectedZone === zid;
+      } else if (state.mode === "etf") {
+        show = zid === "chip" || zid === "plat" || zid === "tech" || zid === "broad" || state.selectedZone === zid;
+      } else if (state.mode === "leverage") {
+        show = zid === "lev" || state.selectedZone === zid;
+      }
+      ring.classList.toggle("show", show);
+    });
+
+    var showChainDots = state.mode === "chain";
+    var showEtfDots = state.mode === "etf";
+    must("chainDot1").classList.toggle("show", showChainDots);
+    must("chainDot2").classList.toggle("show", showChainDots);
+    must("chainDot3").classList.toggle("show", showChainDots);
+    must("etfDotChip").classList.toggle("show", showEtfDots);
+    must("etfDotPlat").classList.toggle("show", showEtfDots);
+    must("etfDotBroad").classList.toggle("show", showEtfDots);
   }
 
-  function openZone(zoneId, focusTicker) {
+  function openZone(zoneId, focusTicker, keepTop) {
     var z = zoneById(zoneId);
     state.selectedZone = zoneId;
     state.visited[zoneId] = true;
+    if (state.mode === "chain") {
+      var st = tourStepForZone(zoneId);
+      state.chainStep = st ? st.step : 0;
+    }
     updateVisitedCounter();
 
     var head = must("drawerHead");
@@ -2291,6 +2923,11 @@ body.reduced-motion .wave-fill{
 
     var body = must("drawerBody");
     body.textContent = "";
+
+    if (state.mode === "chain") {
+      buildChainStoryCard(zoneId, body);
+    }
+    buildZoneChainCard(zoneId, body);
 
     if (z.id === "lev") {
       buildWaveCalculator(body);
@@ -2313,7 +2950,9 @@ body.reduced-motion .wave-fill{
     if (focusTicker) {
       var targetCard = document.getElementById("card-" + focusTicker);
       if (targetCard) {
-        body.scrollTop = Math.max(0, targetCard.offsetTop - 14);
+        if (!keepTop) {
+          body.scrollTop = Math.max(0, targetCard.offsetTop - 14);
+        }
         targetCard.classList.add("flash");
         setTimeout(function () { targetCard.classList.remove("flash"); }, 1500);
       }
@@ -2322,13 +2961,12 @@ body.reduced-motion .wave-fill{
   }
 
   function nextUnvisited(fromId) {
-    var start = 0;
-    for (var i = 0; i < ZONES.length; i++) {
-      if (ZONES[i].id === fromId) { start = i + 1; break; }
-    }
-    for (var k = 0; k < ZONES.length; k++) {
-      var z = ZONES[(start + k) % ZONES.length];
-      if (!state.visited[z.id]) return z;
+    var order = CHAIN.story_order;
+    var idx = order.indexOf(fromId);
+    var start = idx >= 0 ? idx + 1 : 0;
+    for (var k = 0; k < order.length; k++) {
+      var zid = order[(start + k) % order.length];
+      if (!state.visited[zid]) return zoneById(zid);
     }
     return null;
   }
@@ -2352,8 +2990,14 @@ body.reduced-motion .wave-fill{
       });
     } else {
       var nz = nextUnvisited(zoneId);
+      var cz = CHAIN.zones[zoneId];
+      var cnz = CHAIN.zones[nz.id];
+      var left = ZONES.length - Object.keys(state.visited).length;
+      var msg = cz.next_zone === nz.id
+        ? cz.next_hook + "（還有 " + left + " 區沒逛）"
+        : "還有 " + left + " 區沒逛。沿著產業鏈繼續探索：" + nz.name + "（" + cnz.badge + "）。";
       el("h3", null, "下一步", box);
-      el("p", null, "還有 " + (ZONES.length - Object.keys(state.visited).length) + " 區沒逛。下一站：" + nz.name + "（" + nz.sub + "）。", box);
+      el("p", null, msg, box);
       actions = el("div", { className: "ns-actions" }, null, box);
       var goBtn = el("button", { type: "button", className: "ns-btn primary", id: "nsNextZone", "data-next-zone": nz.id }, "前往" + nz.name, actions);
       goBtn.addEventListener("click", function () { openZone(nz.id); });
@@ -2363,9 +3007,16 @@ body.reduced-motion .wave-fill{
   }
 
   function showDoneOverlay() {
-    var list = must("doneList");
-    list.textContent = "";
-    ZONES.forEach(function (z) { el("li", null, z.name, list); });
+    var wrap = must("doneList");
+    wrap.textContent = "";
+    CHAIN.stages.forEach(function (st) {
+      var card = el("div", { className: "done-stage" }, null, wrap);
+      el("div", { className: "done-stage-title" }, st.label, card);
+      var ul = el("ul", { className: "done-list" }, null, card);
+      st.zones.forEach(function (zid) {
+        el("li", null, zoneById(zid).name, ul);
+      });
+    });
     var ov = must("doneOverlay");
     ov.classList.add("show");
     ov.setAttribute("aria-hidden", "false");
@@ -2399,12 +3050,17 @@ body.reduced-motion .wave-fill{
     must("modeBannerDesc").textContent = meta.desc;
 
     if (mode === "overview") {
+      state.chainStep = 0;
       closeDrawer();
     } else if (mode === "chain") {
-      openZone("chip", "NVDA");
+      var first = CHAIN.chain_tour[0];
+      state.chainStep = first.step;
+      openZone(first.zone, first.focus_ticker, true);
     } else if (mode === "etf") {
+      state.chainStep = 0;
       openZone("tech", "SOXX");
     } else if (mode === "leverage") {
+      state.chainStep = 0;
       openZone("lev");
     }
     updateZoneVisualState();
@@ -2453,44 +3109,36 @@ body.reduced-motion .wave-fill{
   }
 
   function startPathAnimation() {
-    var memPath = must("pathMemChip");
-    var chipPath = must("pathChipTech");
-    var platPath = must("pathPlatTech");
-    var boat = must("sealBoatMarker");
-    var dotChip = must("etfDotChip");
-    var dotPlat = must("etfDotPlat");
-
-    var memLen = memPath.getTotalLength();
-    var chipLen = chipPath.getTotalLength();
-    var platLen = platPath.getTotalLength();
+    var tracks = [
+      { path: must("pathChipFab"), dot: must("chainDot1"), attr: "transform", phase: 0 },
+      { path: must("pathFabMem"), dot: must("chainDot2"), attr: "cxcy", phase: 0.2 },
+      { path: must("pathChipPlat"), dot: must("chainDot3"), attr: "cxcy", phase: 0.45 },
+      { path: must("pathChipTech"), dot: must("etfDotChip"), attr: "cxcy", phase: 0 },
+      { path: must("pathPlatTech"), dot: must("etfDotPlat"), attr: "cxcy", phase: 0.25 },
+      { path: must("pathTechBroad"), dot: must("etfDotBroad"), attr: "cxcy", phase: 0.55 }
+    ].map(function (item) {
+      return { path: item.path, len: item.path.getTotalLength(), dot: item.dot, attr: item.attr, phase: item.phase };
+    });
     var t0 = performance.now();
+
+    function place(tr, ratio) {
+      var pt = tr.path.getPointAtLength(tr.len * ratio);
+      if (tr.attr === "transform") {
+        tr.dot.setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ")");
+      } else {
+        tr.dot.setAttribute("cx", pt.x.toFixed(1));
+        tr.dot.setAttribute("cy", pt.y.toFixed(1));
+      }
+    }
 
     function tick(now) {
       if (state.reducedMotion) {
-        var pm = memPath.getPointAtLength(memLen * 0.45);
-        boat.setAttribute("transform", "translate(" + pm.x.toFixed(1) + "," + pm.y.toFixed(1) + ")");
-        var pc = chipPath.getPointAtLength(chipLen * 0.55);
-        dotChip.setAttribute("cx", pc.x.toFixed(1));
-        dotChip.setAttribute("cy", pc.y.toFixed(1));
-        var pp = platPath.getPointAtLength(platLen * 0.55);
-        dotPlat.setAttribute("cx", pp.x.toFixed(1));
-        dotPlat.setAttribute("cy", pp.y.toFixed(1));
+        tracks.forEach(function (tr) { place(tr, 0.5); });
         state.rafId = 0;
         return;
       }
-
       var prog = ((now - t0) % 4200) / 4200;
-      var p1 = memPath.getPointAtLength(memLen * prog);
-      boat.setAttribute("transform", "translate(" + p1.x.toFixed(1) + "," + p1.y.toFixed(1) + ")");
-
-      var p2 = chipPath.getPointAtLength(chipLen * prog);
-      dotChip.setAttribute("cx", p2.x.toFixed(1));
-      dotChip.setAttribute("cy", p2.y.toFixed(1));
-
-      var p3 = platPath.getPointAtLength(platLen * ((prog + 0.25) % 1));
-      dotPlat.setAttribute("cx", p3.x.toFixed(1));
-      dotPlat.setAttribute("cy", p3.y.toFixed(1));
-
+      tracks.forEach(function (tr) { place(tr, (prog + tr.phase) % 1); });
       state.rafId = window.requestAnimationFrame(tick);
     }
 
