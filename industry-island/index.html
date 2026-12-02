@@ -1873,7 +1873,7 @@ document.addEventListener('DOMContentLoaded', () => {
   var OFFICIAL_URL = "https://www.sinotrade.com.tw/inside/pages/foreign-stocks-intro/product.html";
   var ORDER_BASE = "https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=";
   var ORDER_TAIL = "&mkt=US&utm_source=us-stock-island&utm_medium=web&utm_campaign=industry-island";
-  var ORDER_NOTE = "手機點擊會開啟大戶投 App 的複委託個股頁；電腦會開啟大戶投 App 介紹頁。僅為說明，非投資建議。";
+  var ORDER_NOTE = "可在大戶投 App 查看標的並自行下單。電腦會開啟大戶投介紹頁。投資美股（複委託）涉及匯率、市場與流動性風險，投資人應自行判斷並承擔風險。僅為說明，非投資建議。";
   var RC_NOTE = "豐雲學堂文章為永豐金證券投資教育內容，僅供參考，非投資建議。";
   var DISCLAIMER = "僅為說明，非投資建議";
   var LEV_RISK = "槓桿 ETF 每日重設曝險，會放大單日漲跌。持有超過一天，波動與複利會使累積報酬偏離標的同期報酬的固定倍數。即使標的在一段時間內回到起點，基金仍可能虧損。";
@@ -2220,7 +2220,7 @@ document.addEventListener('DOMContentLoaded', () => {
       eli5Row("moat", "獨家護城河", t.profile.moat, rows);
       eli5Row("how", "代表性產品", t.profile.product, rows);
       el("p", { className: "profile-note", role: "note" }, "「獨家護城河」是本專欄名稱。此處整理公司的技術與經營特色，同業也可能採用類似做法。", box);
-      el("p", { className: "profile-note", role: "note" }, e.care, box);
+      if (e.care) el("p", { className: "profile-note", role: "note" }, e.care, box);
     } else {
       eli5Row("like", "產品定位", t.fund.position, rows);
       eli5Row("how", "追蹤標的", t.fund.benchmark, rows);
@@ -2364,6 +2364,18 @@ document.addEventListener('DOMContentLoaded', () => {
     el("div", { className: "card-disc" }, "表列產品僅為說明，非投資建議", box);
   }
 
+  function buildOrderLink(id, parent) {
+    var box = el("div", { className: "card-order" }, null, parent);
+    el("a", {
+      className: "ns-btn primary",
+      href: ORDER_BASE + encodeURIComponent(id) + ORDER_TAIL,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      "data-order": id
+    }, "在大戶投查看 " + id, box);
+    el("span", { className: "card-order-note" }, ORDER_NOTE, box);
+  }
+
   function buildTickerCard(t, parent) {
     var card = el("article", { className: "card", id: "card-" + t.id }, null, parent);
     var r1 = el("div", { className: "card-row1" }, null, card);
@@ -2400,16 +2412,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (t.lev) {
       el("div", { className: "card-risk", role: "note" }, "風險提醒：" + LEV_RISK, card);
+      el("a", { className: "ns-btn ghost", href: LEV2X.rule.url, target: "_blank", rel: "noopener noreferrer" }, "了解槓桿 ETF 交易資格", card);
+    } else {
+      buildOrderLink(t.id, card);
     }
-    var ob = el("div", { className: "card-order" }, null, card);
-    el("a", {
-      className: "ns-btn " + (t.lev ? "ghost" : "primary"),
-      href: ORDER_BASE + encodeURIComponent(t.id) + ORDER_TAIL,
-      target: "_blank",
-      rel: "noopener noreferrer",
-      "data-order": t.id
-    }, "到大戶投下單 " + t.id, ob);
-    el("span", { className: "card-order-note" }, ORDER_NOTE, ob);
 
     var reads = RC_ARTICLES.filter(function (a) { return a.ticker === t.id; });
     if (reads.length) {
@@ -2884,6 +2890,56 @@ document.addEventListener('DOMContentLoaded', () => {
     state.rafId = window.requestAnimationFrame(tick);
   }
 
+    // 與產業抽屜共用圖解與三欄版型，避免同一家公司的解說分成兩個版本。
+  document.addEventListener("DOMContentLoaded", function () {
+    const lifeProfiles = {"DIS": {"head": "一部動畫，怎麼變成遊客能搭的船？", "steps": [["film", "看動畫"], ["castle", "走進樂園"], ["boat", "乘船入戲"]], "position": "迪士尼製作影視故事，也經營主題樂園。《冰雪奇緣》的觀眾在銀幕上認識艾莎，到了樂園，又成了走進同一個故事的遊客。", "moat": "假設孩子在船上聽到電影裡的歌，前奏一響就知道艾莎要出場。另一座樂園也能蓋冰宮，卻得另外找到一個讓遊客一聽就認得的故事。", "product": "香港迪士尼樂園的「魔雪奇幻之旅」是乘船遊樂設施。遊客隨著音樂穿越森林，沿途遇見安娜和艾莎。", "source": ["香港迪士尼樂園設施介紹", "https://www.hongkongdisneyland.com/zh-hk/attractions/frozen-ever-after/"]}, "NFLX": {"head": "同一個片庫，為什麼每個人看到的片單不同？", "steps": [["screen", "挑一部片"], ["play", "開始觀看"], ["list", "取得推薦"]], "position": "Netflix 經營訂閱制影音服務。會員付費後，可以在電視、手機等裝置上，從所在地區提供的片庫挑選節目。", "moat": "假設你常看懸疑劇，服務可以依觀看紀錄推薦下一部。換到另一個影音服務時，即使也找得到懸疑劇，對方還得重新認識你的口味。", "product": "Netflix 的節目推薦會隨觀看活動調整。今晚想找一部電影時，會員可以先從推薦片單挑起。", "source": ["Netflix 的訂閱與觀看方式", "https://help.netflix.com/zh-tw/node/412"]}, "COST": {"head": "咖啡豆和洗衣精，為什麼掛著同一個品牌？", "steps": [["badge", "持會員卡"], ["shelf", "逛倉儲賣場"], ["tag", "認自有品牌"]], "position": "好市多經營會員制倉儲賣場。它向供應商採購商品，也用自己的 Kirkland Signature 品牌銷售食品與日用品。", "moat": "假設會員買過 Kirkland 咖啡，下次在清潔用品架上也能認出同一個品牌。好市多讓一種商品累積的購買經驗，成為會員挑選另一種商品時的參考。", "product": "Kirkland Signature 是好市多的自有品牌。會員可以用這個標誌，在不同貨架找到咖啡、洗衣精等商品。", "source": ["好市多公司與自有品牌介紹", "https://investor.costco.com/company-profile/default.aspx"]}, "WMT": {"head": "顧客還沒到，門市怎麼先備好一車食材？", "steps": [["list", "線上選購"], ["shelf", "門市備貨"], ["car", "車邊取貨"]], "position": "Walmart 經營零售門市，也讓顧客上網採買。在美國提供取貨服務的門市，一份網路訂單可以由當地店員備貨。", "moat": "假設一家人下班順路取菜，取貨點的位置和線上可訂的品項同樣重要。既有門市能同時當賣場與取貨點，另一家店若想服務同一群人，也得有方便抵達的據點。", "product": "使用 Curbside Pickup 時，顧客在線上下單並選定門市，到指定車位報到後，由店員把備好的商品送到車旁。", "source": ["Walmart 車邊取貨說明", "https://www.walmart.com/help/article/pickup-and-delivery/d0d02a5f54e54592930f110aaf6a2f50"]}, "AMZN": {"head": "小店賣出的咖啡壺，為什麼從 Amazon 倉庫寄來？", "steps": [["parcel", "賣家送貨入倉"], ["shelf", "依訂單揀貨"], ["truck", "包裝出貨"]], "position": "在電商這門生意裡，Amazon 除了經營購物網站，也替第三方賣家處理物流。顧客向小店買咖啡壺，小店可以付費請 Amazon 出貨。", "moat": "假設賣家的貨已經放在 Amazon 倉庫，改成自行出貨，就得先安排庫存去處，再找人揀貨、包裝和配送。更換服務牽動整套出貨安排。", "product": "Fulfillment by Amazon（FBA）是賣家可選用的物流服務。賣家先把商品送到指定倉庫，有訂單時再由 Amazon 處理揀貨、包裝和配送。", "source": ["Amazon 的賣家出貨服務", "https://sell.amazon.com/fulfillment-by-amazon"]}, "META": {"head": "餐廳拍的短片，怎麼出現在陌生人的手機上？", "steps": [["film", "拍攝短片"], ["screen", "設定廣告"], ["phone", "出現在動態中"]], "position": "Meta 經營 Instagram 和 Facebook 等服務。以餐廳廣告為例，店家付費購買廣告曝光，使用者在瀏覽內容時看到廣告。", "moat": "假設餐廳已經在 Instagram 發過一道新菜的短片，就能選用既有貼文來投放 Reels 廣告。對店家來說，平常經營的內容也能用在下一次宣傳。", "product": "Instagram Reels 廣告是短影音廣告版位。店家可在廣告管理工具選擇素材與版位，讓使用者在看 Reels 時看到這道菜。", "source": ["Meta 的 Reels 廣告說明", "https://www.facebook.com/business/ads/facebook-instagram-reels-ads"]}, "MA": {"head": "刷卡後，誰傳訊息，誰決定要不要核准？", "steps": [["badge", "商家請求授權"], ["link", "卡網轉送"], ["bank", "一般由發卡行決定"]], "position": "Mastercard 經營支付網路。飯店的收單機構送出授權請求，Mastercard 把請求交給住客的發卡銀行，再傳回核准或拒絕的結果。", "moat": "假設飯店接待許多不同銀行的持卡人，收單機構可以經由同一個網路向各家發卡銀行請求授權。網路的價值來自交易兩端都已接入。Visa 和 Mastercard 都採用這種連結發卡端與收單端的模式。", "product": "以 Mastercard 卡為例，櫃檯收到的授權結果一般由發卡銀行決定，再經支付網路傳回。", "source": ["Mastercard 的刷卡流程說明", "https://www.mastercard.com/us/en/for-the-world/prosperity/financial-inclusion-products-and-solutions/masteryourcard/resource-center/how-credit-card-transactions-work.html"]}, "V": {"head": "進站刷實體卡，出站能改刷綁了同一張卡的手機嗎？", "steps": [["badge", "感應進站"], ["gate", "同卡出站"], ["receipt", "計算車資"]], "position": "Visa 提供感應支付服務。在支援信用卡乘車的北捷閘門，乘客能用符合資格的 Visa 卡感應，捷運公司依乘車紀錄計算票價。", "moat": "假設旅客已有支援感應的 Visa 卡，遇到接受這張卡的閘門，便能用原卡乘車。這項便利同時仰賴發卡機構提供可用卡片，以及運輸業者接入支付服務。", "product": "Visa 感應支付可用於有相應標誌的終端機。搭北捷時，若進站用了實體信用卡，出站也要用同一張實體卡，才能配對這趟旅程。乘車規則以台北捷運最新公告為準。", "source": ["台北捷運信用卡乘車提醒", "https://web.metro.taipei/QRCode/multipayment/CardPage/Card_note.html"]}};
+    for (const story of document.querySelectorAll("#everyday-market [data-brand]")) {
+      const id = story.dataset.brand;
+      const life = lifeProfiles[id];
+      let company = TICKERS.find(item => item.id === id);
+      if (life) {
+        const pic = [];
+        for (const [icon, label] of life.steps) {
+          if (!ICONS[icon]) {
+            if (!document.getElementById("life-" + icon)) throw new Error("找不到攤位圖示：" + icon);
+            ICONS[icon] = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#life-' + icon + '"/></svg>';
+          }
+          if (pic.length) pic.push({sep: "→"});
+          pic.push({icon, label});
+        }
+        company = {profile: life, eli5: {head: life.head, pic}};
+      }
+      if (!company || !company.profile) throw new Error("缺少公司介紹：" + id);
+      const brand = story.querySelector(".everyday-brand");
+      const name = brand.textContent.replace("（" + id + "）", "");
+      brand.replaceChildren();
+      el("span", {className: "card-tk"}, id, brand);
+      el("span", {className: "card-nm"}, name, brand);
+      el("span", {className: "card-tag"}, company.type || "個股", brand);
+      const body = story.querySelector(".everyday-body");
+      const example = body.querySelector("p");
+      const links = Array.from(body.querySelectorAll("a[href]"));
+      const industry = body.querySelector("[data-profile]");
+      const panel = document.createElement("div");
+      panel.className = "stall-profile";
+      buildEli5(company, panel);
+      body.replaceChildren(panel);
+      const context = el("details", {className: "story-detail"}, null, body);
+      el("summary", {}, "看攤位故事", context);
+      context.append(example);
+      if (industry) body.append(industry);
+      const sources = el("div", {className: "story-sources"}, null, body);
+      el("strong", {}, life ? "官方資料（2026 年 12 月 2 日查證）與延伸閱讀" : "資料來源", sources);
+      if (life) {
+        const [label, href] = life.source;
+        if (!links.some(link => link.href === href))
+          el("a", {href, target: "_blank", rel: "noopener noreferrer"}, label, sources);
+      }
+      sources.append(...links);
+      buildOrderLink(id, body);
+    }
+  });
+
   var profileOrigin = null;
   function bindEvents() {
     document.addEventListener("click", function (event) {
@@ -2968,6 +3024,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="life-film"><rect x="8" y="19" width="48" height="33" rx="4" fill="#172439"/><path d="m8 20 46-10 2 9-46 10z" fill="#3F5372"/><path d="m14 23 4-7m10 4 4-7m9 4 4-7" stroke="#DAA360" stroke-width="4"/><path d="m27 31 11 6-11 6z" fill="white"/></g>
+    <g id="life-castle"><path fill="#3F5372" d="M7 54V30h12v7h7V19h12v18h7v-7h12v24z"/><path fill="#DAA360" d="m5 30 8-13 8 13zm18-11 9-14 9 14zm20 11 8-13 8 13z"/><path d="M27 54v-9a5 5 0 0 1 10 0v9" fill="#172439"/></g>
+    <g id="life-boat"><path d="m5 37 7 15h36l11-15z" fill="#172439"/><path d="M16 34v-9h30v9" fill="#DAA360"/><path d="M22 24v-9h15v9" fill="#3F5372"/><path d="M5 56q6-4 13 0t13 0t13 0t14 0" stroke="#3F5372" stroke-width="3"/></g>
+    <g id="life-screen"><rect x="5" y="10" width="54" height="37" rx="4" fill="#172439"/><rect x="10" y="15" width="44" height="27" rx="2" fill="#ABBCCF"/><path d="m27 20 15 9-15 8z" fill="#3F5372"/><path d="M32 48v6m-12 0h24" stroke="#172439" stroke-width="5"/></g>
+    <g id="life-play"><circle cx="32" cy="32" r="23" fill="#3F5372"/><path d="m26 19 20 13-20 13z" fill="#DAA360"/></g>
+    <g id="life-list"><rect x="12" y="8" width="40" height="48" rx="4" fill="#3F5372"/><path d="M21 21h4m-4 11h4m-4 11h4" stroke="#DAA360" stroke-width="5"/><path d="M31 21h12m-12 11h12m-12 11h12" stroke="white" stroke-width="3"/></g>
+    <g id="life-badge"><rect x="4" y="14" width="56" height="36" rx="5" fill="#3F5372"/><path d="M5 21h54v7H5z" fill="#172439"/><rect x="11" y="33" width="11" height="8" rx="2" fill="#DAA360"/><path d="M32 38h16" stroke="white" stroke-width="3"/></g>
+    <g id="life-shelf"><path d="M7 10v45m50-45v45M7 31h50M7 50h50" stroke="#172439" stroke-width="4"/><path d="M12 15h10v13H12zm16 4h9v9h-9zm13-7h11v16H41zM12 35h18v12H12z" fill="#DAA360"/><path d="M34 36h18v11H34z" fill="#3F5372"/></g>
+    <g id="life-tag"><path d="m6 31 25-24h22l4 22-26 26z" fill="#3F5372"/><circle cx="45" cy="17" r="4" fill="#E4E9F4"/><path d="m20 33 11 11m-6-16 11 11" stroke="#DAA360" stroke-width="3"/></g>
+    <g id="life-parcel"><path d="m7 18 25-10 25 10-25 11z" fill="#DAA360"/><path d="M7 21 31 31v25L7 45z" fill="#3F5372"/><path d="m34 31 23-10v24L34 56z" fill="#172439"/><path d="m18 14 23 11v13" stroke="#ABBCCF" stroke-width="4"/></g>
+    <g id="life-truck"><path d="M4 15h35v29H4z" fill="#3F5372"/><path d="M39 24h12l9 12v8H39z" fill="#DAA360"/><path d="M43 28h6l6 8H43z" fill="#E4E9F4"/><g fill="#172439"><circle cx="15" cy="46" r="6"/><circle cx="48" cy="46" r="6"/></g></g>
+    <g id="life-phone"><rect x="16" y="4" width="32" height="56" rx="6" fill="#172439"/><rect x="20" y="11" width="24" height="38" rx="2" fill="#ABBCCF"/><path d="m27 21 13 9-13 8z" fill="#3F5372"/><circle cx="32" cy="54" r="2" fill="#DAA360"/></g>
+    <g id="life-bank"><path d="M5 24 32 8l27 16zM5 50h54v5H5z" fill="#172439"/><path d="M14 28v18m12-18v18m12-18v18m12-18v18" stroke="#3F5372" stroke-width="6"/><circle cx="32" cy="18" r="3" fill="#DAA360"/></g>
+    <g id="life-gate"><rect x="7" y="18" width="15" height="37" rx="3" fill="#3F5372"/><rect x="42" y="18" width="15" height="37" rx="3" fill="#172439"/><path d="m22 32 12 6v8l-12-5zm20 0-6 4v8l6-4z" fill="#DAA360"/><path d="M12 24h5m30 0h5" stroke="white" stroke-width="3"/></g>
+    <g id="life-receipt"><path d="M13 7h38v49l-6-4-6 4-7-4-7 4-6-4-6 4z" fill="#3F5372"/><path d="M21 18h22m-22 9h16" stroke="white" stroke-width="3"/><path d="M21 39h22" stroke="#DAA360" stroke-width="4"/></g>
+  </defs>
+</svg>
 <style>
 #everyday-market {
   max-width: 1220px;
@@ -3066,7 +3141,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <details data-brand="MA" name="everyday-stories">
   <summary><span class="everyday-brand">Mastercard（MA）</span><span class="everyday-story">飯店刷卡付房費，是誰決定「核准」？</span></summary>
   <div class="everyday-body">
-    <p>櫃檯刷卡後，飯店的收單機構把授權請求送進 Mastercard 支付網路。你的發卡銀行決定是否核准，再沿原路把結果傳回櫃檯。Mastercard 在這筆交易裡負責傳遞訊息。</p>
+    <p>櫃檯刷卡後，飯店的收單機構把授權請求送進 Mastercard 支付網路。這筆交易一般由你的發卡銀行決定是否核准，再由支付網路將結果傳回櫃檯。Mastercard 在這筆交易裡負責傳遞訊息。</p>
     <a href="https://www.mastercard.com/us/en/for-the-world/prosperity/financial-inclusion-products-and-solutions/masteryourcard/resource-center/how-credit-card-transactions-work.html" target="_blank" rel="noopener noreferrer">Mastercard 的刷卡流程說明</a> <span aria-hidden="true"> · </span> <a target="_blank" rel="noopener noreferrer" href="https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1Mastercard-MA-%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1%E6%98%AF%E4%BB%80%E9%BA%BC-MA%E8%B2%A1%E5%A0%B1-MA%E9%85%8D%E6%81%AF%E8%88%87%E6%8A%95%E8%B3%87%E9%A2%A8%E9%9A%AA%E4%B8%80%E6%AC%A1%E7%9C%8B-69f85a5674fe280086b6aa47">豐雲學堂的公司介紹</a>
   </div>
 </details>
@@ -3074,7 +3149,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <summary><span class="everyday-brand">Visa（V）</span><span class="everyday-story">用卡搭捷運，進出站為什麼要用同一張？</span></summary>
   <div class="everyday-body">
     <p>在台北捷運標示支援感應付款的閘門，乘客可用符合資格的 Visa 卡進出站。捷運公司要配對兩次感應，才能算出車資並向銀行請款。用實體卡進站，出站也要拿實體卡，即使手機綁了同一張也一樣。</p>
-    <a href="https://www.visa.com.tw/pay-with-visa/contactless-payments/contactless-payments.html" target="_blank" rel="noopener noreferrer">Visa 的北捷感應乘車說明</a> <span aria-hidden="true"> · </span> <a target="_blank" rel="noopener noreferrer" href="https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1Visa--V--Visa%E6%98%AF%E5%81%9A%E4%BB%80%E9%BA%BC%E7%9A%84-Visa%E8%B2%A1%E5%A0%B1-%E9%85%8D%E6%81%AF%E8%88%87%E6%A5%AD%E5%8B%99%E5%B8%83%E5%B1%80%E4%B8%80%E6%AC%A1%E7%9C%8B%E6%87%82--69f163c23767e50020fea64e">豐雲學堂的公司介紹</a>
+    <a href="https://www.visa.com.tw/pay-with-visa/contactless-payments/contactless-payments.html" target="_blank" rel="noopener noreferrer">Visa 感應支付說明</a> <span aria-hidden="true"> · </span> <a target="_blank" rel="noopener noreferrer" href="https://www.sinotrade.com.tw/richclub/USstock/%E7%BE%8E%E8%82%A1Visa--V--Visa%E6%98%AF%E5%81%9A%E4%BB%80%E9%BA%BC%E7%9A%84-Visa%E8%B2%A1%E5%A0%B1-%E9%85%8D%E6%81%AF%E8%88%87%E6%A5%AD%E5%8B%99%E5%B8%83%E5%B1%80%E4%B8%80%E6%AC%A1%E7%9C%8B%E6%87%82--69f163c23767e50020fea64e">豐雲學堂的公司介紹</a>
   </div>
 </details>
 <details name="everyday-stories" data-brand="ANT">
@@ -3126,7 +3201,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <a href="https://starlink.com/us/support/article/3fbaf3ce-31f8-9f69-389f-3f1a120dd81d" target="_blank" rel="noopener noreferrer">SpaceX 官方產品說明</a>
           </div></details>
   </div>
-  <p class="everyday-note">品牌與企業案例僅為說明，非投資建議。</p>
+  <p class="everyday-note">品牌與企業案例僅為說明，非投資建議。文中品牌、商標與角色名稱的相關權利歸各權利人所有。案例由本專案編寫，列舉品牌不表示相關公司或台北捷運參與合作、推薦或背書。</p>
 </dialog>
 <style>
   #garden-biography { width:min(590px,calc(100% - 28px)); max-height:min(84dvh,760px); margin:auto; padding:0; color:#172439; border:1px solid #daa360; border-radius:15px; background:#faf8f3; box-shadow:0 20px 75px #101a2b80; overscroll-behavior:contain; }
@@ -3188,6 +3263,17 @@ document.addEventListener('DOMContentLoaded', () => {
 #everyday-market .everyday-story{font-size:18px}
 #everyday-market .stall-close {background:white;border:1px solid #abbccf;border-radius:6px;min-height:44px;padding:6px 12px;color:#172439}
 #everyday-market [hidden] {display:none}
+#everyday-market .stall-profile .profile-note {font-size:12px;color:#3f5372}
+#everyday-market .everyday-brand{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#everyday-market .story-sources {display:grid;gap:5px;margin:14px 0;font-size:13px;color:#3f5372}
+#everyday-market .story-detail {border:0;border-top:1px solid #abbccf;border-radius:0;margin-top:12px}
+#everyday-market .story-detail > summary {display:flex;justify-content:space-between;min-height:44px;padding:8px 4px;font-weight:600}
+#everyday-market .everyday-body .card-order a {color:white;text-decoration:none}
+#everyday-market .card-order a:focus-visible {outline:3px solid #172439;outline-offset:2px}
+@media(max-width:480px){
+  #everyday-market .eli5-row{grid-template-columns:1fr;row-gap:3px}
+  #everyday-market .eli5-k small{display:inline;margin-left:6px}
+}
 </style>
 <script>
 (() => {
@@ -3200,10 +3286,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const brands = stall.dataset.brands.split(' ');
     document.getElementById('everyday-title').textContent = stall.dataset.stall;
     document.getElementById('stall-intro').textContent = stall.dataset.intro;
-    for (const item of stories.querySelectorAll('details')) {
-      const ticker = item.dataset.brand || item.querySelector('.everyday-brand').textContent.match(/（([A-Z]+)）/)[1];
+    for (const item of stories.querySelectorAll('[data-brand]')) {
+      const ticker = item.dataset.brand;
       item.hidden = !brands.includes(ticker);
-      item.open = ticker === brands[0];
+      item.open = false;
+      item.querySelector('.story-detail').open = false;
     }
     stories.showModal();
     stories.scrollTop = 0;
