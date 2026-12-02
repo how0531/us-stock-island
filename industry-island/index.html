@@ -2052,8 +2052,9 @@ body.reduced-motion .wave-fill{transition:none}
     var rows = el("div", { className: "eli5-rows" }, null, box);
     if (t.profile) {
       eli5Row("like", "產業地位", t.profile.position, rows);
-      eli5Row("moat", "和同業的差別", t.profile.moat, rows);
+      eli5Row("moat", "獨家護城河", t.profile.moat, rows);
       eli5Row("how", "代表性產品", t.profile.product, rows);
+      el("p", { className: "profile-note", role: "note" }, "「獨家護城河」是本專欄名稱。此處整理公司的技術與經營特色，同業也可能採用類似做法。", box);
       el("p", { className: "profile-note", role: "note" }, e.care, box);
     } else {
       eli5Row("like", "產品定位", t.fund.position, rows);
@@ -2065,7 +2066,7 @@ body.reduced-motion .wave-fill{transition:none}
   function eli5Row(kind, label, text, parent) {
     var row = el("div", { className: "eli5-row " + kind }, null, parent);
     var heading = el("span", { className: "eli5-k" }, label, row);
-    if (kind === "moat") el("small", {}, "編輯整理", heading);
+    if (kind === "moat") el("small", {}, "編輯解讀", heading);
     el("span", { className: "eli5-v" }, text, row);
   }
 
