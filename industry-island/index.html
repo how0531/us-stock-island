@@ -1517,7 +1517,7 @@ body.reduced-motion .glow-spot,
 body.reduced-motion .wave-fill{transition:none}
 </style>
 </head>
-<body data-flowers="device">
+<body data-flowers="shared">
 <header class="topbar">
   <div class="brand">
     <span class="brand-title">美股聖誕市集</span>
@@ -1675,7 +1675,7 @@ body.reduced-motion .wave-fill{transition:none}
 <div id="buffett-garden" role="group" aria-label="巴菲特紀念花園">
   <button class="memorial-plaque" id="garden-offer" type="button" title="永豐金證券製作的追思花園，未獲波克夏或巴菲特家族背書。" aria-label="巴菲特紀念花園，點擊獻花" aria-describedby="garden-count">
     <strong>巴菲特紀念花園</strong>
-    <span id="garden-count" class="memorial-total" title="依瀏覽器計數。同一瀏覽器限計一次，清除資料或換裝置會另計。">讀取累積獻花人數中</span>
+    <span id="garden-count" class="memorial-total" title="每點一次獻花就記一次，可重複獻花。">讀取獻花次數中</span>
     <span id="garden-action" class="memorial-action">點擊獻花</span>
   </button>
   <div class="memorial-bed" aria-hidden="true"><i class="memorial-stem"></i><i class="memorial-stem"></i><i class="memorial-stem"></i><i class="memorial-stem"></i><i class="memorial-stem given" id="garden-flower" hidden></i></div>
@@ -1684,117 +1684,100 @@ body.reduced-motion .wave-fill{transition:none}
 </div>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const byId = id => document.getElementById(id);
-  const offer = byId('garden-offer'), action = byId('garden-action'), count = byId('garden-count');
-  const notice = byId('garden-notice'), flower = byId('garden-flower');
-  const read = byId('garden-read'), biography = byId('garden-biography');
-  const prefix = 'us-stock-island:buffett-garden:';
-  const identityKey = prefix + 'visitor:v2', confirmationKey = prefix + 'accepted:v2';
-  const localOnly = location.protocol === 'file:' || document.body.dataset.flowers === 'device';
-  let version = 0;
+  const count = document.getElementById('garden-count');
+  const notice = document.getElementById('garden-notice');
+  const flower = document.getElementById('garden-flower');
+  const offer = document.getElementById('garden-offer');
+  const action = document.getElementById('garden-action');
+  const read = document.getElementById('garden-read');
+  const biography = document.getElementById('garden-biography');
+  const hosted = document.body.dataset.flowers === 'shared';
+  const offline = location.protocol === 'file:' || document.body.dataset.flowers === 'device';
+  const base = 'https://abacus.jasoncameron.dev';
+  const counterKey = 'how0531-us-stock-island/flowers-dec2026';
+  const offlineKey = 'us-stock-island:buffett-garden:clicks';
+  let displayed = 0;
+  let pending = 0;
+  let queue = Promise.resolve();
 
-  function displayFlower() {
-    flower.hidden = false;
-    offer.disabled = true;
-    action.textContent = '已獻花';
-    offer.setAttribute('aria-label', '巴菲特紀念花園，已獻花');
+  function show(value) {
+    displayed = Math.max(displayed, value);
+    count.textContent = (offline ? '此瀏覽器獻花 ' : '累積獻花 ') + displayed.toLocaleString('zh-TW') + ' 次';
+    flower.hidden = displayed === 0;
   }
-  function restore() {
-    try {
-      if (localOnly ? localStorage.getItem(prefix + 'flower:v1') === 'yes' :
-          localStorage.getItem(identityKey) && localStorage.getItem(identityKey) === localStorage.getItem(confirmationKey)) displayFlower();
-    } catch {
-      notice.textContent = '瀏覽器未開放儲存獻花紀錄。';
+
+  function eventId() {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    return [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join('-');
+  }
+
+  async function request(add) {
+    if (offline) {
+      let value = Number(localStorage.getItem(offlineKey) ??
+        (localStorage.getItem('us-stock-island:buffett-garden:flower:v1') === 'yes' ? 1 : 0));
+      if (add) localStorage.setItem(offlineKey, String(++value));
+      return value;
     }
-  }
-  function identity() {
-    let id = localStorage.getItem(identityKey);
-    if (!/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(id || '')) {
-      const bytes = crypto.getRandomValues(new Uint8Array(16));
-      bytes[6] = (bytes[6] & 15) | 64;
-      bytes[8] = (bytes[8] & 63) | 128;
-      const hex = Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('');
-      id = [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join('-');
-      localStorage.setItem(identityKey, id);
+    const options = {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'};
+    let url = '/api/flowers';
+    if (hosted) {
+      url = base + '/' + (add ? 'hit' : 'get') + '/' + counterKey + '?r=' + eventId();
+    } else if (add) {
+      // The bundled server's legacy field accepts one fresh UUID per click.
+      options.method = 'POST';
+      options.headers = {'Content-Type':'application/json'};
+      options.body = JSON.stringify({visitorId:eventId()});
     }
-    return id;
-  }
-  async function request(options = {}) {
-    const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 8000);
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 12000);
     try {
-      const result = await fetch('/api/flowers', { ...options, cache:'no-store', signal:abort.signal });
-      if (!result.ok) throw new Error('人數服務無法連線');
-      const data = await result.json();
-      if (!Number.isSafeInteger(data.count) || data.count < 0) throw new Error('人數資料格式錯誤');
-      return data;
+      const response = await fetch(url, {...options, signal:abort.signal});
+      const data = await response.json();
+      if (hosted && !add && response.status === 404 && data.error === 'Key not found') return 0;
+      if (!response.ok) throw new Error('計數服務暫時無法使用');
+      const value = hosted ? data.value : data.count;
+      if (!Number.isSafeInteger(value) || value < 0) throw new Error('計數資料格式錯誤');
+      return value;
     } finally { clearTimeout(timer); }
   }
-  function showCount(value) {
-    count.textContent = '累積 ' + value.toLocaleString('zh-TW') + ' 人獻花';
-  }
+
   async function refresh() {
-    if (localOnly) {
-      count.textContent = '試看版，獻花只存於此瀏覽器';
-      count.title = '此試看方式只保留你的一朵花，沒有跨裝置的累積人數。';
-      return;
-    }
-    const previous = ++version;
-    try {
-      const data = await request();
-      if (previous === version) showCount(data.count);
-    } catch {
-      if (previous === version) count.textContent = '暫時無法取得獻花人數';
+    try { show(await request(false)); }
+    catch {
+      if (!displayed) count.textContent = '暫時無法讀取獻花次數';
     }
   }
-  offer.addEventListener('click', async () => {
-    if (offer.disabled) return;
-    if (localOnly) {
-      displayFlower();
+
+  offer.addEventListener('click', () => {
+    ++pending;
+    action.textContent = '獻花中（' + pending + '）';
+    queue = queue.then(async () => {
       try {
-        localStorage.setItem(prefix + 'flower:v1', 'yes');
-        notice.textContent = '你的花已留在這台裝置。';
-      } catch { notice.textContent = '花已放好，僅保留到本頁關閉。'; }
-      return;
-    }
-    offer.disabled = true;
-    action.textContent = '獻花中';
-    notice.textContent = '';
-    let visitor;
-    try {
-      visitor = navigator.locks ? await navigator.locks.request(identityKey, identity) : identity();
-    } catch {
-      action.textContent = '點擊獻花';
-      offer.disabled = false;
-      notice.textContent = '請允許瀏覽器儲存獻花紀錄後再試。';
-      return;
-    }
-    try {
-      const data = await request({method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({visitorId:visitor})});
-      if (typeof data.added !== 'boolean') throw new Error('獻花回應格式錯誤');
-      ++version;
-      displayFlower();
-      showCount(data.count);
-      notice.textContent = data.added ? '謝謝你，花已放在花園裡。' : '你先前獻的花，還在這裡。';
-      try { localStorage.setItem(confirmationKey, visitor); }
-      catch { notice.textContent = '獻花完成，本機無法保存確認紀錄。'; }
-    } catch {
-      offer.disabled = false;
-      action.textContent = '點擊獻花';
-      notice.textContent = '尚未確認獻花，請再點一次。';
-      refresh();
-    }
+        show(await request(true));
+        notice.textContent = '謝謝你，已添上一朵花。';
+      } catch {
+        notice.textContent = '未能確認這次獻花，請稍後查看。';
+      } finally {
+        --pending;
+        action.textContent = pending ? '獻花中（' + pending + '）' : '再獻一朵花';
+      }
+    });
   });
+  count.title = offline ? '離線試玩，記錄存在此瀏覽器。' :
+    '每點一次獻花就記一次，可重複獻花。' + (hosted ? '共用計數由 Abacus 提供。' : '');
   read.addEventListener('click', () => biography.showModal());
   biography.addEventListener('close', () => read.focus({preventScroll:true}));
-  restore();
-  refresh();
-  window.addEventListener('storage', event => {
-    if (event.key === confirmationKey || event.key === prefix + 'flower:v1') {restore(); refresh();}
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  window.addEventListener('storage', e => { if (offline && e.key === offlineKey) refresh(); });
+  window.addEventListener('beforeunload', e => {
+    if (pending) { e.preventDefault(); e.returnValue = ''; }
   });
-  document.addEventListener('visibilitychange', () => {if (!document.hidden) refresh();});
+  refresh();
 });
 </script>
-
       </div>
     </div>
 
@@ -3230,6 +3213,90 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!document.body.classList.contains('drawer-open')) lastStall?.focus({preventScroll:true});
   });
 })();
+</script>
+<style>
+.market-people {pointer-events:none;overflow:hidden}
+.market-people .people-plane {position:absolute;top:50%;left:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scene-scale,1))}
+.people-plane canvas,.people-patch {position:absolute;display:block;pointer-events:none}
+.people-patch {mask-image:radial-gradient(ellipse closest-side,#000 73%,transparent 100%);overflow:hidden}
+.people-patch canvas {transform-origin:50% 90%;animation:market-lean var(--period) ease-in-out var(--delay) infinite alternate}
+@keyframes market-lean {from{transform:rotate(var(--from))}to{transform:rotate(var(--to))}}
+.child-walk {position:absolute;left:680px;top:775px;animation:market-cross 11s ease-in-out infinite alternate}
+.child-walk canvas {transform-origin:50% 98%;animation:market-step .46s ease-in-out infinite alternate}
+@keyframes market-cross {0%,8%{transform:translate(0,12px)}90%,100%{transform:translate(215px,39px)}}
+@keyframes market-step {from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-4px) rotate(3deg)}}
+.market-people.people-paused * {animation-play-state:paused}
+body.reduced-motion .market-people {display:none}
+@media(prefers-reduced-motion:reduce){.market-people {display:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const picture = document.getElementById('stageBg');
+  const stage = document.getElementById('stage');
+  function install() {
+    if (!picture.naturalWidth || !document.createElement('canvas').getContext('2d')) return;
+    const layer = document.createElement('div'), plane = document.createElement('div');
+    layer.className = 'stage-bg market-people';
+    layer.setAttribute('aria-hidden','true');
+    plane.className = 'people-plane';
+    layer.append(plane);
+    const scaleX = picture.naturalWidth / 1600, scaleY = picture.naturalHeight / 900;
+    function sample(x, y, w, h, outline) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const context = canvas.getContext('2d');
+      if (outline) context.clip(new Path2D(outline));
+      context.drawImage(picture,x*scaleX,y*scaleY,w*scaleX,h*scaleY,0,0,w,h);
+      return canvas;
+    }
+    function position(node,x,y,w,h) {
+      Object.assign(node.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+    }
+    // Each window samples the illustration at its original coordinates.
+    // The fixed feathered border keeps the adjacent paving and stalls still.
+    const gestures = [
+      [485,302,78,116,-4,3,3.6], [523,301,66,115,2,-3,4.8],
+      [524,402,81,132,-3,4,4.4], [562,404,69,128,3,-2,3.9],
+      [600,343,62,121,-3,2,4.6], [932,282,77,122,-3,4,3.7],
+      [970,293,79,120,3,-3,4.8], [952,414,79,120,3,-4,4.1],
+      [1002,416,67,123,-3,3,3.8], [1030,476,81,126,-3,2,4.5],
+      [1000,677,113,196,-3,3,5.2], [1055,676,110,195,3,-2,4.6]
+    ];
+    for (const [x,y,w,h,from,to,period] of gestures) {
+      const patch = document.createElement('div');
+      patch.className = 'people-patch';
+      position(patch,x,y,w,h);
+      patch.style.setProperty('--from',from+'deg');
+      patch.style.setProperty('--to',to+'deg');
+      patch.style.setProperty('--period',period+'s');
+      patch.style.setProperty('--delay',-(x%5)+'s');
+      patch.append(sample(x,y,w,h));
+      plane.append(patch);
+    }
+    // Restore paving behind the walking child using the adjacent clear path.
+    const paving = sample(876,647,94,103);
+    position(paving,806,647,94,103);
+    paving.style.maskImage = 'radial-gradient(ellipse closest-side,#000 75%,transparent 100%)';
+    plane.append(paving);
+    const walker = document.createElement('div');
+    walker.className = 'child-walk';
+    const silhouette = 'M26 7 Q34 1 40 9 L41 17 38 21 45 29 52 35 60 36 62 41 57 44 46 39 43 37 48 57 44 61 44 69 51 73 49 79 39 78 34 65 29 61 23 69 17 73 16 77 10 75 11 67 18 61 23 55 20 51 23 34 15 40 5 43 2 40 5 36 13 33 22 25 29 21 24 15 Z';
+    walker.append(sample(821,654,65,82,silhouette));
+    plane.append(walker);
+    function align() {
+      plane.style.setProperty('--scene-scale',Math.max(stage.clientWidth/1600,stage.clientHeight/900));
+    }
+    picture.after(layer);
+    align();
+    new ResizeObserver(align).observe(stage);
+    new IntersectionObserver(([entry]) => {
+      layer.classList.toggle('people-paused',!entry.isIntersecting);
+    }).observe(stage);
+  }
+  if (picture.complete) install();
+  else picture.addEventListener('load',install,{once:true});
+});
 </script>
 </body>
 </html>
