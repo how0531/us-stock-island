@@ -2190,29 +2190,33 @@ body.reduced-motion #flowerBed .garden-flower > .garden-flower-body { animation:
   display: none !important;
 }
 
-/* 11 棟木屋精巧微標籤（雙行：編號＋精簡店名 ＋ 自繪圓形公司識別微章） */
+/* 11 棟木屋極簡單行小標（編號＋短店名，真實企業 Logo 直接展示於 3D 木屋街景） */
 .life-stalls button.cabin-badge {
   position: absolute;
   left: 0;
   top: 0;
   display: inline-flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 0;
   width: auto;
   min-width: 44px;
   min-height: 0 !important;
   height: auto !important;
-  padding: 3px 6px !important;
-  border-radius: 10px !important;
-  background: rgba(23, 36, 57, 0.88);
+  padding: 3px 7px !important;
+  border-radius: 999px !important;
+  background: rgba(23, 36, 57, 0.84);
   border: 1.5px solid rgba(218, 163, 96, 0.78);
   color: var(--white);
   line-height: 1.15 !important;
-  box-shadow: 0 4px 12px rgba(8, 13, 24, 0.56);
+  box-shadow: 0 3px 10px rgba(8, 13, 24, 0.52);
   pointer-events: auto;
   cursor: pointer;
+}
+
+.life-stalls button.cabin-badge small {
+  display: none !important;
 }
 
 .life-stalls button.cabin-badge::before {
@@ -2223,7 +2227,7 @@ body.reduced-motion #flowerBed .garden-flower > .garden-flower-body { animation:
 .life-stalls button.cabin-badge::after {
   content: "";
   position: absolute;
-  inset: -4px -3px;
+  inset: -8px -4px;
 }
 
 .life-stalls button.cabin-badge.is-zone-cabin {
@@ -2490,7 +2494,23 @@ p.risk-line,
 }
 
 .market-progress {
-  font-size: 13px !important;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+
+#crowdCounter {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 8px;
+  border-left: 1px solid rgba(218, 163, 96, 0.45);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* 互動面板與工具維持可點擊 */
@@ -2552,7 +2572,7 @@ p.risk-line,
 </style>
 <script src="./island3d.js"></script>
 </head>
-<body data-flowers="device">
+<body data-flowers="device" data-counter-endpoint="">
 <header class="topbar">
   <div class="brand">
     <span class="preview-badge">內部試看樣式，非正式對客內容</span>
@@ -2670,104 +2690,62 @@ p.risk-line,
 <div class="life-stalls" role="group" aria-label="生活消費與科技產業木屋">
   <button type="button" class="cabin-badge" data-cabin-idx="0" data-kind="life" data-stall="週末電影院" data-intro="週末想看一個好故事。買票走進樂園和在家訂閱影集，買到的體驗有什麼不同？" data-brands="DIS NFLX">
     <span class="cabin-top"><span class="stall-number">01</span><span class="cabin-name">週末電影院</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><path d="M5 13c3-4 7-5 10-4" stroke="#DAA360" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="10" y="12.5" text-anchor="middle" font-size="7" font-weight="800" fill="#FFF">D</text></svg>DIS</span>
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><path d="M6.5 15V5h2l3 5.5V5h2v10h-2L8.5 9.5V15z" fill="#FFF"/></svg>NFLX</span>
-    </span>
     <small>生活｜看電影、追影集</small>
   </button>
 
   <button type="button" class="cabin-badge" data-cabin-idx="1" data-kind="life" data-stall="街角雜貨店" data-intro="同一張採買清單，走進倉儲賣場和開車到門市取貨，店家要做哪些不同的準備？" data-brands="COST WMT">
     <span class="cabin-top"><span class="stall-number">02</span><span class="cabin-name">街角雜貨店</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><rect x="4" y="6" width="12" height="3" rx="1.5" fill="#FFF"/><rect x="4" y="11" width="12" height="3" rx="1.5" fill="#3F5372"/></svg>COST</span>
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><g stroke="#DAA360" stroke-width="2" stroke-linecap="round"><line x1="10" y1="3.5" x2="10" y2="6.5"/><line x1="10" y1="13.5" x2="10" y2="16.5"/><line x1="4.4" y1="6.8" x2="7" y2="8.3"/><line x1="13" y1="11.7" x2="15.6" y2="13.2"/><line x1="4.4" y1="13.2" x2="7" y2="11.7"/><line x1="13" y1="8.3" x2="15.6" y2="6.8"/></g></svg>WMT</span>
-    </span>
     <small>生活｜週末買齊日用品</small>
   </button>
 
   <button type="button" class="cabin-badge" data-cabin-idx="2" data-kind="life" data-stall="手機商店街" data-intro="小店想讓人看見商品，也要把商品送到家。誰能替它刊廣告，誰能替它寄包裹？" data-brands="AMZN META">
     <span class="cabin-top"><span class="stall-number">03</span><span class="cabin-name">手機商店街</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#172439"/><path d="M5 12.5c3.2 2.4 6.8 2.4 10 0" stroke="#DAA360" stroke-width="2" fill="none" stroke-linecap="round"/><text x="10" y="10.2" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">a</text></svg>AMZN</span>
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#3F5372"/><path d="M5 10c0-2.4 2.4-3.6 5-1.2C12.6 6.4 15 7.6 15 10s-2.4 3.6-5 1.2C7.4 13.6 5 12.4 5 10z" stroke="#FFF" stroke-width="1.8" fill="none"/></svg>META</span>
-    </span>
     <small>生活｜逛貼文、收包裹</small>
   </button>
 
   <button type="button" class="cabin-badge" data-cabin-idx="3" data-kind="life" data-stall="旅行售票亭" data-intro="一筆房費、一趟車資，從感應卡片到銀行帳單，中間經過了誰？" data-brands="MA V">
     <span class="cabin-top"><span class="stall-number">04</span><span class="cabin-name">旅行售票亭</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#172439"/><circle cx="7.6" cy="10" r="4.5" fill="#C43826"/><circle cx="12.4" cy="10" r="4.5" fill="#DAA360" fill-opacity="0.9"/></svg>MA</span>
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><rect x="3" y="4" width="14" height="3" fill="#FFF" fill-opacity="0.2"/><text x="10" y="13.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#DAA360">V</text></svg>V</span>
-    </span>
     <small>生活｜搭捷運、付房費</small>
   </button>
 
   <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="4" data-kind="industry" data-zone-id="camp" data-stall="新手營地" data-intro="先認識美股交易時差、整股與 ETF 基礎名詞，再沿街區認識產業上下游。" data-brands="">
     <span class="cabin-top"><span class="stall-number">05</span><span class="cabin-name">新手營地</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#3F5372"/><polygon points="10,4 16,15 4,15" fill="#C43826"/><polygon points="10,9 12.5,15 7.5,15" fill="#DAA360"/></svg>規則入門</span>
-    </span>
     <small>產業｜規則起點、時差與交易基礎</small>
   </button>
 
   <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="5" data-kind="industry" data-zone-id="chips" data-stall="晶片街" data-intro="從畫晶片設計圖、晶圓代工製造到記憶體儲存，認識半導體上下游分工。" data-brands="TSM AVGO MRVL AMD INTC MU SNDK">
     <span class="cabin-top"><span class="stall-number">06</span><span class="cabin-name">晶片街</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><circle cx="10" cy="10" r="5.6" fill="#E4E9F4"/><path d="M6 10h8M10 6v8" stroke="#172439" stroke-width="1.3"/></svg>TSM</span>
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2E4E3C"/><rect x="6" y="6" width="8" height="8" rx="1" fill="#DAA360"/></svg>7檔</span>
-    </span>
     <small>產業｜台積電、AMD 等 7 檔</small>
   </button>
 
   <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="6" data-kind="industry" data-zone-id="compute" data-stall="算力補給站" data-intro="AI 訓練需要大量平行運算，認識資料中心圖形處理器與高速互連角色。" data-brands="NVDA">
     <span class="cabin-top"><span class="stall-number">07</span><span class="cabin-name">算力補給站</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2E4E3C"/><path d="M5.5 11.5c2-4 7-4 9 0-2 3-7 3-9 0z" fill="#E4E9F4"/><circle cx="10" cy="11.5" r="2" fill="#DAA360"/></svg>NVDA</span>
-    </span>
     <small>產業｜輝達算力核心</small>
   </button>
 
   <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="7" data-kind="industry" data-zone-id="ai_apps" data-stall="AI 應用街" data-intro="搜尋摘要、寫程式助手與模型運算如何落地成一般人每天都在用的服務。" data-brands="ANT GOOGL GOOG">
     <span class="cabin-top"><span class="stall-number">08</span><span class="cabin-name">AI 應用街</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><circle cx="10" cy="10" r="5" stroke="#DAA360" stroke-width="2.4" fill="none"/><rect x="10" y="9" width="6" height="2.4" fill="#FFF"/></svg>GOOGL</span>
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><text x="10" y="13" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">AI</text></svg>ANT</span>
-    </span>
     <small>產業｜Google 與 Anthropic</small>
   </button>
 
   <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="8" data-kind="industry" data-zone-id="future" data-stall="未來科技街" data-intro="同一趟遠行，電動車沿途補電、營地靠低軌衛星連網，看能源與通訊怎麼延伸。" data-brands="TSLA SPCX">
     <span class="cabin-top"><span class="stall-number">09</span><span class="cabin-name">未來科技街</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><path d="M5 7h10M10 7v8" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/></svg>TSLA</span>
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#172439"/><path d="M5 14L15 6" stroke="#DAA360" stroke-width="2" stroke-linecap="round"/><path d="M6 6l8 8" stroke="#FFF" stroke-width="1.6" stroke-linecap="round"/></svg>SPCX</span>
-    </span>
     <small>產業｜特斯拉與 SpaceX</small>
   </button>
 
   <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="9" data-kind="industry" data-zone-id="select_etf" data-stall="科技選物街" data-intro="不想只看單一公司？透過 ETF 拆箱比較追蹤指數與成分分布的差異。" data-brands="SOXX QQQ QQQM VOO VT">
     <span class="cabin-top"><span class="stall-number">10</span><span class="cabin-name">科技選物街</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><rect x="5" y="6" width="10" height="8" rx="1.5" fill="#DAA360"/><path d="M10 6v8M5 10h10" stroke="#C43826" stroke-width="1.5"/></svg>QQQ</span>
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#DAA360"/><text x="10" y="13" text-anchor="middle" font-size="7.5" font-weight="800" fill="#172439">ETF</text></svg>5檔</span>
-    </span>
     <small>產業｜SOXX、QQQ、VOO 等 5 檔</small>
   </button>
 
   <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="10" data-kind="industry" data-zone-id="leverage" data-stall="加倍體驗區" data-intro="實測每日重設帶來的複利波動耗損，並查閱 16 組每日 2 倍做多 ETF 資格與對照表。" data-brands="NVDL QLD">
     <span class="cabin-top"><span class="stall-number">11</span><span class="cabin-name">加倍體驗區</span></span>
-    <span class="brand-chips" aria-hidden="true">
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><text x="10" y="13" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">2X</text></svg>NVDL</span>
-      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#3F5372"/><text x="10" y="13" text-anchor="middle" font-size="7.5" font-weight="800" fill="#F5E4B8">QLD</text></svg>波浪</span>
-    </span>
     <small>產業｜2 倍做多與波動試算</small>
   </button>
 </div>
 
           <div class="garden-plates" id="gardenPlates">
-            <button type="button" id="gardenPlate" aria-controls="gardenPanel">紀念說明</button>
+            <button type="button" id="gardenPlate" aria-controls="gardenPanel">巴菲特紀念碑</button>
             <button type="button" id="mapOffer">獻花</button>
           </div>
         </div>
@@ -2800,218 +2778,18 @@ p.risk-line,
 </section>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const count = document.getElementById('garden-count');
-  const notice = document.getElementById('garden-notice');
   const offer = document.getElementById('garden-offer');
   const read = document.getElementById('garden-read');
   const biography = document.getElementById('garden-biography');
-  const hosted = document.body.dataset.flowers === 'shared';
-  const offline = location.protocol === 'file:' || document.body.dataset.flowers === 'device';
-  const offlineKey = 'us-stock-island:buffett-garden:clicks';
-  const readFailure = '暫時讀不到獻花次數，仍可獻花';
-  let confirmed = null;
-  let pending = 0;
-  let revision = 0;
-  let queue = Promise.resolve();
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const flowerLimit = 48;
-  let planted = 0;
-
-  function seeded(n) {
-    let t = Math.imul(n + 0x9E3779B9, 0x6D2B79F5) >>> 0;
-    t = Math.imul(t ^ t >>> 15, t | 1);
-    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  }
-
-  // 48 個固定落點：葵花序由中心向外排，落在花圃橢圓 rx 170、ry 45 以內。
-  const flowerSlots = Array.from({length:flowerLimit}, (_, k) => {
-    const r = Math.sqrt((k + .5) / flowerLimit);
-    const angle = k * 2.399963;
-    return {
-      x: Math.round((600 + 158 * r * Math.cos(angle) + (seeded(k + 101) - .5) * 8) * 10) / 10,
-      y: Math.round((965 + 40 * r * Math.sin(angle) + (seeded(k + 211) - .5) * 4) * 10) / 10
-    };
-  });
-
-  function reducedMotion() {
-    return document.body.classList.contains('reduced-motion') ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function flowerBed() {
-    const bed = document.getElementById('flowerBed');
-    return bed instanceof SVGElement ? bed : null;
-  }
-
-  function shape(tag, attrs, parent) {
-    const node = document.createElementNS(svgNS, tag);
-    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
-    parent.append(node);
-    return node;
-  }
-
-  function makeFlower(index) {
-    const slot = index % flowerLimit;
-    const {x, y} = flowerSlots[slot];
-    const scale = .86 + (y - 920) / 90 * .26;
-    const goldHeart = seeded(index * 7 + 3) < .3;
-    const icePetals = seeded(index * 7 + 5) < .25;
-    const lean = (seeded(index * 7 + 1) - .5) * 5;
-    const turn = Math.round(seeded(index * 7 + 2) * 72);
-    const flower = document.createElementNS(svgNS, 'g');
-    flower.setAttribute('class', 'garden-flower');
-    flower.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + scale.toFixed(3) + ')');
-    flower.dataset.slot = String(slot);
-    flower.dataset.index = String(index);
-    flower.dataset.x = String(x);
-    flower.dataset.y = String(y);
-    const body = shape('g', {class:'garden-flower-body'}, flower);
-    shape('ellipse', {cx:0, cy:1, rx:8, ry:2.4, fill:'#172439', opacity:.16}, body);
-    shape('path', {d:'M0 0 Q' + (lean * .4).toFixed(1) + ' -9 ' + lean.toFixed(1) + ' -19',
-      fill:'none', stroke:'#2F4A42', 'stroke-width':2.2, 'stroke-linecap':'round'}, body);
-    shape('path', {d:'M0 -5 C-4 -12 -11 -11 -13 -6 C-8 -3 -3 -3 0 -5Z', fill:'#2F4A42'}, body);
-    shape('path', {d:'M0.5 -10 C3 -15 9 -15 11 -11 C7 -8 3 -8 0.5 -10Z', fill:'#2F4A42', opacity:.85}, body);
-    const head = shape('g', {transform:'translate(' + lean.toFixed(1) + ' -25) rotate(' + turn + ')'}, body);
-    for (let petal = 0; petal < 5; ++petal) {
-      shape('ellipse', {cx:0, cy:-6.6, rx:5.4, ry:7.2, transform:'rotate(' + petal * 72 + ')',
-        fill:icePetals ? '#E4E9F4' : '#FFFFFF', stroke:'#3F5372', 'stroke-width':1.1, 'stroke-opacity':.6}, head);
-    }
-    shape('circle', {r:goldHeart ? 3.8 : 3.2, fill:goldHeart ? '#DAA360' : '#3F5372'}, head);
-    return flower;
-  }
-
-  // 依序號種花：序號除以 48 的餘數決定落點，超過 48 朵時新花取代同一落點最舊的花。
-  function plant(index, falling) {
-    const bed = flowerBed();
-    if (!bed) return;
-    const flower = makeFlower(index);
-    const moving = falling && !reducedMotion();
-    const previous = bed.querySelector('.garden-flower[data-slot="' + flower.dataset.slot + '"]:not(.is-leaving)');
-    if (previous && moving) {
-      const remove = () => previous.remove();
-      previous.classList.add('is-leaving');
-      previous.addEventListener('animationend', remove, {once:true});
-      setTimeout(remove, 700);
-    } else if (previous) {
-      previous.remove();
-    }
-    const y = Number(flower.dataset.y);
-    const after = Array.from(bed.children).find(node => Number(node.dataset.y) > y) ?? null;
-    bed.insertBefore(flower, after);
-    if (moving) {
-      flower.classList.add('is-falling');
-      flower.addEventListener('animationend', () => flower.classList.remove('is-falling'), {once:true});
-    }
-  }
-
-  function syncBed(total) {
-    if (!Number.isSafeInteger(total) || total <= planted) return;
-    for (let index = Math.max(planted, total - flowerLimit); index < total; ++index) plant(index, false);
-    planted = total;
-  }
-
-  function eventId() {
-    const bytes = crypto.getRandomValues(new Uint8Array(16));
-    bytes[6] = (bytes[6] & 15) | 64;
-    bytes[8] = (bytes[8] & 63) | 128;
-    const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-    return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-');
-  }
-
-  function renderCount() {
-    if (confirmed === null) {
-      if (pending) count.textContent = '本次獻花 ' + pending + ' 次（確認中）';
-      return;
-    }
-    const label = offline ? '此瀏覽器獻花 ' : '累積獻花 ';
-    count.textContent = label + (confirmed + pending).toLocaleString('zh-TW') + ' 次' +
-      (pending ? '（確認中）' : '');
-    syncBed(confirmed + pending);
-  }
-
-  async function request(add) {
-    if (offline) {
-      const legacy = localStorage.getItem('us-stock-island:buffett-garden:flower:v1') === 'yes' ? 1 : 0;
-      const value = Number(localStorage.getItem(offlineKey) ?? legacy) + Number(add);
-      if (!Number.isSafeInteger(value) || value < Number(add)) throw new Error('計數資料格式錯誤');
-      if (add) localStorage.setItem(offlineKey, String(value));
-      return value;
-    }
-    const options = {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'};
-    let url = '/api/flowers';
-    if (hosted) {
-      url = 'https://abacus.jasoncameron.dev/' + (add ? 'hit' : 'get') +
-        '/how0531-us-stock-island/flowers-dec2026?r=' + eventId();
-    } else if (add) {
-      options.method = 'POST';
-      options.headers = {'Content-Type':'application/json'};
-      options.body = JSON.stringify({visitorId:eventId()});
-    }
-    const abort = new AbortController();
-    const timer = setTimeout(() => abort.abort(), add ? 12000 : 3000);
-    try {
-      const response = await fetch(url, {...options, signal:abort.signal});
-      if (!response.ok && !(hosted && !add && response.status === 404)) {
-        throw new Error('計數服務暫時無法使用：HTTP ' + response.status);
-      }
-      const data = await response.json();
-      if (hosted && !add && response.status === 404 && data.error === 'Key not found') return 0;
-      const value = hosted ? data.value : data.count;
-      if (!response.ok || !Number.isSafeInteger(value) || value < 0) throw new Error('計數資料格式錯誤');
-      return value;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function refresh() {
-    if (pending) return;
-    const current = ++revision;
-    try {
-      const value = await request(false);
-      if (current !== revision) return;
-      confirmed = value;
-      renderCount();
-    } catch (error) {
-      if (current !== revision) return;
-      count.textContent = readFailure;
-      console.warn('獻花次數讀取失敗', error);
-    }
-  }
-
-  offer.addEventListener('click', () => {
-    plant(planted++, true);
-    document.dispatchEvent(new CustomEvent('garden:offer'));
-    ++revision;
-    ++pending;
-    renderCount();
-    notice.textContent = '獻花確認中，請稍候。';
-    queue = queue.then(async () => {
-      try {
-        confirmed = await request(true);
-        notice.textContent = '謝謝你，花已留在樹下的花園。';
-      } catch (error) {
-        if (confirmed === null) count.textContent = readFailure;
-        notice.textContent = '未能確認這次獻花，請稍後查看。';
-        console.warn('獻花次數寫入失敗', error);
-      } finally {
-        --pending;
-        renderCount();
-      }
+  if (offer) {
+    offer.addEventListener('click', () => {
+      document.dispatchEvent(new CustomEvent('island3d:offer'));
     });
-  });
-
-  count.title = offline ? '離線試玩，記錄存在此瀏覽器。' :
-    '每點一次獻花就記一次，可重複獻花。' + (hosted ? '共用計數由 Abacus 提供。' : '');
-  read.addEventListener('click', () => biography.showModal());
-  biography.addEventListener('close', () => read.focus({preventScroll:true}));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-  window.addEventListener('storage', event => { if (offline && event.key === offlineKey) refresh(); });
-  window.addEventListener('beforeunload', event => {
-    if (pending) { event.preventDefault(); event.returnValue = ''; }
-  });
-  refresh();
+  }
+  if (read && biography) {
+    read.addEventListener('click', () => biography.showModal());
+    biography.addEventListener('close', () => read.focus({preventScroll: true}));
+  }
 });
 </script>
 
@@ -3081,6 +2859,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </section>
     <p class="market-progress" role="status">
       <span id="stallCounter">已逛 0 / 11 棟木屋</span>
+      <span id="crowdCounter">街上 6 人 · 互動 0 次</span>
       <span id="visitedCounter">已探索 0 / 7 個產業街區</span>
     </p>
     <p id="progressNotice" role="status" hidden>暫時無法儲存探索進度。</p>
@@ -4293,6 +4072,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   let island3d = null;
+  let counterAdapter = null;
+  let currentSnapshot = { clicks_total: 0, flowers_total: 0 };
+  let lastCounterError = null;
   let activeCabinIndex = -1;
   let routeMode = false;
   let activeListTab = 0;
@@ -4766,17 +4548,42 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function parseFlowerCount() {
-    const txt = (must("garden-count").textContent || "").replace(/,/g, "");
-    const m = txt.match(/(\d+)\s*次/);
-    return m ? Number.parseInt(m[1], 10) : 0;
+  function applyCounterSnapshot(snap, animateFlower = false) {
+    if (!snap) return;
+    currentSnapshot = {
+      clicks_total: Math.max(0, Number(snap.clicks_total) || 0),
+      flowers_total: Math.max(0, Number(snap.flowers_total) || 0),
+    };
+    const flw = currentSnapshot.flowers_total;
+    const clk = currentSnapshot.clicks_total;
+    must("garden-count").textContent = "累積獻花 " + flw.toLocaleString("zh-TW") + " 次";
+    must("mapOffer").textContent = flw > 0 ? "獻花 " + flw + " 次" : "獻花";
+    must("mapOffer").setAttribute("aria-label", flw > 0 ? "向巴菲特紀念碑獻花，目前已累積 " + flw + " 次" : "向巴菲特紀念碑獻花");
+    if (island3d) {
+      island3d.setFlowerCount(flw, animateFlower);
+      const crowdN = island3d.setCrowdFromClicks(clk);
+      must("crowdCounter").textContent = "街上 " + crowdN + " 人 · 互動 " + clk + " 次";
+    } else if (window.Island3DEngine?.calculateStreetCrowdCount) {
+      const crowdN = window.Island3DEngine.calculateStreetCrowdCount(clk, !desktopExplorer.matches);
+      must("crowdCounter").textContent = "街上 " + crowdN + " 人 · 互動 " + clk + " 次";
+    }
   }
 
-  function syncFlowerCountUI(animate = false) {
-    const n = parseFlowerCount();
-    must("mapOffer").textContent = n > 0 ? "獻花 " + n + " 次" : "獻花";
-    must("mapOffer").setAttribute("aria-label", n > 0 ? "向巴菲特紀念花園獻花，目前已累積 " + n + " 次" : "向巴菲特紀念花園獻花");
-    if (island3d) island3d.setFlowerCount(n, animate);
+  function recordUnifiedClick({ clicksDelta = 1, flowersDelta = 0, animateFlower = false } = {}) {
+    if (!counterAdapter && window.Island3DEngine?.createCounterAdapter) {
+      counterAdapter = window.Island3DEngine.createCounterAdapter({
+        endpointBaseUrl: document.body.dataset.counterEndpoint || window.__ISLAND_COUNTER_ENDPOINT__ || "",
+        onSync: (snap) => applyCounterSnapshot(snap, false),
+        onDiagnostic: (err) => { lastCounterError = err; },
+      });
+    }
+    if (!counterAdapter) return;
+    void counterAdapter.recordInteraction({
+      clicksDelta,
+      flowersDelta,
+      onOptimisticUpdate: (snap) => applyCounterSnapshot(snap, animateFlower),
+    });
+    if (island3d) island3d.pulseCrowd();
   }
 
   function showFlowerToast(msg) {
@@ -4790,12 +4597,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2400);
   }
 
-  function triggerDirectOffer() {
-    gardenOpen = false;
-    syncListVisibility();
-    must("garden-offer").click();
+  function performFlowerOffer(keepPanelOpen = false) {
+    if (!keepPanelOpen) {
+      gardenOpen = false;
+      syncListVisibility();
+    }
+    recordUnifiedClick({ clicksDelta: 1, flowersDelta: 1, animateFlower: true });
     if (island3d) island3d.triggerFlowerSparkle();
-    showFlowerToast(must("garden-notice").textContent || "獻花確認中，請稍候。");
+    must("garden-notice").textContent = "謝謝你，花已留在樹下的花園。";
+    showFlowerToast("謝謝你，花已留在樹下的花園。");
+  }
+
+  function triggerDirectOffer() {
+    performFlowerOffer(false);
   }
 
   function openGardenNote() {
@@ -4915,12 +4729,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function openStall(button) {
+    recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
     goMarket(stalls.find(stall => stall.button === button).hash);
   }
 
   function openZone(zoneId, ticker, tool) {
     const zone = zoneByRouteId.get(zoneId);
     if (!zone) throw new Error("未知街區：" + zoneId);
+    recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
     if (ticker) {
       goMarket("#c-" + ticker, {under: {hash: zone.hash, tool: null}});
     } else {
@@ -4930,6 +4746,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openCompany(id) {
     const base = baseMarketLocation(marketLocation);
+    recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
     goMarket("#c-" + id, {under: base});
   }
 
@@ -5014,12 +4831,23 @@ document.addEventListener('DOMContentLoaded', () => {
       event.preventDefault();
     });
 
-    document.addEventListener("garden:offer", () => syncFlowerCountUI(true));
-    new MutationObserver(() => syncFlowerCountUI(false)).observe(must("garden-count"), {childList: true, characterData: true, subtree: true});
-    new MutationObserver(() => {
-      const txt = must("garden-notice").textContent;
-      if (txt && !flowerToast.hidden) flowerToast.textContent = txt;
-    }).observe(must("garden-notice"), {childList: true, characterData: true, subtree: true});
+    counterAdapter = window.Island3DEngine.createCounterAdapter({
+      endpointBaseUrl: document.body.dataset.counterEndpoint || window.__ISLAND_COUNTER_ENDPOINT__ || "",
+      onSync: (snap) => applyCounterSnapshot(snap, false),
+      onDiagnostic: (err) => { lastCounterError = err; },
+    });
+    window.__ISLAND_COUNTER_DEBUG__ = { getLastError: () => lastCounterError };
+
+    const seedLocal = counterAdapter.localAdapter ? counterAdapter.localAdapter.readState() : counterAdapter.readState();
+    applyCounterSnapshot({
+      clicks_total: (seedLocal.clicks_total || 0) + (seedLocal.pending_clicks || 0),
+      flowers_total: (seedLocal.flowers_total || 0) + (seedLocal.pending_flowers || 0),
+    }, false);
+    void counterAdapter.getSnapshot().then((res) => {
+      if (res?.snapshot) applyCounterSnapshot(res.snapshot, false);
+    });
+
+    document.addEventListener("island3d:offer", () => performFlowerOffer(true));
     new MutationObserver(() => syncMotionState()).observe(document.body, {attributes: true, attributeFilter: ["class"]});
     new MutationObserver(() => {
       if (island3d) island3d.setTimeOfDay(Number(must("timeSlider").value));
@@ -5028,18 +4856,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const ro = new ResizeObserver(() => {
       syncRiskBarMetrics();
       sync3DHostRect();
+      applyCounterSnapshot(currentSnapshot, false);
     });
     ro.observe(mapViewport);
     ro.observe(must("riskBar"));
     window.addEventListener("resize", () => {
       syncRiskBarMetrics();
       sync3DHostRect();
+      applyCounterSnapshot(currentSnapshot, false);
     });
 
     syncRiskBarMetrics();
     syncMotionState();
     sync3DVisitedState();
-    syncFlowerCountUI(false);
     if (island3d) island3d.setTimeOfDay(Number(must("timeSlider").value));
   }
 
@@ -5116,6 +4945,11 @@ document.addEventListener('DOMContentLoaded', () => {
     must("tourReplay").addEventListener("click", () => {
       more.open = false;
       document.dispatchEvent(new CustomEvent("tour:open"));
+    });
+    document.addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest("#islandTourNext")) {
+        recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
+      }
     });
 
     must("marketTimeOpen").addEventListener("click", openMarketTime);
