@@ -2108,7 +2108,7 @@ body.reduced-motion #flowerBed .garden-flower > .garden-flower-body { animation:
   #garden-biography .memorial-heading button { min-width: 44px; min-height: 44px; }
   #garden-biography .garden-story { padding: 16px 16px 20px; }
 }
-/* 3D 群島覆寫樣式：滿版 3D 舞台、8 攤與 7 產業島名牌、編號標記與法遵粗體警語。 */
+/* 單一繽紛 3D 聖誕市集島樣式：透明全螢幕畫布、精巧含微章名牌、同島產業路線與浮動獻花提示。 */
 
 #scene3dHost {
   position: fixed;
@@ -2157,6 +2157,20 @@ body.reduced-motion #flowerBed .garden-flower > .garden-flower-body { animation:
   color: var(--ice);
 }
 
+.topbar {
+  z-index: 40;
+}
+
+.market-more-options {
+  z-index: 45;
+}
+
+.map-frame {
+  pointer-events: none !important;
+  z-index: 2 !important;
+  background: transparent !important;
+}
+
 #mapViewport {
   background: transparent !important;
   pointer-events: none !important;
@@ -2176,67 +2190,252 @@ body.reduced-motion #flowerBed .garden-flower > .garden-flower-body { animation:
   display: none !important;
 }
 
-.topbar {
-  z-index: 40;
-}
-
-.market-more-options {
-  z-index: 45;
-}
-
-.map-frame {
-  pointer-events: none !important;
-  z-index: 2 !important;
-  background: transparent !important;
-}
-
-/* 8 攤主島名牌與樹下獻花名牌（高對比膠囊、>= 44x44 點擊區） */
-.life-stalls button,
-.garden-plates button {
+/* 11 棟木屋精巧微標籤（雙行：編號＋精簡店名 ＋ 自繪圓形公司識別微章） */
+.life-stalls button.cabin-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: auto;
   min-width: 44px;
-  min-height: 44px !important;
+  min-height: 0 !important;
   height: auto !important;
-  padding: 6px 10px !important;
-  border-radius: 999px !important;
-  background: rgba(23, 36, 57, 0.92);
-  border: 1.5px solid rgba(218, 163, 96, 0.72);
+  padding: 3px 6px !important;
+  border-radius: 10px !important;
+  background: rgba(23, 36, 57, 0.88);
+  border: 1.5px solid rgba(218, 163, 96, 0.78);
   color: var(--white);
-  font-size: 13px !important;
-  line-height: 1.25 !important;
-  box-shadow: 0 4px 12px rgba(8, 13, 24, 0.55);
+  line-height: 1.15 !important;
+  box-shadow: 0 4px 12px rgba(8, 13, 24, 0.56);
+  pointer-events: auto;
+  cursor: pointer;
 }
 
-.life-stalls button::before,
-#gardenPlate::before {
+.life-stalls button.cabin-badge::before {
   display: none !important;
 }
 
-.life-stalls button.is-visited {
-  border-color: var(--gold) !important;
-  box-shadow: 0 0 0 1px rgba(218, 163, 96, 0.4), 0 4px 14px rgba(218, 163, 96, 0.25);
+/* 延伸不可見觸控熱區，不放大視覺膠囊 */
+.life-stalls button.cabin-badge::after {
+  content: "";
+  position: absolute;
+  inset: -4px -3px;
 }
 
-.life-stalls button[aria-pressed="true"] {
+.life-stalls button.cabin-badge.is-zone-cabin {
+  border-color: rgba(171, 188, 207, 0.78);
+}
+
+body.is-route-mode .life-stalls button.cabin-badge.is-zone-cabin {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 1px rgba(218, 163, 96, 0.5), 0 4px 14px rgba(218, 163, 96, 0.3);
+}
+
+.life-stalls button.cabin-badge.is-visited {
+  border-color: var(--gold) !important;
+  box-shadow: inset 3px 0 var(--gold), 0 4px 12px rgba(218, 163, 96, 0.25);
+}
+
+.life-stalls button.cabin-badge[aria-pressed="true"] {
   background: var(--gold);
   color: var(--navy);
   border-color: var(--white) !important;
 }
 
+.cabin-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.cabin-top .stall-number {
+  min-width: 18px;
+  min-height: 16px;
+  padding: 0 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.cabin-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.life-stalls button.cabin-badge[aria-pressed="true"] .cabin-name {
+  color: var(--navy);
+}
+
+.brand-chips {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1;
+}
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 4px 1px 1px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  color: var(--ice);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.life-stalls button.cabin-badge[aria-pressed="true"] .brand-chip {
+  background: rgba(23, 36, 57, 0.16);
+  color: var(--navy);
+}
+
+.brand-chip svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* 樹前花園一鍵獻花按鈕與「紀念說明」次按鈕 */
 .garden-plates {
   flex-direction: row !important;
   align-items: center;
   gap: 6px !important;
 }
 
-#gardenPlate {
-  padding: 6px 12px !important;
+#mapOffer {
+  min-width: 56px;
+  min-height: 44px !important;
+  padding: 6px 13px !important;
+  border-radius: 999px !important;
+  background: var(--red) !important;
+  border: 2px solid var(--gold) !important;
+  color: var(--white) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(8, 13, 24, 0.58);
 }
 
-#mapOffer {
-  min-width: 54px;
-  background: var(--red) !important;
-  border: 1.5px solid var(--gold) !important;
-  padding: 6px 14px !important;
+#gardenPlate {
+  min-width: 44px;
+  min-height: 44px !important;
+  height: auto !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(23, 36, 57, 0.9);
+  border: 1.5px solid rgba(218, 163, 96, 0.72);
+  color: var(--ice);
+  font-size: 12.5px !important;
+  box-shadow: 0 4px 12px rgba(8, 13, 24, 0.5);
+}
+
+#gardenPlate::before {
+  display: none !important;
+}
+
+/* 獻花浮動提示氣泡（不阻擋視野與操作） */
+.flower-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--risk-h) + 12px);
+  transform: translateX(-50%);
+  z-index: 34;
+  pointer-events: none;
+  max-width: min(90vw, 340px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(23, 36, 57, 0.95);
+  border: 1.5px solid var(--gold);
+  color: var(--white);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(8, 13, 24, 0.65);
+}
+
+body.is-route-mode .flower-toast {
+  bottom: calc(var(--risk-h) + 74px);
+}
+
+/* 同島「產業路線」底部單列快選條 */
+.route-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--risk-h);
+  z-index: 24;
+  pointer-events: auto;
+  background: rgba(16, 25, 41, 0.92);
+  border-top: 1px solid rgba(218, 163, 96, 0.55);
+}
+
+.route-dock .chain-rail {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 10px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.route-dock .rail-stage {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  width: auto !important;
+  min-width: max-content;
+  margin: 0;
+  padding: 4px 8px;
+  background: rgba(23, 36, 57, 0.88);
+  border: 1px solid rgba(171, 188, 207, 0.32);
+  border-radius: 10px;
+}
+
+.route-dock .rail-stage-title {
+  margin: 0;
+  font-size: 12.5px !important;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.route-dock .rail-stage-sub {
+  display: none;
+}
+
+.route-dock .rail-nodes {
+  display: flex;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.route-dock .rail-node {
+  min-height: 44px;
+  padding: 4px 10px;
+  font-size: 13px !important;
+  white-space: nowrap !important;
 }
 
 /* 攤位飛入後的兩個編號標記（1 / 2） */
@@ -2284,8 +2483,7 @@ body.reduced-motion #flowerBed .garden-flower > .garden-flower-body { animation:
 /* 法遵複審要求：R1 警語全站統一粗體，字級至少 13px */
 .risk-bar p,
 p.risk-line,
-.drawer-head p.risk-line,
-#industryView p.risk-line {
+.drawer-head p.risk-line {
   font-weight: 700 !important;
   font-size: 13px !important;
   color: var(--white) !important;
@@ -2295,206 +2493,7 @@ p.risk-line,
   font-size: 13px !important;
 }
 
-/* 「看產業」模式：7 座 3D 產業浮島舞台與精實導覽列 */
-body.is-industry {
-  box-sizing: border-box;
-  height: 100dvh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-body.is-industry .topbar {
-  flex: none;
-  width: 100%;
-  box-sizing: border-box;
-  z-index: 40;
-}
-
-body.is-industry .workspace {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-body.is-industry .stage-column,
-body.is-industry #industryView {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-body.is-industry .market-progress,
-body.is-industry footer {
-  display: none;
-}
-
-.industry-header {
-  position: relative;
-  z-index: 20;
-  flex: none;
-  padding: 8px 16px;
-  background: rgba(23, 36, 57, 0.92);
-  border-bottom: 1px solid rgba(171, 188, 207, 0.28);
-}
-
-.industry-header h2 {
-  margin: 0 0 2px !important;
-  font-size: 20px !important;
-  color: var(--white);
-}
-
-#industryView .industry-header p.risk-line {
-  margin: 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-}
-
-.industry-stage-area {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  pointer-events: none;
-}
-
-.industry-labels {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.industry-3d-badge {
-  position: absolute;
-  left: 0;
-  top: 0;
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px 12px 6px 7px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(218, 163, 96, 0.8);
-  background: rgba(23, 36, 57, 0.92);
-  color: var(--white);
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(8, 13, 24, 0.6);
-  cursor: pointer;
-}
-
-.industry-3d-badge.is-clipped {
-  visibility: hidden;
-}
-
-.industry-3d-badge.is-visited {
-  border-color: var(--gold);
-  box-shadow: inset 3px 0 var(--gold), 0 4px 14px rgba(218, 163, 96, 0.28);
-}
-
-.industry-3d-badge.is-selected {
-  background: var(--gold);
-  color: var(--navy);
-  border-color: var(--white);
-}
-
-.zone-num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.industry-3d-badge.is-selected .zone-num {
-  background: var(--navy);
-  color: var(--white);
-}
-
-/* 產業模式底部街區快選列 */
-body.is-industry .chain-rail {
-  position: relative;
-  z-index: 20;
-  flex: none;
-  order: 0;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row !important;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 6px 10px;
-  background: rgba(16, 25, 41, 0.92);
-  border-top: 1px solid rgba(171, 188, 207, 0.3);
-}
-
-body.is-industry .rail-stage {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-  width: auto !important;
-  min-width: max-content;
-  margin: 0;
-  padding: 4px 8px;
-  background: rgba(23, 36, 57, 0.85);
-  border: 1px solid rgba(171, 188, 207, 0.3);
-  border-radius: 10px;
-}
-
-body.is-industry .rail-stage-title {
-  margin: 0;
-  font-size: 13px !important;
-  white-space: nowrap;
-}
-
-body.is-industry .rail-stage-sub {
-  display: none;
-}
-
-body.is-industry .rail-nodes {
-  display: flex;
-  flex-wrap: nowrap !important;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-}
-
-body.is-industry .rail-node {
-  min-height: 44px;
-  padding: 4px 10px;
-  font-size: 13px !important;
-  white-space: nowrap !important;
-}
-
-/* 修正版面覆寫（保留互動元素可點、地圖點擊交給 3D 畫布） */
+/* 互動面板與工具維持可點擊 */
 .map-toolbar,
 .map-tools,
 .stall-detail,
@@ -2509,24 +2508,32 @@ body.is-industry .rail-node {
     border-radius: 12px;
     overflow: hidden;
   }
-
-  body.is-industry #scene3dHost {
-    border-radius: 0;
-  }
 }
 
 @media (max-width: 959px) {
-  body.is-industry {
-    padding-top: 56px;
-    padding-bottom: var(--nav-h);
+  .route-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--nav-h) + var(--risk-h));
+    z-index: 24;
   }
 
-  body.is-industry .industry-header {
-    padding: 6px 12px;
+  .flower-toast {
+    position: fixed;
+    bottom: calc(var(--nav-h) + var(--risk-h) + 10px);
   }
 
-  body.is-industry .industry-header h2 {
-    font-size: 17px !important;
+  body.is-route-mode .flower-toast {
+    bottom: calc(var(--nav-h) + var(--risk-h) + 74px);
+  }
+
+  body.is-route-mode .map-tools {
+    bottom: calc(var(--nav-h) + var(--risk-h) + 70px);
+  }
+
+  body.is-garden-open .flower-toast {
+    bottom: calc(var(--nav-h) + 46dvh + 10px);
   }
 
   .stall-detail[data-sheet="half"] {
@@ -2555,7 +2562,7 @@ body.is-industry .rail-node {
   <div class="market-controls">
     <nav class="mode-bar" aria-label="主導覽">
       <button type="button" class="mode-btn" id="marketTab" aria-controls="marketView" aria-pressed="true">逛市集</button>
-      <button type="button" class="mode-btn" id="industryTab" aria-controls="industryView" aria-pressed="false">看產業</button>
+      <button type="button" class="mode-btn" id="industryTab" aria-controls="routeDock" aria-pressed="false">產業路線</button>
     </nav>
     <details id="marketMore">
       <summary>更多</summary>
@@ -2571,7 +2578,7 @@ body.is-industry .rail-node {
 </header>
 <main class="workspace">
   <div class="stage-column">
-    <div id="scene3dHost"><canvas id="scene3dCanvas" aria-label="美股聖誕市集立體互動群島，可拖曳旋轉、滾輪或雙指縮放並點擊互動"></canvas><div id="webglFallback" class="webgl-fallback" hidden><h2>無法啟用 3D 立體畫面</h2><p class="fallback-detail">請改用清單與看產業文字選單瀏覽，或確認瀏覽器已開啟 WebGL 支援。</p></div></div>
+    <div id="scene3dHost"><canvas id="scene3dCanvas" aria-label="美股聖誕市集立體互動島，可拖曳旋轉、滾輪或雙指縮放並點擊互動"></canvas><div id="webglFallback" class="webgl-fallback" hidden><h2>無法啟用 3D 立體畫面</h2><p class="fallback-detail">請改用清單文字選單瀏覽，或確認瀏覽器已開啟 WebGL 支援。</p></div></div>
     <section id="marketView" aria-label="逛市集">
 <div class="market-explorer" id="marketExplorer">
   <div class="market-map">
@@ -2587,7 +2594,7 @@ body.is-industry .rail-node {
     <div class="map-frame">
       <div class="stage-scroll" id="mapViewport" role="region" tabindex="0" aria-label="全景" aria-describedby="mapHint">
       <div class="stage" id="stage" data-market-state="open">
-        <div id="marketScene" hidden aria-hidden="true"><span id="sceneStall01"></span><span id="sceneStall02"></span><span id="sceneStall03"></span><span id="sceneStall04"></span><span id="sceneStall05"></span><span id="sceneStall06"></span><span id="sceneStall07"></span><span id="sceneStall08"></span></div>
+        <div id="marketScene" hidden aria-hidden="true"><span id="sceneStall01"></span><span id="sceneStall02"></span><span id="sceneStall03"></span><span id="sceneStall04"></span><span id="sceneStall05"></span><span id="sceneStall06"></span><span id="sceneStall07"></span><span id="sceneStall08"></span><span id="sceneStall09"></span><span id="sceneStall10"></span><span id="sceneStall11"></span></div>
         <div class="night-veil" aria-hidden="true"></div>
         <div class="glow-layer" aria-hidden="true" id="glowLayer"></div>
 
@@ -2660,19 +2667,107 @@ body.is-industry .rail-node {
 
         <div id="spotPinsLayer" class="spot-pins-layer" hidden><button type="button" id="spotPin1" class="spot-pin" hidden><span class="spot-num">1</span><span class="spot-code"></span></button><button type="button" id="spotPin2" class="spot-pin" hidden><span class="spot-num">2</span><span class="spot-code"></span></button></div>
         <div class="map-labels" id="mapLabels">
-<div class="life-stalls" role="group" aria-label="生活與科技各四個攤位">
-  <button type="button" style="--map-col:1;--map-row:1;--wide-col:1;--wide-row:1" data-kind="life" data-stall="週末電影院" data-intro="週末想看一個好故事。買票走進樂園和在家訂閱影集，買到的體驗有什麼不同？" data-brands="DIS NFLX"><span>週末電影院</span><small>生活｜看電影、追影集</small></button>
-  <button type="button" style="--map-col:2;--map-row:1;--wide-col:3;--wide-row:1" data-kind="tech" data-stall="AI 工具屋" data-intro="搜尋一個答案、修好一段程式，兩種 AI 工具各能幫你做到哪一步？" data-brands="ANT GOOGL"><span>AI 工具屋</span><small>科技｜寫程式、找答案</small></button>
-  <button type="button" style="--map-col:1;--map-row:2;--wide-col:1;--wide-row:2" data-kind="life" data-stall="街角雜貨店" data-intro="同一張採買清單，走進倉儲賣場和開車到門市取貨，店家要做哪些不同的準備？" data-brands="COST WMT"><span>街角雜貨店</span><small>生活｜週末買齊日用品</small></button>
-  <button type="button" style="--map-col:2;--map-row:2;--wide-col:3;--wide-row:2" data-kind="tech" data-stall="數位工作室" data-intro="視訊背景要即時處理，拍完的影片要好好保存。電腦靠哪些零件完成這兩件事？" data-brands="INTC SNDK"><span>數位工作室</span><small>科技｜開視訊、存影片</small></button>
-  <button type="button" style="--map-col:1;--map-row:4;--wide-col:1;--wide-row:3" data-kind="life" data-stall="手機商店街" data-intro="小店想讓人看見商品，也要把商品送到家。誰能替它刊廣告，誰能替它寄包裹？" data-brands="AMZN META"><span>手機商店街</span><small>生活｜逛貼文、收包裹</small></button>
-  <button type="button" style="--map-col:2;--map-row:4;--wide-col:3;--wide-row:3" data-kind="tech" data-stall="晶片工坊" data-intro="一座資料中心需要算得快，也需要資料送得快。輝達和台積電各做了哪一段？" data-brands="NVDA TSM"><span>晶片工坊</span><small>科技｜看晶片如何分工</small></button>
-  <button type="button" style="--map-col:1;--map-row:5;--wide-col:1;--wide-row:4" data-kind="life" data-stall="旅行售票亭" data-intro="一筆房費、一趟車資，從感應卡片到銀行帳單，中間經過了誰？" data-brands="MA V"><span>旅行售票亭</span><small>生活｜搭捷運、付房費</small></button>
-  <button type="button" style="--map-col:2;--map-row:5;--wide-col:3;--wide-row:4" data-kind="tech" data-stall="遠行補給站" data-intro="同一趟公路旅行，車子要補電，營地要上網。充電站和衛星各解決了什麼問題？" data-brands="TSLA SPCX"><span>遠行補給站</span><small>科技｜沿途充電、上網</small></button>
+<div class="life-stalls" role="group" aria-label="生活消費與科技產業木屋">
+  <button type="button" class="cabin-badge" data-cabin-idx="0" data-kind="life" data-stall="週末電影院" data-intro="週末想看一個好故事。買票走進樂園和在家訂閱影集，買到的體驗有什麼不同？" data-brands="DIS NFLX">
+    <span class="cabin-top"><span class="stall-number">01</span><span class="cabin-name">週末電影院</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><path d="M5 13c3-4 7-5 10-4" stroke="#DAA360" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="10" y="12.5" text-anchor="middle" font-size="7" font-weight="800" fill="#FFF">D</text></svg>DIS</span>
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><path d="M6.5 15V5h2l3 5.5V5h2v10h-2L8.5 9.5V15z" fill="#FFF"/></svg>NFLX</span>
+    </span>
+    <small>生活｜看電影、追影集</small>
+  </button>
+
+  <button type="button" class="cabin-badge" data-cabin-idx="1" data-kind="life" data-stall="街角雜貨店" data-intro="同一張採買清單，走進倉儲賣場和開車到門市取貨，店家要做哪些不同的準備？" data-brands="COST WMT">
+    <span class="cabin-top"><span class="stall-number">02</span><span class="cabin-name">街角雜貨店</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><rect x="4" y="6" width="12" height="3" rx="1.5" fill="#FFF"/><rect x="4" y="11" width="12" height="3" rx="1.5" fill="#3F5372"/></svg>COST</span>
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><g stroke="#DAA360" stroke-width="2" stroke-linecap="round"><line x1="10" y1="3.5" x2="10" y2="6.5"/><line x1="10" y1="13.5" x2="10" y2="16.5"/><line x1="4.4" y1="6.8" x2="7" y2="8.3"/><line x1="13" y1="11.7" x2="15.6" y2="13.2"/><line x1="4.4" y1="13.2" x2="7" y2="11.7"/><line x1="13" y1="8.3" x2="15.6" y2="6.8"/></g></svg>WMT</span>
+    </span>
+    <small>生活｜週末買齊日用品</small>
+  </button>
+
+  <button type="button" class="cabin-badge" data-cabin-idx="2" data-kind="life" data-stall="手機商店街" data-intro="小店想讓人看見商品，也要把商品送到家。誰能替它刊廣告，誰能替它寄包裹？" data-brands="AMZN META">
+    <span class="cabin-top"><span class="stall-number">03</span><span class="cabin-name">手機商店街</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#172439"/><path d="M5 12.5c3.2 2.4 6.8 2.4 10 0" stroke="#DAA360" stroke-width="2" fill="none" stroke-linecap="round"/><text x="10" y="10.2" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">a</text></svg>AMZN</span>
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#3F5372"/><path d="M5 10c0-2.4 2.4-3.6 5-1.2C12.6 6.4 15 7.6 15 10s-2.4 3.6-5 1.2C7.4 13.6 5 12.4 5 10z" stroke="#FFF" stroke-width="1.8" fill="none"/></svg>META</span>
+    </span>
+    <small>生活｜逛貼文、收包裹</small>
+  </button>
+
+  <button type="button" class="cabin-badge" data-cabin-idx="3" data-kind="life" data-stall="旅行售票亭" data-intro="一筆房費、一趟車資，從感應卡片到銀行帳單，中間經過了誰？" data-brands="MA V">
+    <span class="cabin-top"><span class="stall-number">04</span><span class="cabin-name">旅行售票亭</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#172439"/><circle cx="7.6" cy="10" r="4.5" fill="#C43826"/><circle cx="12.4" cy="10" r="4.5" fill="#DAA360" fill-opacity="0.9"/></svg>MA</span>
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><rect x="3" y="4" width="14" height="3" fill="#FFF" fill-opacity="0.2"/><text x="10" y="13.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#DAA360">V</text></svg>V</span>
+    </span>
+    <small>生活｜搭捷運、付房費</small>
+  </button>
+
+  <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="4" data-kind="industry" data-zone-id="camp" data-stall="新手營地" data-intro="先認識美股交易時差、整股與 ETF 基礎名詞，再沿街區認識產業上下游。" data-brands="">
+    <span class="cabin-top"><span class="stall-number">05</span><span class="cabin-name">新手營地</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#3F5372"/><polygon points="10,4 16,15 4,15" fill="#C43826"/><polygon points="10,9 12.5,15 7.5,15" fill="#DAA360"/></svg>規則入門</span>
+    </span>
+    <small>產業｜規則起點、時差與交易基礎</small>
+  </button>
+
+  <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="5" data-kind="industry" data-zone-id="chips" data-stall="晶片街" data-intro="從畫晶片設計圖、晶圓代工製造到記憶體儲存，認識半導體上下游分工。" data-brands="TSM AVGO MRVL AMD INTC MU SNDK">
+    <span class="cabin-top"><span class="stall-number">06</span><span class="cabin-name">晶片街</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><circle cx="10" cy="10" r="5.6" fill="#E4E9F4"/><path d="M6 10h8M10 6v8" stroke="#172439" stroke-width="1.3"/></svg>TSM</span>
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2E4E3C"/><rect x="6" y="6" width="8" height="8" rx="1" fill="#DAA360"/></svg>7檔</span>
+    </span>
+    <small>產業｜台積電、AMD 等 7 檔</small>
+  </button>
+
+  <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="6" data-kind="industry" data-zone-id="compute" data-stall="算力補給站" data-intro="AI 訓練需要大量平行運算，認識資料中心圖形處理器與高速互連角色。" data-brands="NVDA">
+    <span class="cabin-top"><span class="stall-number">07</span><span class="cabin-name">算力補給站</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2E4E3C"/><path d="M5.5 11.5c2-4 7-4 9 0-2 3-7 3-9 0z" fill="#E4E9F4"/><circle cx="10" cy="11.5" r="2" fill="#DAA360"/></svg>NVDA</span>
+    </span>
+    <small>產業｜輝達算力核心</small>
+  </button>
+
+  <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="7" data-kind="industry" data-zone-id="ai_apps" data-stall="AI 應用街" data-intro="搜尋摘要、寫程式助手與模型運算如何落地成一般人每天都在用的服務。" data-brands="ANT GOOGL GOOG">
+    <span class="cabin-top"><span class="stall-number">08</span><span class="cabin-name">AI 應用街</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><circle cx="10" cy="10" r="5" stroke="#DAA360" stroke-width="2.4" fill="none"/><rect x="10" y="9" width="6" height="2.4" fill="#FFF"/></svg>GOOGL</span>
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><text x="10" y="13" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">AI</text></svg>ANT</span>
+    </span>
+    <small>產業｜Google 與 Anthropic</small>
+  </button>
+
+  <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="8" data-kind="industry" data-zone-id="future" data-stall="未來科技街" data-intro="同一趟遠行，電動車沿途補電、營地靠低軌衛星連網，看能源與通訊怎麼延伸。" data-brands="TSLA SPCX">
+    <span class="cabin-top"><span class="stall-number">09</span><span class="cabin-name">未來科技街</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><path d="M5 7h10M10 7v8" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/></svg>TSLA</span>
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#172439"/><path d="M5 14L15 6" stroke="#DAA360" stroke-width="2" stroke-linecap="round"/><path d="M6 6l8 8" stroke="#FFF" stroke-width="1.6" stroke-linecap="round"/></svg>SPCX</span>
+    </span>
+    <small>產業｜特斯拉與 SpaceX</small>
+  </button>
+
+  <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="9" data-kind="industry" data-zone-id="select_etf" data-stall="科技選物街" data-intro="不想只看單一公司？透過 ETF 拆箱比較追蹤指數與成分分布的差異。" data-brands="SOXX QQQ QQQM VOO VT">
+    <span class="cabin-top"><span class="stall-number">10</span><span class="cabin-name">科技選物街</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#2B4C7E"/><rect x="5" y="6" width="10" height="8" rx="1.5" fill="#DAA360"/><path d="M10 6v8M5 10h10" stroke="#C43826" stroke-width="1.5"/></svg>QQQ</span>
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#DAA360"/><text x="10" y="13" text-anchor="middle" font-size="7.5" font-weight="800" fill="#172439">ETF</text></svg>5檔</span>
+    </span>
+    <small>產業｜SOXX、QQQ、VOO 等 5 檔</small>
+  </button>
+
+  <button type="button" class="cabin-badge is-zone-cabin" data-cabin-idx="10" data-kind="industry" data-zone-id="leverage" data-stall="加倍體驗區" data-intro="實測每日重設帶來的複利波動耗損，並查閱 16 組每日 2 倍做多 ETF 資格與對照表。" data-brands="NVDL QLD">
+    <span class="cabin-top"><span class="stall-number">11</span><span class="cabin-name">加倍體驗區</span></span>
+    <span class="brand-chips" aria-hidden="true">
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#C43826"/><text x="10" y="13" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">2X</text></svg>NVDL</span>
+      <span class="brand-chip"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#3F5372"/><text x="10" y="13" text-anchor="middle" font-size="7.5" font-weight="800" fill="#F5E4B8">QLD</text></svg>波浪</span>
+    </span>
+    <small>產業｜2 倍做多與波動試算</small>
+  </button>
 </div>
 
           <div class="garden-plates" id="gardenPlates">
-            <button type="button" id="gardenPlate" aria-controls="gardenPanel">巴菲特紀念花園</button>
+            <button type="button" id="gardenPlate" aria-controls="gardenPanel">紀念說明</button>
             <button type="button" id="mapOffer">獻花</button>
           </div>
         </div>
@@ -2922,6 +3017,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         </div>
       </section>
+      <div id="flowerToast" class="flower-toast" role="status" hidden></div>
+      <div id="routeDock" class="route-dock" hidden><nav class="chain-rail" id="chainRail" aria-label="美股聖誕市集 3 階段產業路線"></nav></div>
       <div class="risk-bar" id="riskBar">
         <p>所有標的僅為產業說明，非投資建議。美股投資有價格、匯率及境外市場風險，可能損失本金。</p>
         <button type="button" id="riskOpen" aria-controls="riskDialog" aria-haspopup="dialog">完整風險說明</button>
@@ -2937,8 +3034,8 @@ document.addEventListener('DOMContentLoaded', () => {
     <p class="risk-line">所有標的僅為產業說明，非投資建議。美股投資有價格、匯率及境外市場風險，可能損失本金。</p>
     <input id="marketSearch" type="search" aria-label="搜尋公司、代號或攤位" placeholder="搜尋公司、代號或攤位" autocomplete="off">
     <div class="list-tabs" role="tablist" aria-label="市集清單">
-      <button type="button" role="tab" id="listStallsTab" aria-selected="true" aria-controls="listStallsPanel">攤位 8</button>
-      <button type="button" role="tab" id="listZonesTab" aria-selected="false" aria-controls="listZonesPanel" tabindex="-1">街區 7</button>
+      <button type="button" role="tab" id="listStallsTab" aria-selected="true" aria-controls="listStallsPanel">生活 4</button>
+      <button type="button" role="tab" id="listZonesTab" aria-selected="false" aria-controls="listZonesPanel" tabindex="-1">產業 7</button>
     </div>
     <div class="explorer-scroll">
       <div role="tabpanel" id="listStallsPanel" aria-labelledby="listStallsTab"></div>
@@ -2982,19 +3079,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       </section>
     </section>
-    <section id="industryView" aria-labelledby="industryTitle" hidden>
-      <div class="industry-header">
-        <h2 id="industryTitle">街區路線</h2>
-        <p class="risk-line">所有標的僅為產業說明，非投資建議。美股投資有價格、匯率及境外市場風險，可能損失本金。</p>
-      </div>
-      <div class="industry-stage-area" id="industryStageArea">
-        <div class="industry-labels" id="industryLabels"></div>
-      </div>
-      <nav class="chain-rail" id="chainRail" aria-label="美股聖誕市集 3 階段路線"></nav>
-    </section>
     <p class="market-progress" role="status">
-      <span id="stallCounter">已逛 0 / 8 個攤位</span>
-      <span id="visitedCounter">已探索 0 / 7 個街區</span>
+      <span id="stallCounter">已逛 0 / 11 棟木屋</span>
+      <span id="visitedCounter">已探索 0 / 7 個產業街區</span>
     </p>
     <p id="progressNotice" role="status" hidden>暫時無法儲存探索進度。</p>
   </div>
@@ -3016,7 +3103,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <button type="button" id="mobileOverview">全景</button>
   <button type="button" id="mobileList" aria-controls="marketList" aria-expanded="false">清單</button>
   <button type="button" id="mobileFlowers" aria-controls="gardenPanel">獻花</button>
-  <button type="button" id="mobileIndustry" aria-controls="industryView" aria-pressed="false">看產業</button>
+  <button type="button" id="mobileIndustry" aria-controls="routeDock" aria-pressed="false">產業路線</button>
   <button type="button" id="mobileMore" aria-controls="marketMore" aria-expanded="false">更多</button>
 </nav>
 <dialog class="risk-dialog" id="riskDialog" aria-labelledby="riskOpen">
@@ -4100,14 +4187,20 @@ document.addEventListener('DOMContentLoaded', () => {
     state.rafId = window.requestAnimationFrame(tick);
   }
 
+  // 單一 3D 聖誕市集島統一控制器：11 棟馬蹄形木屋（生活 4 ＋ 產業 7）、同島「產業路線」光束、一鍵直點獻花與全功能抽屜。
   const lifeProfiles = {"DIS": {"head": "一部動畫，怎麼變成遊客能搭的船？", "steps": [["film", "看動畫"], ["castle", "走進樂園"], ["boat", "乘船入戲"]], "position": "迪士尼製作影視故事，也經營主題樂園。《冰雪奇緣》的觀眾在銀幕上認識艾莎，到了樂園，又成了走進同一個故事的遊客。", "moat": "假設孩子在船上聽到電影裡的歌，前奏一響就知道艾莎要出場。另一座樂園也能蓋冰宮，卻得另外找到一個讓遊客一聽就認得的故事。", "product": "香港迪士尼樂園的「魔雪奇幻之旅」是乘船遊樂設施。遊客隨著音樂穿越森林，沿途遇見安娜和艾莎。", "source": ["香港迪士尼樂園設施介紹", "https://www.hongkongdisneyland.com/zh-hk/attractions/frozen-ever-after/"]}, "NFLX": {"head": "同一個片庫，為什麼每個人看到的片單不同？", "steps": [["screen", "挑一部片"], ["play", "開始觀看"], ["list", "取得推薦"]], "position": "Netflix 經營訂閱制影音服務。會員付費後，可以在電視、手機等裝置上，從所在地區提供的片庫挑選節目。", "moat": "假設你常看懸疑劇，服務可以依觀看紀錄推薦下一部。換到另一個影音服務時，即使也找得到懸疑劇，對方還得重新認識你的口味。", "product": "Netflix 的節目推薦會隨觀看活動調整。今晚想找一部電影時，會員可以先從推薦片單挑起。", "source": ["Netflix 的訂閱與觀看方式", "https://help.netflix.com/zh-tw/node/412"]}, "COST": {"head": "咖啡豆和洗衣精，為什麼掛著同一個品牌？", "steps": [["badge", "持會員卡"], ["shelf", "逛倉儲賣場"], ["tag", "認自有品牌"]], "position": "好市多經營會員制倉儲賣場。它向供應商採購商品，也用自己的 Kirkland Signature 品牌銷售食品與日用品。", "moat": "假設會員買過 Kirkland 咖啡，下次在清潔用品架上也能認出同一個品牌。好市多讓一種商品累積的購買經驗，成為會員挑選另一種商品時的參考。", "product": "Kirkland Signature 是好市多的自有品牌。會員可以用這個標誌，在不同貨架找到咖啡、洗衣精等商品。", "source": ["好市多公司與自有品牌介紹", "https://investor.costco.com/company-profile/default.aspx"]}, "WMT": {"head": "顧客還沒到，門市怎麼先備好一車食材？", "steps": [["list", "線上選購"], ["shelf", "門市備貨"], ["car", "車邊取貨"]], "position": "Walmart 經營零售門市，也讓顧客上網採買。在美國提供取貨服務的門市，一份網路訂單可以由當地店員備貨。", "moat": "假設一家人下班順路取菜，取貨點的位置和線上可訂的品項同樣重要。既有門市能同時當賣場與取貨點，另一家店若想服務同一群人，也得有方便抵達的據點。", "product": "使用 Curbside Pickup 時，顧客在線上下單並選定門市，到指定車位報到後，由店員把備好的商品送到車旁。", "source": ["Walmart 車邊取貨說明", "https://www.walmart.com/help/article/pickup-and-delivery/d0d02a5f54e54592930f110aaf6a2f50"]}, "AMZN": {"head": "小店賣出的咖啡壺，為什麼從 Amazon 倉庫寄來？", "steps": [["parcel", "賣家送貨入倉"], ["shelf", "依訂單揀貨"], ["truck", "包裝出貨"]], "position": "在電商這門生意裡，Amazon 除了經營購物網站，也替第三方賣家處理物流。顧客向小店買咖啡壺，小店可以付費請 Amazon 出貨。", "moat": "假設賣家的貨已經放在 Amazon 倉庫，改成自行出貨，就得先安排庫存去處，再找人揀貨、包裝和配送。更換服務牽動整套出貨安排。", "product": "Fulfillment by Amazon（FBA）是賣家可選用的物流服務。賣家先把商品送到指定倉庫，有訂單時再由 Amazon 處理揀貨、包裝和配送。", "source": ["Amazon 的賣家出貨服務", "https://sell.amazon.com/fulfillment-by-amazon"]}, "META": {"head": "餐廳拍的短片，怎麼出現在陌生人的手機上？", "steps": [["film", "拍攝短片"], ["screen", "設定廣告"], ["phone", "出現在動態中"]], "position": "Meta 經營 Instagram 和 Facebook 等服務。以餐廳廣告為例，店家付費購買廣告曝光，使用者在瀏覽內容時看到廣告。", "moat": "假設餐廳已經在 Instagram 發過一道新菜的短片，就能選用既有貼文來投放 Reels 廣告。對店家來說，平常經營的內容也能用在下一次宣傳。", "product": "Instagram Reels 廣告是短影音廣告版位。店家可在廣告管理工具選擇素材與版位，讓使用者在看 Reels 時看到這道菜。", "source": ["Meta 的 Reels 廣告說明", "https://www.facebook.com/business/ads/facebook-instagram-reels-ads"]}, "MA": {"head": "刷卡後，誰傳訊息，誰決定要不要核准？", "steps": [["badge", "商家請求授權"], ["link", "卡網轉送"], ["bank", "一般由發卡行決定"]], "position": "Mastercard 經營支付網路。飯店的收單機構送出授權請求，Mastercard 把請求交給住客的發卡銀行，再傳回核准或拒絕的結果。", "moat": "假設飯店接待許多不同銀行的持卡人，收單機構可以經由同一個網路向各家發卡銀行請求授權。網路的價值來自交易兩端都已接入。Visa 和 Mastercard 都採用這種連結發卡端與收單端的模式。", "product": "以 Mastercard 卡為例，櫃檯收到的授權結果一般由發卡銀行決定，再經支付網路傳回。", "source": ["Mastercard 的刷卡流程說明", "https://www.mastercard.com/us/en/for-the-world/prosperity/financial-inclusion-products-and-solutions/masteryourcard/resource-center/how-credit-card-transactions-work.html"]}, "V": {"head": "進站刷實體卡，出站能改刷綁了同一張卡的手機嗎？", "steps": [["badge", "感應進站"], ["gate", "同卡出站"], ["receipt", "計算車資"]], "position": "Visa 提供感應支付服務。在支援信用卡乘車的北捷閘門，乘客能用符合資格的 Visa 卡感應，捷運公司依乘車紀錄計算票價。", "moat": "假設旅客已有支援感應的 Visa 卡，遇到接受這張卡的閘門，便能用原卡乘車。這項便利同時仰賴發卡機構提供可用卡片，以及運輸業者接入支付服務。", "product": "Visa 感應支付可用於有相應標誌的終端機。搭北捷時，若進站用了實體信用卡，出站也要用同一張實體卡，才能配對這趟旅程。乘車規則以台北捷運最新公告為準。", "source": ["台北捷運信用卡乘車提醒", "https://web.metro.taipei/QRCode/multipayment/CardPage/Card_note.html"]}};
-  const stallButtons = Array.from(document.querySelectorAll(".life-stalls button"));
-  // 場景攤位依名牌順序編號 01 到 08。
-  const sceneStalls = stallButtons.map((button, index) => must("sceneStall" + String(index + 1).padStart(2, "0")));
+  const cabinButtons = Array.from(document.querySelectorAll(".life-stalls button.cabin-badge"));
+  const lifeButtons = cabinButtons.filter(b => b.dataset.kind === "life");
+  const zoneButtons = cabinButtons.filter(b => b.dataset.kind === "industry");
+  const sceneStalls = cabinButtons.map((_, index) => must("sceneStall" + String(index + 1).padStart(2, "0")));
+
   const stallByTicker = new Map();
-  for (const stall of stallButtons) {
-    for (const ticker of stall.dataset.brands.split(" ")) stallByTicker.set(ticker, stall);
+  for (const btn of lifeButtons) {
+    for (const ticker of (btn.dataset.brands || "").split(" ").filter(Boolean)) {
+      stallByTicker.set(ticker, btn);
+    }
   }
+
   const storyTemplate = must("market-stories");
   const stories = new Map();
   const companies = new Map(TICKERS.map(ticker => [ticker.id, ticker]));
@@ -4117,6 +4210,8 @@ document.addEventListener('DOMContentLoaded', () => {
     GOOG: "Alphabet 是 Google 的母公司，業務包括搜尋、YouTube、Android、Chrome、Google 地圖與 Google Cloud 雲端服務。"
   };
   const mobileCard = matchMedia("(max-width: 767px)");
+  const desktopExplorer = matchMedia("(min-width: 960px)");
+  const systemReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const progressKey = "us-stock-island:market-progress";
   const visitedStalls = new Set();
 
@@ -4143,13 +4238,86 @@ document.addEventListener('DOMContentLoaded', () => {
     return companySummaries[company.id] || company.oneLiner || company.profile.position.split("。")[0] + "。";
   }
 
+  const mapViewport = must("mapViewport");
+  const mapStage = must("stage");
+  const sceneHost = must("scene3dHost");
+  const canvas3d = must("scene3dCanvas");
+  const fallbackEl = must("webglFallback");
+  const spotLayer = must("spotPinsLayer");
+  const spotPin1 = must("spotPin1");
+  const spotPin2 = must("spotPin2");
+  const listPanel = must("marketList");
+  const stallDetail = must("stallDetail");
+  const gardenPanel = must("gardenPanel");
+  const routeDock = must("routeDock");
+  const flowerToast = must("flowerToast");
+  const sheets = [listPanel, stallDetail, gardenPanel];
+  const listTabs = [must("listStallsTab"), must("listZonesTab")];
+  const listResults = [must("listStallsPanel"), must("listZonesPanel")];
+  const searchInput = must("marketSearch");
+  const routeKey = "marketExplorer";
+  const numberLabel = index => String(index + 1).padStart(2, "0");
+  const countLabel = count => count + " 家公司";
+
+  const stalls = lifeButtons.map((button, index) => ({
+    button,
+    cabinIndex: Number(button.dataset.cabinIdx),
+    hash: "#s" + numberLabel(index),
+    number: numberLabel(index),
+    name: button.dataset.stall,
+    subtitle: button.querySelector("small").textContent,
+    kind: "life",
+    items: (button.dataset.brands || "").split(" ").filter(Boolean).map(id => companies.get(id)).filter(Boolean)
+  }));
+
+  const zones = STORY_ORDER.map((id, index) => {
+    const btn = zoneButtons.find(b => b.dataset.zoneId === id);
+    return {
+      id,
+      button: btn,
+      cabinIndex: btn ? Number(btn.dataset.cabinIdx) : -1,
+      hash: "#b" + (index + 1),
+      number: btn ? btn.querySelector(".stall-number").textContent : numberLabel(index + 4),
+      name: zoneById(id).name,
+      subtitle: zoneById(id).sub,
+      items: TICKERS.filter(company => company.zone === id)
+    };
+  });
+
+  const stallRoutes = new Map(stalls.map(stall => [stall.hash, stall]));
+  const zoneRoutes = new Map(zones.map(zone => [zone.hash, zone]));
+  const zoneByRouteId = new Map(zones.map(zone => [zone.id, zone]));
+  const companySearchNames = {
+    AMZN: "亞馬遜", WMT: "沃爾瑪", NFLX: "網飛 奈飛", MA: "萬事達卡", V: "威士卡",
+    META: "臉書 Facebook", GOOGL: "谷歌 Google", GOOG: "谷歌 Google", SNDK: "閃迪", SPCX: "太空探索科技"
+  };
+
+  let island3d = null;
+  let activeCabinIndex = -1;
+  let routeMode = false;
+  let activeListTab = 0;
+  let mobileListOpen = false;
+  let desktopListOpen = true;
+  let marketLocation;
+  let drawerTrigger;
+  let gardenOpen = false;
+  let toastTimer = 0;
+
+  function normalizeSearch(text) {
+    return text.normalize("NFKC").toLowerCase().trim();
+  }
+
+  function relatedZones(stall) {
+    return zones.filter(zone => stall.items.some(company => company.zone === zone.id));
+  }
+
   function restoreProgress() {
     try {
       const saved = JSON.parse(localStorage.getItem(progressKey) || "{}");
       for (const zone of ZONES) {
         if (Array.isArray(saved?.zones) && saved.zones.includes(zone.id)) state.visited[zone.id] = true;
       }
-      for (const stall of stallButtons) {
+      for (const stall of lifeButtons) {
         if (Array.isArray(saved?.stalls) && saved.stalls.includes(stall.dataset.stall)) {
           visitedStalls.add(stall.dataset.stall);
         }
@@ -4162,7 +4330,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function saveProgress() {
     try {
       localStorage.setItem(progressKey, JSON.stringify({
-        stalls: Array.from(visitedStalls), zones: Object.keys(state.visited)
+        stalls: Array.from(visitedStalls),
+        zones: Object.keys(state.visited)
       }));
     } catch (error) {
       console.warn("市集進度儲存失敗", error);
@@ -4171,16 +4340,29 @@ document.addEventListener('DOMContentLoaded', () => {
     updateVisitedCounter();
   }
 
+  function sync3DVisitedState() {
+    if (!island3d) return;
+    const keySet = new Set();
+    for (const s of visitedStalls) keySet.add(s);
+    for (const zId of Object.keys(state.visited || {})) keySet.add(zId);
+    island3d.setVisitedCabins(keySet);
+  }
+
   function updateVisitedCounter() {
-    must("stallCounter").textContent = "已逛 " + visitedStalls.size + " / " + stallButtons.length + " 個攤位";
-    must("visitedCounter").textContent = "已探索 " + Object.keys(state.visited).length + " / " + ZONES.length + " 個街區";
-    stallButtons.forEach((stall, index) => {
-      const visited = visitedStalls.has(stall.dataset.stall);
-      stall.classList.toggle("visited", visited);
-      stall.classList.toggle("is-visited", visited);
-      sceneStalls[index].classList.toggle("is-visited", visited);
+    let cabinDone = 0;
+    cabinButtons.forEach((btn, idx) => {
+      const visited = btn.dataset.kind === "life"
+        ? visitedStalls.has(btn.dataset.stall)
+        : Boolean(state.visited[btn.dataset.zoneId]);
+      btn.classList.toggle("visited", visited);
+      btn.classList.toggle("is-visited", visited);
+      if (sceneStalls[idx]) sceneStalls[idx].classList.toggle("is-visited", visited);
+      if (visited) cabinDone++;
     });
-    must("marketScene").classList.toggle("is-complete", stallButtons.every(stall => visitedStalls.has(stall.dataset.stall)));
+    must("stallCounter").textContent = "已逛 " + cabinDone + " / " + cabinButtons.length + " 棟木屋";
+    must("visitedCounter").textContent = "已探索 " + Object.keys(state.visited).length + " / " + ZONES.length + " 個產業街區";
+    must("marketScene").classList.toggle("is-complete", cabinDone === cabinButtons.length);
+    sync3DVisitedState();
   }
 
   function prepareDrawer(title, description, warn) {
@@ -4196,7 +4378,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const drawer = must("drawer");
     if (!drawer.open) drawer.showModal();
     must("drawerBody").scrollTop = 0;
-    must("drawerTitle").focus({preventScroll:true});
+    must("drawerTitle").focus({preventScroll: true});
   }
 
   function addCompanyChoices(items, parent, showSummary = false) {
@@ -4235,12 +4417,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!stall && !company.zone) return;
     const links = el("nav", {className: "market-locations", "aria-label": "公司所在位置"}, null, card);
     if (stall) {
-      const button = el("button", {type:"button"}, "所在攤位：" + stall.dataset.stall, links);
+      const button = el("button", {type: "button"}, "所在木屋：" + stall.dataset.stall, links);
       button.addEventListener("click", () => openStall(stall));
     }
     if (company.zone) {
-      const button = el("button", {type:"button"}, "所在街區：" + zoneById(company.zone).name, links);
-      button.addEventListener("click", () => openZone(company.zone, null, null, "industry"));
+      const button = el("button", {type: "button"}, "所在街區：" + zoneById(company.zone).name, links);
+      button.addEventListener("click", () => openZone(company.zone));
     }
   }
 
@@ -4271,484 +4453,37 @@ document.addEventListener('DOMContentLoaded', () => {
     showDrawer();
   }
 
-  function renderMarketView(view) {
-    const market = view === "market";
-    must("marketView").hidden = !market;
-    must("industryView").hidden = market;
-    must("marketTab").setAttribute("aria-pressed", String(market));
-    must("industryTab").setAttribute("aria-pressed", String(!market));
-    must("mobileIndustry").setAttribute("aria-pressed", String(!market));
-    document.body.classList.toggle("is-map", market);
-  }
-
-  function openMarketTime() {
-    goMarket("", {view: "market"});
-    setMobileList(false);
-    must("marketMore").open = false;
-    must("marketTime").hidden = false;
-    must("marketTimeOpen").setAttribute("aria-expanded", "true");
-    must("timeSlider").focus();
-  }
-
-  function bindMarketEvents() {
-    must("marketTab").addEventListener("click", () => goMarket("", {view: "market"}));
-    must("industryTab").addEventListener("click", () => goMarket("", {view: "industry"}));
-    must("marketTimeOpen").addEventListener("click", openMarketTime);
-    must("marketTimeClose").addEventListener("click", () => {
-      must("marketTime").hidden = true;
-      must("marketTimeOpen").setAttribute("aria-expanded", "false");
-      focusMarketControl(must("marketMore").querySelector("summary"), must("mobileMore"));
-    });
-    for (const button of document.querySelectorAll("[data-market-tool]")) {
-      button.addEventListener("click", () => {
-        const tool = button.dataset.marketTool;
-        must("marketMore").open = false;
-        focusMarketControl(must("marketMore").querySelector("summary"), must("mobileMore"));
-        openZone(tool === "etf" ? "select_etf" : "leverage", null, tool, "market");
-      });
-    }
-    bindExplorer();
-    const drawer = must("drawer");
-    drawer.addEventListener("cancel", event => {
-      event.preventDefault();
-      closeDrawer();
-    });
-    drawer.querySelector("form").addEventListener("submit", event => {
-      event.preventDefault();
-      closeDrawer();
-    });
-    drawer.addEventListener("click", event => {
-      if (event.target !== drawer) return;
-      const bounds = drawer.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right ||
-          event.clientY < bounds.top || event.clientY > bounds.bottom) closeDrawer();
-    });
-    mobileCard.addEventListener("change", () => {
-      drawer.querySelectorAll(".eli5-column").forEach((column, index) => {
-        column.open = !mobileCard.matches || index === 0;
-      });
-    });
-  }
-
-
-  // 3D 群島地圖控制器：實作 explorer.js 約定的五個介面並同步 8 攤主島、7 產業島與獻花動態。
-  const mapViewport = must("mapViewport");
-  const mapStage = must("stage");
-  const desktopExplorer = matchMedia("(min-width: 960px)");
-  const systemReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-  const sceneHost = must("scene3dHost");
-  const canvas3d = must("scene3dCanvas");
-  const fallbackEl = must("webglFallback");
-  const spotLayer = must("spotPinsLayer");
-  const spotPin1 = must("spotPin1");
-  const spotPin2 = must("spotPin2");
-  const industryStageArea = must("industryStageArea");
-  const industryLabels = must("industryLabels");
-
-  let island3d = null;
-  let activeStallIndex = -1;
-  let currentSubMode = "overview";
-
-  const stallMetaList = stallButtons.map((btn, index) => {
-    const ids = (btn.dataset.brands || "").split(" ").filter(Boolean);
-    return {
-      index,
-      name: btn.dataset.stall,
-      items: ids.map((id) => companies.get(id)).filter(Boolean),
-    };
-  });
-
-  // 7 座產業島浮動名牌
-  const zoneMetaList = STORY_ORDER.map((id, index) => ({
-    id,
-    number: String(index + 1).padStart(2, "0"),
-    name: zoneById(id).name,
-  }));
-  const zoneBadges = new Map();
-  for (const zm of zoneMetaList) {
-    const btn = el("button", {
-      type: "button",
-      className: "industry-3d-badge",
-      "data-zone-badge": zm.id,
-      "aria-label": zm.number + " " + zm.name,
-    }, null, industryLabels);
-    el("span", {className: "zone-num"}, zm.number, btn);
-    el("span", {className: "zone-label-text"}, zm.name, btn);
-    btn.addEventListener("click", () => {
-      const railBtn = document.querySelector('#chainRail [data-rail-zone="' + zm.id + '"]');
-      if (railBtn) railBtn.click();
-    });
-    zoneBadges.set(zm.id, btn);
-  }
-
-  function getActiveContainer() {
-    return must("industryView").hidden ? mapViewport : industryStageArea;
-  }
-
-  function sync3DHostRect() {
-    const box = getActiveContainer().getBoundingClientRect();
-    if (box.width < 1 || box.height < 1) return;
-    sceneHost.style.left = Math.round(box.left) + "px";
-    sceneHost.style.top = Math.round(box.top) + "px";
-    sceneHost.style.width = Math.round(box.width) + "px";
-    sceneHost.style.height = Math.round(box.height) + "px";
-    if (island3d) island3d.resize();
-  }
-
-  function openPinCompany(slotIndex) {
-    const meta = stallMetaList[activeStallIndex];
-    const company = meta && meta.items[slotIndex];
-    if (!company) return;
-    const btn = must("stallDetailBody").querySelector('button[data-company="' + company.id + '"]');
-    if (btn) btn.click();
-  }
-
-  spotPin1.addEventListener("click", () => openPinCompany(0));
-  spotPin2.addEventListener("click", () => openPinCompany(1));
-
-  function updatePinLabels() {
-    const meta = stallMetaList[activeStallIndex];
-    if (!meta) return;
-    const pins = [spotPin1, spotPin2];
-    meta.items.forEach((c, idx) => {
-      const pin = pins[idx];
-      if (!pin) return;
-      pin.querySelector(".spot-num").textContent = String(idx + 1);
-      pin.querySelector(".spot-code").textContent = c.id;
-      pin.setAttribute("aria-label", "查看 " + (idx + 1) + " 號公司 " + c.id + " " + c.name);
-    });
-  }
-
-  function placeCentered(node, x, y, hiddenFlag) {
-    if (hiddenFlag) {
-      node.classList.add("is-clipped");
-      return;
-    }
-    node.classList.remove("is-clipped");
-    const w = node.offsetWidth || 96;
-    const h = node.offsetHeight || 44;
-    node.style.transform = "translate(" + Math.round(x - w / 2) + "px," + Math.round(y - h / 2) + "px)";
-  }
-
-  function handleOverlays(frame) {
-    if (frame.view === "market") {
-      const mobileListBlocking = !desktopExplorer.matches && !must("marketList").hidden;
-      const showOverviewBadges = frame.subMode === "overview" && !mobileListBlocking;
-      for (const item of frame.stallLabels || []) {
-        const btn = stallButtons[item.index];
-        if (btn) placeCentered(btn, item.x, item.y, !item.visible || !showOverviewBadges);
-      }
-      const gEl = must("gardenPlates");
-      const showGardenPlate = showOverviewBadges && Boolean(frame.gardenLabel && frame.gardenLabel.visible);
-      if (frame.gardenLabel) {
-        placeCentered(gEl, frame.gardenLabel.x, frame.gardenLabel.y, !showGardenPlate);
-      }
-
-      const showPins = frame.subMode === "stall" && !must("stallDetail").hidden && !mobileListBlocking && frame.stallMarkers;
-      spotLayer.hidden = !showPins;
-      if (showPins && frame.stallMarkers) {
-        [spotPin1, spotPin2].forEach((pin, idx) => {
-          const m = frame.stallMarkers[idx];
-          if (!m || !m.visible) {
-            pin.hidden = true;
-          } else {
-            pin.hidden = false;
-            const w = pin.offsetWidth || 86;
-            const h = pin.offsetHeight || 44;
-            pin.style.transform = "translate(" + Math.round(m.x - w / 2) + "px," + Math.round(m.y - h / 2) + "px)";
-          }
-        });
-      }
-      return;
-    }
-
-    spotLayer.hidden = true;
-    const showZoneBadges = !must("industryView").hidden;
-    for (const item of frame.zoneLabels || []) {
-      const badge = zoneBadges.get(item.zoneId);
-      if (!badge) continue;
-      if (!showZoneBadges || !item.visible) {
-        badge.classList.add("is-clipped");
-      } else {
-        badge.classList.remove("is-clipped");
-        const w = badge.offsetWidth || 108;
-        const h = badge.offsetHeight || 44;
-        badge.style.transform = "translate(" + Math.round(item.x - w / 2) + "px," + Math.round(item.y - h / 2) + "px)";
-      }
-    }
-  }
-
-  function parseFlowerCount() {
-    const txt = (must("garden-count").textContent || "").replace(/,/g, "");
-    const m = txt.match(/(\d+)\s*次/);
-    return m ? Number.parseInt(m[1], 10) : 0;
-  }
-
-  function syncVisitedState() {
-    if (!island3d) return;
-    const stallSet = new Set();
-    for (const btn of stallButtons) {
-      if (btn.classList.contains("is-visited")) stallSet.add(btn.dataset.stall);
-    }
-    island3d.setVisitedStalls(stallSet);
-
-    const zoneSet = new Set(Object.keys(state.visited || {}));
-    island3d.setVisitedZones(zoneSet);
-    for (const [id, badge] of zoneBadges) {
-      badge.classList.toggle("is-visited", zoneSet.has(id));
-      badge.classList.toggle("is-selected", state.selectedZone === id);
-    }
-  }
-
-  function syncMotionState() {
-    if (!island3d) return;
-    island3d.setReducedMotion(Boolean(state.reducedMotion || systemReducedMotion.matches || document.body.classList.contains("reduced-motion")));
-  }
-
-  function syncViewMode() {
-    const isIndustry = !must("industryView").hidden;
-    document.body.classList.toggle("is-industry", isIndustry);
-    sync3DHostRect();
-    if (island3d) {
-      island3d.setView(isIndustry ? "industry" : "market", false);
-    }
-    syncVisitedState();
-    window.requestAnimationFrame(() => {
-      sync3DHostRect();
-      if (island3d && !must("industryView").hidden && !must("drawer").open) {
-        island3d.resetCamera(true);
-      }
-    });
-  }
-
-  function syncGardenCompliance() {
-    const open = !must("gardenPanel").hidden && must("industryView").hidden;
-    document.body.classList.toggle("is-garden-open", open);
-    must("riskBar").hidden = open;
-  }
-
-  function syncRiskBarMetrics() {
-    const riskBar = must("riskBar");
-    const box = riskBar.getBoundingClientRect();
-    const root = document.documentElement.style;
-    if (box.height > 0) {
-      root.setProperty("--risk-h", Math.ceil(box.height) + "px");
-      root.setProperty("--risk-clear", Math.ceil(innerHeight - box.top) + "px");
-    }
-  }
-
-  function focusMapStall(stallBtn, animate = true) {
-    activeStallIndex = stallButtons.indexOf(stallBtn);
-    currentSubMode = "stall";
-    updatePinLabels();
-    sync3DHostRect();
-    if (island3d && activeStallIndex >= 0) {
-      island3d.flyToStall(activeStallIndex, !animate);
-    }
-    syncVisitedState();
-  }
-
-  function focusMapGarden(animate = true) {
-    activeStallIndex = -1;
-    currentSubMode = "garden";
-    sync3DHostRect();
-    syncGardenCompliance();
-    if (island3d) {
-      island3d.flyToGarden(!animate);
-    }
-  }
-
-  function resetMap(animate = true) {
-    activeStallIndex = -1;
-    currentSubMode = "overview";
-    sync3DHostRect();
-    syncGardenCompliance();
-    if (island3d) {
-      island3d.resetCamera(!animate);
-    }
-    syncVisitedState();
-  }
-
-  function refreshMapCamera(animate = false) {
-    sync3DHostRect();
-    const selected = stallButtons.find((s) => s.getAttribute("aria-pressed") === "true");
-    if (selected && !must("stallDetail").hidden) focusMapStall(selected, animate);
-    else if (!must("gardenPanel").hidden) focusMapGarden(animate);
-    else if (!must("industryView").hidden && must("drawer").open && state.selectedZone) {
-      if (island3d) island3d.flyToZone(state.selectedZone, !animate);
-    }
-  }
-
-  function bindExplorerMap() {
-    sync3DHostRect();
-    if (!window.Island3DEngine || typeof window.Island3DEngine.createIsland3D !== "function") {
-      throw new Error("3D 引擎未載入");
-    }
-
-    island3d = window.Island3DEngine.createIsland3D({
-      canvas: canvas3d,
-      fallbackEl,
-      getViewportRect: () => {
-        const box = getActiveContainer().getBoundingClientRect();
-        return {
-          width: box.width > 0 ? box.width : window.innerWidth,
-          height: box.height > 0 ? box.height : window.innerHeight,
-        };
-      },
-      onSelectStall: (index) => {
-        if (stallButtons[index]) stallButtons[index].click();
-      },
-      onSelectGarden: () => {
-        must("gardenPlate").click();
-      },
-      onSelectZone: (zoneId) => {
-        const railBtn = document.querySelector('#chainRail [data-rail-zone="' + zoneId + '"]');
-        if (railBtn) railBtn.click();
-      },
-      onUpdateOverlays: handleOverlays,
-    });
-
-    must("mapZoomIn").addEventListener("click", () => {
-      if (island3d) island3d.zoomBy(1.32);
-    });
-    must("mapZoomOut").addEventListener("click", () => {
-      if (island3d) island3d.zoomBy(1 / 1.32);
-    });
-
-    mapViewport.addEventListener("keydown", (event) => {
-      if (event.target !== mapViewport || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (!island3d) return;
-      if (event.key === "+" || event.key === "=") island3d.zoomBy(1.25);
-      else if (event.key === "-") island3d.zoomBy(1 / 1.25);
-      else if (event.key === "Home") must("mapReset").click();
-      else if (event.key === "ArrowLeft") island3d.nudgeOrbit(0.18, 0);
-      else if (event.key === "ArrowRight") island3d.nudgeOrbit(-0.18, 0);
-      else if (event.key === "ArrowUp") island3d.nudgeOrbit(0, -0.12);
-      else if (event.key === "ArrowDown") island3d.nudgeOrbit(0, 0.12);
-      else return;
-      event.preventDefault();
-    });
-
-    // 同步獻花次數與動畫
-    document.addEventListener("garden:offer", () => {
-      if (island3d) island3d.setFlowerCount(parseFlowerCount(), true);
-    });
-    new MutationObserver(() => {
-      if (island3d) island3d.setFlowerCount(parseFlowerCount(), false);
-    }).observe(must("garden-count"), {childList: true, characterData: true, subtree: true});
-
-    // 同步已逛攤位、已探索街區、日夜時間、減少動態、檢視切換與抽屜飛入
-    new MutationObserver(() => syncViewMode()).observe(must("industryView"), {attributes: true, attributeFilter: ["hidden"]});
-    new MutationObserver(() => syncGardenCompliance()).observe(must("gardenPanel"), {attributes: true, attributeFilter: ["hidden"]});
-    new MutationObserver(() => syncMotionState()).observe(document.body, {attributes: true, attributeFilter: ["class"]});
-    new MutationObserver(() => {
-      if (island3d) island3d.setTimeOfDay(Number(must("timeSlider").value));
-    }).observe(must("stage"), {attributes: true, attributeFilter: ["data-market-state"]});
-    new MutationObserver(() => {
-      syncVisitedState();
-      if (!must("industryView").hidden && island3d) {
-        if (must("drawer").open && state.selectedZone) {
-          island3d.flyToZone(state.selectedZone, false);
-        } else if (!must("drawer").open) {
-          island3d.resetCamera(false);
-        }
-      }
-    }).observe(must("drawer"), {attributes: true, attributeFilter: ["open"]});
-    new MutationObserver(() => syncVisitedState()).observe(must("marketScene"), {attributes: true, subtree: true, attributeFilter: ["class"]});
-
-    const ro = new ResizeObserver(() => {
-      syncRiskBarMetrics();
-      sync3DHostRect();
-    });
-    ro.observe(mapViewport);
-    ro.observe(industryStageArea);
-    ro.observe(must("riskBar"));
-    window.addEventListener("resize", () => {
-      syncRiskBarMetrics();
-      sync3DHostRect();
-    });
-
-    syncRiskBarMetrics();
-    syncMotionState();
-    syncVisitedState();
-    syncGardenCompliance();
-    if (island3d) {
-      island3d.setTimeOfDay(Number(must("timeSlider").value));
-      island3d.setFlowerCount(parseFlowerCount(), false);
-    }
-    syncViewMode();
-  }
-
-  const listPanel = must("marketList");
-  const stallDetail = must("stallDetail");
-  const gardenPanel = must("gardenPanel");
-  const sheets = [listPanel, stallDetail, gardenPanel];
-  const listTabs = [must("listStallsTab"), must("listZonesTab")];
-  const listResults = [must("listStallsPanel"), must("listZonesPanel")];
-  const searchInput = must("marketSearch");
-  const routeKey = "marketExplorer";
-  const numberLabel = index => String(index + 1).padStart(2, "0");
-  const countLabel = count => count + " 家公司";
-  const stalls = stallButtons.map((button, index) => ({
-    button, hash: "#s" + numberLabel(index), number: numberLabel(index),
-    name: button.dataset.stall, subtitle: button.querySelector("small").textContent,
-    kind: button.dataset.kind, items: button.dataset.brands.split(" ").map(id => companies.get(id))
-  }));
-  const zones = STORY_ORDER.map((id, index) => ({
-    id, hash: "#b" + (index + 1), number: numberLabel(index),
-    name: zoneById(id).name, subtitle: zoneById(id).sub, items: TICKERS.filter(company => company.zone === id)
-  }));
-  const stallRoutes = new Map(stalls.map(stall => [stall.hash, stall]));
-  const zoneRoutes = new Map(zones.map(zone => [zone.hash, zone]));
-  const zoneByRouteId = new Map(zones.map(zone => [zone.id, zone]));
-  // Additional spellings are search terms only. Cards keep their original names.
-  const companySearchNames = {
-    AMZN: "亞馬遜", WMT: "沃爾瑪", NFLX: "網飛 奈飛", MA: "萬事達卡", V: "威士卡",
-    META: "臉書 Facebook", GOOGL: "谷歌 Google", GOOG: "谷歌 Google", SNDK: "閃迪", SPCX: "太空探索科技"
-  };
-  let activeListTab = 0;
-  let mobileListOpen = false;
-  let desktopListOpen = true;
-  let marketLocation;
-  let drawerTrigger;
-  // 花園面板只是畫面狀態，不寫進網址與上一頁。
-  let gardenOpen = false;
-
-  function normalizeSearch(text) {
-    return text.normalize("NFKC").toLowerCase().trim();
-  }
-
-  function relatedZones(stall) {
-    return zones.filter(zone => stall.items.some(company => company.zone === zone.id));
-  }
-
   function buildExplorerList() {
     [stalls, zones].forEach((entries, tab) => {
       for (const entry of entries) {
         const row = el("div", {className: "explorer-row"}, null, listResults[tab]);
         const id = "list-" + entry.hash.slice(1);
         const toggle = el("button", {
-          type: "button", className: "explorer-row-toggle", "data-route": entry.hash,
-          "aria-expanded": "false", "aria-controls": id
+          type: "button",
+          className: "explorer-row-toggle",
+          "data-route": entry.hash,
+          "aria-expanded": "false",
+          "aria-controls": id
         }, null, row);
         el("span", {className: "stall-number"}, entry.number, toggle);
         const label = el("span", {}, null, toggle);
         el("strong", {}, entry.name, label);
         el("span", {className: "explorer-row-meta"}, entry.subtitle, label);
-        el("span", {className: "explorer-count"}, countLabel(entry.items.length), toggle);
+        el("span", {className: "explorer-count"}, entry.items.length ? countLabel(entry.items.length) : "入門規則", toggle);
         const choices = el("div", {id, hidden: ""}, null, row);
         addCompanyChoices(entry.items, choices);
         if (!entry.items.length) {
-          const open = el("button", {type: "button", className: "explorer-row-toggle"}, entry.name, choices);
-          open.addEventListener("click", () => openZone(entry.id, null, null, "industry"));
+          const open = el("button", {type: "button", className: "explorer-row-toggle"}, "開啟 " + entry.name + " 說明", choices);
+          open.addEventListener("click", () => openZone(entry.id));
         }
         toggle.addEventListener("click", () => {
-          if (marketLocation.hash === entry.hash) {
-            if (tab === 0 && mobileListOpen) openStall(entry.button);
-            else clearMarketSelection(toggle, tab === 1 && mobileListOpen);
-          } else if (tab === 0) openStall(entry.button);
-          else goMarket(entry.hash);
+          if (tab === 0) {
+            if (marketLocation?.hash === entry.hash && mobileListOpen) openStall(entry.button);
+            else if (marketLocation?.hash === entry.hash) clearMarketSelection(toggle, false);
+            else openStall(entry.button);
+          } else {
+            openZone(entry.id);
+          }
         });
         const companyTerms = entry.items.map(company => [
           company.id, company.name, companySearchNames[company.id],
@@ -4788,6 +4523,42 @@ document.addEventListener('DOMContentLoaded', () => {
     if (focus) listTabs[index].focus();
   }
 
+  function sync3DHostRect() {
+    const box = mapViewport.getBoundingClientRect();
+    if (box.width < 1 || box.height < 1) return;
+    sceneHost.style.left = Math.round(box.left) + "px";
+    sceneHost.style.top = Math.round(box.top) + "px";
+    sceneHost.style.width = Math.round(box.width) + "px";
+    sceneHost.style.height = Math.round(box.height) + "px";
+    if (island3d) island3d.resize();
+  }
+
+  function syncGardenCompliance() {
+    const open = !gardenPanel.hidden;
+    document.body.classList.toggle("is-garden-open", open);
+    must("riskBar").hidden = open;
+    syncRiskBarMetrics();
+  }
+
+  function syncRiskBarMetrics() {
+    const riskBar = must("riskBar");
+    const box = riskBar.getBoundingClientRect();
+    const root = document.documentElement.style;
+    if (box.height > 0) {
+      root.setProperty("--risk-h", Math.ceil(box.height) + "px");
+      root.setProperty("--risk-clear", Math.ceil(innerHeight - box.top) + "px");
+    }
+  }
+
+  function syncRouteModeUI() {
+    routeDock.hidden = !routeMode;
+    document.body.classList.toggle("is-route-mode", routeMode);
+    must("industryTab").setAttribute("aria-pressed", String(routeMode));
+    must("mobileIndustry").setAttribute("aria-pressed", String(routeMode));
+    must("marketTab").setAttribute("aria-pressed", String(!routeMode));
+    if (island3d) island3d.setRouteMode(routeMode);
+  }
+
   function syncListVisibility() {
     const desktop = desktopExplorer.matches;
     const open = desktop ? desktopListOpen : mobileListOpen;
@@ -4795,17 +4566,16 @@ document.addEventListener('DOMContentLoaded', () => {
     must("marketExplorer").classList.toggle("list-visible", open);
     must("mapListOpen").hidden = !desktop || open;
     must("mapListOpen").setAttribute("aria-expanded", String(desktop && open));
-    must("mobileList").setAttribute("aria-expanded", String(!desktop && open && !must("marketView").hidden));
-    stallDetail.hidden = !stallRoutes.has(baseMarketLocation(marketLocation)?.hash) ||
-      (!desktop && mobileListOpen) || must("marketView").hidden;
-    gardenPanel.hidden = !gardenOpen || !stallDetail.hidden || (!desktop && mobileListOpen) || must("marketView").hidden;
-    // 面板裡已有獻花鍵，面板開著時地圖上的獻花鍵先收起來。
-    must("mapOffer").hidden = !gardenPanel.hidden;
+    must("mobileList").setAttribute("aria-expanded", String(!desktop && open));
+    stallDetail.hidden = !stallRoutes.has(baseMarketLocation(marketLocation)?.hash) || (!desktop && mobileListOpen);
+    gardenPanel.hidden = !gardenOpen || !stallDetail.hidden || (!desktop && mobileListOpen);
     for (const panel of sheets) {
       if (panel.hidden) delete panel.dataset.sheet;
       else if (!panel.dataset.sheet) setSheetSize(panel, panel === listPanel ? "full" : "half");
     }
     if (!gardenPanel.hidden) fitGardenSheet();
+    syncGardenCompliance();
+    sync3DHostRect();
   }
 
   function setSheetSize(panel, size) {
@@ -4814,7 +4584,6 @@ document.addEventListener('DOMContentLoaded', () => {
     panel.querySelector(".sheet-handle").setAttribute("aria-expanded", String(size === "full"));
   }
 
-  // 花園面板半高等於內容高度：標頭列、次數、獻花、小傳與兩行說明，不留空白。
   function fitGardenSheet() {
     const body = gardenPanel.querySelector(".garden-panel-body");
     const style = getComputedStyle(body);
@@ -4829,12 +4598,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function sheetHeights(panel) {
     const nav = must("marketBottomNav").offsetHeight;
     const top = document.querySelector(".topbar").offsetHeight;
-    const full = Math.min(innerHeight * .88, innerHeight - nav - top - 8);
+    const full = Math.min(innerHeight * 0.88, innerHeight - nav - top - 8);
     const fit = parseFloat(panel.style.getPropertyValue("--sheet-fit")) || 0;
-    return {half: Math.min(full, fit || innerHeight * .46), full};
+    return {half: Math.min(full, fit || innerHeight * 0.46), full};
   }
 
-  // 把手：拖曳吸附半高或全高，下拉過門檻關閉；點按或 Enter、Space 切換，上下鍵指定高度。
   function bindSheet(panel, close) {
     const handle = panel.querySelector(".sheet-handle");
     let drag = null;
@@ -4866,7 +4634,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       setSheetSize(panel, height > (half + full) / 2 ? "full" : "half");
-      refreshMapCamera(true);
     };
     handle.addEventListener("pointerup", finish);
     handle.addEventListener("pointercancel", finish);
@@ -4876,14 +4643,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       setSheetSize(panel, panel.dataset.sheet === "full" ? "half" : "full");
-      refreshMapCamera(true);
     });
     handle.addEventListener("keydown", event => {
       const sizes = {ArrowUp: "full", ArrowDown: "half"};
       if (!sizes[event.key]) return;
       event.preventDefault();
       setSheetSize(panel, sizes[event.key]);
-      refreshMapCamera(true);
     });
   }
 
@@ -4902,16 +4667,16 @@ document.addEventListener('DOMContentLoaded', () => {
     el("p", {}, stall.button.dataset.intro, body);
     const labels = el("div", {className: "stall-labels"}, null, body);
     el("span", {}, countLabel(stall.items.length), labels);
-    el("span", {}, stall.kind === "life" ? "生活" : "科技", labels);
+    el("span", {}, "生活消費木屋", labels);
     el("h3", {}, "這攤有哪些公司", body);
     addCompanyChoices(stall.items, body, true);
-    el("h3", {}, "看相關產業", body);
+    el("h3", {}, "看相關產業街區與木屋", body);
     const related = el("div", {className: "stall-related"}, null, body);
     for (const zone of relatedZones(stall)) {
       const button = el("button", {type: "button"}, zone.name, related);
-      button.addEventListener("click", () => goMarket(zone.hash, {reveal: true}));
+      button.addEventListener("click", () => openZone(zone.id));
     }
-    for (const other of stalls.filter(item => item !== stall && item.kind === stall.kind)) {
+    for (const other of stalls.filter(item => item !== stall)) {
       const button = el("button", {type: "button"}, other.name, related);
       button.addEventListener("click", () => openStall(other.button));
     }
@@ -4926,7 +4691,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function baseMarketLocation(route) {
-    return route?.hash.startsWith("#c-") ? route.under || {hash: "", view: route.view} : route;
+    return route?.hash.startsWith("#c-") ? route.under || {hash: "", tool: null} : route;
   }
 
   function focusMarketControl(control, fallback) {
@@ -4935,34 +4700,150 @@ document.addEventListener('DOMContentLoaded', () => {
     (visible ? control : fallback)?.focus({preventScroll: true});
   }
 
-  function renderMarketLocation(route, {animate = true, reveal = false, focus = true} = {}) {
+  function openPinCompany(slotIndex) {
+    const meta = stalls.find(s => s.cabinIndex === activeCabinIndex);
+    const company = meta && meta.items[slotIndex];
+    if (!company) return;
+    const btn = must("stallDetailBody").querySelector('button[data-company="' + company.id + '"]');
+    if (btn) btn.click();
+    else openCompany(company.id);
+  }
+
+  spotPin1.addEventListener("click", () => openPinCompany(0));
+  spotPin2.addEventListener("click", () => openPinCompany(1));
+
+  function updatePinLabels() {
+    const meta = stalls.find(s => s.cabinIndex === activeCabinIndex);
+    if (!meta) return;
+    const pins = [spotPin1, spotPin2];
+    meta.items.forEach((c, idx) => {
+      const pin = pins[idx];
+      if (!pin) return;
+      pin.querySelector(".spot-num").textContent = String(idx + 1);
+      pin.querySelector(".spot-code").textContent = c.id;
+      pin.setAttribute("aria-label", "查看 " + (idx + 1) + " 號公司 " + c.id + " " + c.name);
+    });
+  }
+
+  function placeCentered(node, x, y, hiddenFlag) {
+    if (hiddenFlag) {
+      node.classList.add("is-clipped");
+      return;
+    }
+    node.classList.remove("is-clipped");
+    const w = node.offsetWidth || 92;
+    const h = node.offsetHeight || 38;
+    node.style.transform = "translate(" + Math.round(x - w / 2) + "px," + Math.round(y - h / 2) + "px)";
+  }
+
+  function handleOverlays(frame) {
+    const mobileListBlocking = !desktopExplorer.matches && !listPanel.hidden;
+    const showOverviewBadges = frame.mode === "overview" && !mobileListBlocking;
+    for (const item of frame.cabinLabels || []) {
+      const btn = cabinButtons[item.index];
+      if (btn) placeCentered(btn, item.x, item.y, !item.visible || !showOverviewBadges);
+    }
+    const gEl = must("gardenPlates");
+    const showGardenPlate = showOverviewBadges && Boolean(frame.gardenLabel && frame.gardenLabel.visible);
+    if (frame.gardenLabel) {
+      placeCentered(gEl, frame.gardenLabel.x, frame.gardenLabel.y, !showGardenPlate);
+    }
+
+    const showPins = frame.mode === "cabin" && !stallDetail.hidden && !mobileListBlocking && frame.cabinMarkers;
+    spotLayer.hidden = !showPins;
+    if (showPins && frame.cabinMarkers) {
+      [spotPin1, spotPin2].forEach((pin, idx) => {
+        const m = frame.cabinMarkers[idx];
+        if (!m || !m.visible) {
+          pin.hidden = true;
+        } else {
+          pin.hidden = false;
+          const w = pin.offsetWidth || 86;
+          const h = pin.offsetHeight || 44;
+          pin.style.transform = "translate(" + Math.round(m.x - w / 2) + "px," + Math.round(m.y - h / 2) + "px)";
+        }
+      });
+    }
+  }
+
+  function parseFlowerCount() {
+    const txt = (must("garden-count").textContent || "").replace(/,/g, "");
+    const m = txt.match(/(\d+)\s*次/);
+    return m ? Number.parseInt(m[1], 10) : 0;
+  }
+
+  function syncFlowerCountUI(animate = false) {
+    const n = parseFlowerCount();
+    must("mapOffer").textContent = n > 0 ? "獻花 " + n + " 次" : "獻花";
+    must("mapOffer").setAttribute("aria-label", n > 0 ? "向巴菲特紀念花園獻花，目前已累積 " + n + " 次" : "向巴菲特紀念花園獻花");
+    if (island3d) island3d.setFlowerCount(n, animate);
+  }
+
+  function showFlowerToast(msg) {
+    const text = (msg || "").trim();
+    if (!text) return;
+    flowerToast.textContent = text;
+    flowerToast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      flowerToast.hidden = true;
+    }, 2400);
+  }
+
+  function triggerDirectOffer() {
+    gardenOpen = false;
+    syncListVisibility();
+    must("garden-offer").click();
+    if (island3d) island3d.triggerFlowerSparkle();
+    showFlowerToast(must("garden-notice").textContent || "獻花確認中，請稍候。");
+  }
+
+  function openGardenNote() {
+    if (marketLocation?.hash || must("drawer").open) goMarket("", {focus: false});
+    mobileListOpen = false;
+    gardenOpen = true;
+    syncListVisibility();
+    focusMarketControl(must("garden-read"), must("gardenClose"));
+  }
+
+  function closeGarden() {
+    gardenOpen = false;
+    syncListVisibility();
+    focusMarketControl(must("gardenPlate"), mapViewport);
+  }
+
+  function renderMarketLocation(route, {animate = true, focus = true} = {}) {
     const previous = baseMarketLocation(marketLocation);
     const base = baseMarketLocation(route);
     const stall = stallRoutes.get(base.hash);
     const zone = zoneRoutes.get(base.hash);
     const company = route.hash.startsWith("#c-") ? route.hash.slice(3) : null;
     const drawer = must("drawer");
-    const modalZone = zone && (base.view === "industry" || base.tool);
+    const modalZone = Boolean(zone);
     const drawerWasOpen = drawer.open;
     if (drawerWasOpen && !company && !modalZone) drawer.close();
+
     marketLocation = route;
-    renderMarketView(base.view);
-    state.mode = base.tool || "overview";
+    document.body.classList.add("is-map");
+    state.mode = base.tool || (routeMode ? "chain" : "overview");
     state.selectedZone = zone?.id || null;
     if (base.tool) mapStage.dataset.tool = base.tool;
     else delete mapStage.dataset.tool;
 
-    stalls.forEach((item, index) => {
-      item.button.setAttribute("aria-pressed", String(item === stall));
-      item.button.classList.toggle("is-selected", item === stall);
-      sceneStalls[index].classList.toggle("is-selected", item === stall);
+    cabinButtons.forEach((btn, idx) => {
+      const selected = (stall && stall.button === btn) || (zone && zone.button === btn);
+      btn.setAttribute("aria-pressed", String(Boolean(selected)));
+      btn.classList.toggle("is-selected", Boolean(selected));
+      if (sceneStalls[idx]) sceneStalls[idx].classList.toggle("is-selected", Boolean(selected));
     });
-    if (stall || (zone && !modalZone) || base.view !== "market") gardenOpen = false;
+
+    if (stall || zone) gardenOpen = false;
     for (const entry of [...stalls, ...zones]) {
       const expanded = entry === stall || entry === zone;
       entry.toggle.setAttribute("aria-expanded", String(expanded));
       entry.choices.hidden = !expanded;
     }
+
     if (stall) {
       selectListTab(0);
       if (!company && !(drawerWasOpen && previous?.hash === stall.hash)) mobileListOpen = false;
@@ -4972,26 +4853,32 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (previous?.hash !== stall.hash) renderStallDetail(stall);
     } else if (zone) {
+      selectListTab(1);
       if (!state.visited[zone.id]) {
         state.visited[zone.id] = true;
         saveProgress();
       }
-      if (!modalZone) {
-        selectListTab(1);
-        mobileListOpen = true;
-        if (reveal) desktopListOpen = true;
-      }
     } else {
       mobileListOpen = false;
     }
+
     syncListVisibility();
 
     if (stall && !stallDetail.hidden && !company) {
-      focusMapStall(stall.button, animate);
-      if (focus && (!drawerWasOpen || !drawerTrigger?.getClientRects().length)) must("stallDetailTitle").focus({preventScroll: true});
-    } else if (!stall && previous?.hash && !must("marketView").hidden) {
-      resetMap(animate);
+      activeCabinIndex = stall.cabinIndex;
+      updatePinLabels();
+      if (island3d) island3d.flyToCabin(activeCabinIndex, !animate);
+      if (focus && (!drawerWasOpen || !drawerTrigger?.getClientRects().length)) {
+        must("stallDetailTitle").focus({preventScroll: true});
+      }
+    } else if (zone && !company) {
+      activeCabinIndex = zone.cabinIndex;
+      if (island3d) island3d.flyToZone(zone.id, !animate);
+    } else if (!stall && !zone && !company && previous?.hash) {
+      activeCabinIndex = -1;
+      if (island3d) island3d.resetCamera(!animate);
     }
+
     if (company) {
       if (!drawerWasOpen) drawerTrigger = document.activeElement;
       showCompany(company);
@@ -4999,59 +4886,57 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!drawerWasOpen) drawerTrigger = document.activeElement;
       showZone(zone.id, base.tool);
     } else if (drawerWasOpen && !must("doneOverlay").classList.contains("show")) {
-      const fallback = stall ? (stallDetail.hidden ? stall.toggle : must("stallDetailTitle")) :
-        !listPanel.hidden && zone ? zone.toggle : must(base.view === "industry" ? "industryTab" : "marketTab");
+      const fallback = stall ? (stallDetail.hidden ? stall.toggle : must("stallDetailTitle")) : must("marketTab");
       focusMarketControl(drawerTrigger, fallback);
       drawerTrigger = null;
     }
-    if (reveal && zone && !modalZone) {
-      if (zone.row.hidden) {
-        searchInput.value = "";
-        filterExplorerList();
-      }
-      zone.toggle.scrollIntoView({block: "nearest", behavior: "instant"});
-      zone.toggle.focus({preventScroll: true});
-    }
+
+    updateVisitedCounter();
     updateZoneVisualState();
+    syncRouteModeUI();
   }
 
   function restoreMarketLocation(animate = false) {
     const hash = parseMarketHash(location.hash);
     const saved = history.state?.[routeKey];
-    const route = saved?.hash === hash ? saved : {hash, view: "market", tool: null};
-    renderMarketLocation(route, {animate, reveal: zoneRoutes.has(hash) && !route.tool && route.view === "market"});
+    const route = saved?.hash === hash ? saved : {hash, tool: null};
+    renderMarketLocation(route, {animate});
   }
 
-  function goMarket(hash, {view = "market", tool = null, under = null, reveal = false, focus = true, replace = false} = {}) {
-    const same = marketLocation?.hash === hash && marketLocation?.view === view && marketLocation?.tool === tool;
-    const route = {hash, view, tool, under, back: same ? marketLocation.back : !replace};
+  function goMarket(hash, {tool = null, under = null, focus = true, replace = false} = {}) {
+    const same = marketLocation?.hash === hash && marketLocation?.tool === tool;
+    const route = {hash, tool, under, back: same ? marketLocation.back : !replace};
     if (!same || location.hash !== hash) {
       const url = new URL(location.href);
       url.hash = hash;
       history[replace ? "replaceState" : "pushState"]({...history.state, [routeKey]: route}, "", url);
     }
-    renderMarketLocation(route, {reveal, focus});
+    renderMarketLocation(route, {focus});
   }
 
   function openStall(button) {
     goMarket(stalls.find(stall => stall.button === button).hash);
   }
 
-  function openZone(zoneId, ticker, tool, view = "industry") {
-    const hash = zoneByRouteId.get(zoneId).hash;
-    if (ticker) goMarket("#c-" + ticker, {view, under: {hash, view}});
-    else goMarket(hash, {view, tool: tool === "etf" || tool === "leverage" ? tool : null});
+  function openZone(zoneId, ticker, tool) {
+    const zone = zoneByRouteId.get(zoneId);
+    if (!zone) throw new Error("未知街區：" + zoneId);
+    if (ticker) {
+      goMarket("#c-" + ticker, {under: {hash: zone.hash, tool: null}});
+    } else {
+      goMarket(zone.hash, {tool: tool === "etf" || tool === "leverage" ? tool : null});
+    }
   }
 
   function openCompany(id) {
     const base = baseMarketLocation(marketLocation);
-    goMarket("#c-" + id, {view: base.view, under: base});
+    goMarket("#c-" + id, {under: base});
   }
 
   function closeDrawer() {
     if (!must("drawer").open) return;
     if (marketLocation.back) history.back();
-    else goMarket("", {view: marketLocation.view, replace: true});
+    else goMarket("", {replace: true});
   }
 
   function clearMarketSelection(trigger, keepMobileList = false) {
@@ -5063,32 +4948,105 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showOverview() {
     gardenOpen = false;
+    activeCabinIndex = -1;
     goMarket("", {focus: false});
     syncListVisibility();
-    resetMap(true);
+    if (island3d) island3d.resetCamera(true);
   }
 
-  // 點名牌或聖誕樹只開面板；點地圖或底部的獻花會開面板後直接獻一次花。
-  function openGarden(offer) {
-    if (marketLocation.hash || marketLocation.view !== "market" || must("drawer").open) goMarket("", {focus: false});
-    mobileListOpen = false;
-    gardenOpen = true;
-    syncListVisibility();
-    focusMapGarden(true);
-    if (offer) must("garden-offer").click();
-    else focusMarketControl(must("garden-offer"));
+  function toggleRouteMode() {
+    routeMode = !routeMode;
+    syncRouteModeUI();
+    updateZoneVisualState();
   }
 
-  function closeGarden() {
-    gardenOpen = false;
-    syncListVisibility();
-    resetMap(true);
-    focusMarketControl(must("gardenPlate"), mapViewport);
+  function openMarketTime() {
+    goMarket("", {focus: false});
+    setMobileList(false);
+    must("marketMore").open = false;
+    must("marketTime").hidden = false;
+    must("marketTimeOpen").setAttribute("aria-expanded", "true");
+    must("timeSlider").focus();
   }
 
-  function bindExplorer() {
+  function syncMotionState() {
+    if (!island3d) return;
+    island3d.setReducedMotion(Boolean(state.reducedMotion || systemReducedMotion.matches || document.body.classList.contains("reduced-motion")));
+  }
+
+  function bindExplorerMap() {
+    sync3DHostRect();
+    if (!window.Island3DEngine || typeof window.Island3DEngine.createIsland3D !== "function") {
+      throw new Error("3D 引擎未載入");
+    }
+
+    island3d = window.Island3DEngine.createIsland3D({
+      canvas: canvas3d,
+      fallbackEl,
+      getViewportRect: () => {
+        const box = mapViewport.getBoundingClientRect();
+        return {
+          width: box.width > 0 ? box.width : window.innerWidth,
+          height: box.height > 0 ? box.height : window.innerHeight
+        };
+      },
+      onSelectCabin: (index) => {
+        if (cabinButtons[index]) cabinButtons[index].click();
+      },
+      onOfferFlower: triggerDirectOffer,
+      onUpdateOverlays: handleOverlays
+    });
+
+    must("mapZoomIn").addEventListener("click", () => { if (island3d) island3d.zoomBy(1.32); });
+    must("mapZoomOut").addEventListener("click", () => { if (island3d) island3d.zoomBy(1 / 1.32); });
+
+    mapViewport.addEventListener("keydown", event => {
+      if (event.target !== mapViewport || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (!island3d) return;
+      if (event.key === "+" || event.key === "=") island3d.zoomBy(1.25);
+      else if (event.key === "-") island3d.zoomBy(1 / 1.25);
+      else if (event.key === "Home") must("mapReset").click();
+      else if (event.key === "ArrowLeft") island3d.nudgeOrbit(0.18, 0);
+      else if (event.key === "ArrowRight") island3d.nudgeOrbit(-0.18, 0);
+      else if (event.key === "ArrowUp") island3d.nudgeOrbit(0, -0.12);
+      else if (event.key === "ArrowDown") island3d.nudgeOrbit(0, 0.12);
+      else return;
+      event.preventDefault();
+    });
+
+    document.addEventListener("garden:offer", () => syncFlowerCountUI(true));
+    new MutationObserver(() => syncFlowerCountUI(false)).observe(must("garden-count"), {childList: true, characterData: true, subtree: true});
+    new MutationObserver(() => {
+      const txt = must("garden-notice").textContent;
+      if (txt && !flowerToast.hidden) flowerToast.textContent = txt;
+    }).observe(must("garden-notice"), {childList: true, characterData: true, subtree: true});
+    new MutationObserver(() => syncMotionState()).observe(document.body, {attributes: true, attributeFilter: ["class"]});
+    new MutationObserver(() => {
+      if (island3d) island3d.setTimeOfDay(Number(must("timeSlider").value));
+    }).observe(must("stage"), {attributes: true, attributeFilter: ["data-market-state"]});
+
+    const ro = new ResizeObserver(() => {
+      syncRiskBarMetrics();
+      sync3DHostRect();
+    });
+    ro.observe(mapViewport);
+    ro.observe(must("riskBar"));
+    window.addEventListener("resize", () => {
+      syncRiskBarMetrics();
+      sync3DHostRect();
+    });
+
+    syncRiskBarMetrics();
+    syncMotionState();
+    sync3DVisitedState();
+    syncFlowerCountUI(false);
+    if (island3d) island3d.setTimeOfDay(Number(must("timeSlider").value));
+  }
+
+  function bindMarketEvents() {
     buildExplorerList();
     bindExplorerMap();
+
     searchInput.addEventListener("input", filterExplorerList);
     listTabs.forEach((tab, index) => {
       tab.addEventListener("click", () => selectListTab(index));
@@ -5099,14 +5057,17 @@ document.addEventListener('DOMContentLoaded', () => {
         selectListTab(tabs[event.key], true);
       });
     });
-    for (const stall of stalls) {
-      const name = stall.button.querySelector("span");
-      const label = el("span", {className: "stall-label"}, null);
-      name.before(label);
-      el("span", {className: "stall-number"}, stall.number, label);
-      label.append(name);
-      stall.button.addEventListener("click", () => openStall(stall.button));
+
+    for (const btn of cabinButtons) {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.kind === "life") openStall(btn);
+        else openZone(btn.dataset.zoneId);
+      });
     }
+
+    must("marketTab").addEventListener("click", showOverview);
+    must("industryTab").addEventListener("click", toggleRouteMode);
+    must("mobileIndustry").addEventListener("click", toggleRouteMode);
     must("marketListClose").addEventListener("click", () => {
       if (desktopExplorer.matches) desktopListOpen = false;
       else mobileListOpen = false;
@@ -5119,27 +5080,29 @@ document.addEventListener('DOMContentLoaded', () => {
       searchInput.focus({preventScroll: true});
     });
     desktopExplorer.addEventListener("change", syncListVisibility);
+
     must("stallDetailClose").addEventListener("click", () => clearMarketSelection(stallRoutes.get(marketLocation.hash)?.button));
     must("mapReset").addEventListener("click", showOverview);
     must("mobileOverview").addEventListener("click", showOverview);
     must("mobileList").addEventListener("click", () => {
-      if (must("marketView").hidden) goMarket("", {focus: false});
       if (!mobileListOpen) gardenOpen = false;
       setMobileList(!mobileListOpen);
       if (mobileListOpen) listTabs[activeListTab].focus({preventScroll: true});
     });
-    must("mobileIndustry").addEventListener("click", () => goMarket("", {view: "industry"}));
-    must("gardenPlate").addEventListener("click", () => openGarden(false));
-    must("mapOffer").addEventListener("click", () => openGarden(true));
-    must("mobileFlowers").addEventListener("click", () => openGarden(true));
+
+    must("mapOffer").addEventListener("click", triggerDirectOffer);
+    must("mobileFlowers").addEventListener("click", triggerDirectOffer);
+    must("gardenPlate").addEventListener("click", openGardenNote);
     must("gardenClose").addEventListener("click", closeGarden);
+
     bindSheet(listPanel, () => must("marketListClose").click());
     bindSheet(stallDetail, () => must("stallDetailClose").click());
     bindSheet(gardenPanel, closeGarden);
-    // 獻花後感謝句出現或字型載入完成，內容高度會變，面板跟著調整。
+
     new ResizeObserver(() => {
-      if (!gardenPanel.hidden && fitGardenSheet()) refreshMapCamera(true);
+      if (!gardenPanel.hidden) fitGardenSheet();
     }).observe(must("buffett-garden"));
+
     const more = must("marketMore");
     const moreSummary = more.querySelector("summary");
     must("mobileMore").addEventListener("click", () => {
@@ -5154,10 +5117,46 @@ document.addEventListener('DOMContentLoaded', () => {
       more.open = false;
       document.dispatchEvent(new CustomEvent("tour:open"));
     });
+
+    must("marketTimeOpen").addEventListener("click", openMarketTime);
+    must("marketTimeClose").addEventListener("click", () => {
+      must("marketTime").hidden = true;
+      must("marketTimeOpen").setAttribute("aria-expanded", "false");
+      focusMarketControl(must("marketMore").querySelector("summary"), must("mobileMore"));
+    });
+    for (const button of document.querySelectorAll("[data-market-tool]")) {
+      button.addEventListener("click", () => {
+        const tool = button.dataset.marketTool;
+        must("marketMore").open = false;
+        focusMarketControl(must("marketMore").querySelector("summary"), must("mobileMore"));
+        openZone(tool === "etf" ? "select_etf" : "leverage", null, tool);
+      });
+    }
+
+    const drawer = must("drawer");
+    drawer.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeDrawer();
+    });
+    drawer.querySelector("form").addEventListener("submit", event => {
+      event.preventDefault();
+      closeDrawer();
+    });
+    drawer.addEventListener("click", event => {
+      if (event.target !== drawer) return;
+      const bounds = drawer.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) closeDrawer();
+    });
+    mobileCard.addEventListener("change", () => {
+      drawer.querySelectorAll(".eli5-column").forEach((column, index) => {
+        column.open = !mobileCard.matches || index === 0;
+      });
+    });
+
     const riskDialog = must("riskDialog");
     const disclaimer = must("disclaimer");
     const footer = disclaimer.parentElement;
-    // 完整風險說明沿用頁尾原文，開啟時搬進對話框，關閉後放回頁尾。
     must("riskOpen").addEventListener("click", () => {
       riskDialog.prepend(disclaimer);
       riskDialog.showModal();
@@ -5166,6 +5165,7 @@ document.addEventListener('DOMContentLoaded', () => {
       footer.append(disclaimer);
       must("riskOpen").focus({preventScroll: true});
     });
+
     document.addEventListener("keydown", event => {
       if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
       if (event.target === searchInput && searchInput.value) {
@@ -5178,11 +5178,12 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (more.open) {
         more.open = false;
         focusMarketControl(moreSummary, must("mobileMore"));
-      } else if (mobileListOpen && !desktopExplorer.matches && !listPanel.hidden && !must("marketView").hidden) {
+      } else if (mobileListOpen && !desktopExplorer.matches && !listPanel.hidden) {
         must("marketListClose").click();
       } else if (!gardenPanel.hidden) closeGarden();
       else if (!stallDetail.hidden) must("stallDetailClose").click();
     });
+
     window.addEventListener("popstate", () => restoreMarketLocation());
     window.addEventListener("hashchange", () => {
       if (parseMarketHash(location.hash) !== marketLocation.hash) restoreMarketLocation();
@@ -5315,11 +5316,11 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 <script>
 (() => {
-  const storageKey = 'us-stock-island:tour:v2';
+  const storageKey = 'us-stock-island:tour:v3';
   const steps = [
-    {title:'向巴菲特獻一朵花', body:'點中央聖誕樹下的「獻花」，花會留在樹下的花園。', target:'#mapOffer'},
-    {title:'逛 8 個攤位', body:'左邊 4 攤是生活，右邊 4 攤是科技。點攤位看兩家公司在做什麼，這些是產業介紹，不是推薦標的。逛過的攤位會亮燈。', target:'.life-stalls'},
-    {title:'放大看，或用清單找', body:'雙指縮放、拖曳移動。想直接找公司，點下方的「清單」。', target:'#mobileList'}
+    {title:'點樹下獻一朵花', body:'直接點聖誕樹或樹下的「獻花」，次數會立刻累計，花也會留在樹下的花園。', target:'#mapOffer'},
+    {title:'逛 11 棟聖誕木屋', body:'左邊 4 棟是生活消費，北側與右邊 7 棟是科技產業。這些是產業介紹，不是推薦標的，點木屋或打開「產業路線」即可看上下游關聯。', target:'.life-stalls'},
+    {title:'放大看，或用清單找', body:'拖曳旋轉、雙指或滾輪縮放。想直接搜尋公司或 ETF，點下方的「清單」。', target:'#mobileList'}
   ];
   const tour = document.getElementById('islandTour');
   const ring = document.getElementById('islandTourRing');
