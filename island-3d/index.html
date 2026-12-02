@@ -2859,7 +2859,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </section>
     <p class="market-progress" role="status">
       <span id="stallCounter">已逛 0 / 11 棟木屋</span>
-      <span id="crowdCounter">街上 6 人 · 互動 0 次</span>
+      <span id="crowdCounter">街上 14 人 · 互動 0 次</span>
       <span id="visitedCounter">已探索 0 / 7 個產業街區</span>
     </p>
     <p id="progressNotice" role="status" hidden>暫時無法儲存探索進度。</p>
@@ -3990,7 +3990,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const mobileCard = matchMedia("(max-width: 767px)");
   const desktopExplorer = matchMedia("(min-width: 960px)");
-  const systemReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const progressKey = "us-stock-island:market-progress";
   const visitedStalls = new Set();
 
@@ -4788,7 +4787,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function syncMotionState() {
     if (!island3d) return;
-    island3d.setReducedMotion(Boolean(state.reducedMotion || systemReducedMotion.matches || document.body.classList.contains("reduced-motion")));
+    island3d.setReducedMotion(Boolean(state.reducedMotion || document.body.classList.contains("reduced-motion")));
   }
 
   function bindExplorerMap() {
@@ -5062,11 +5061,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   try {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      state.reducedMotion = true;
-      must("toggleMotion").setAttribute("aria-pressed", "true");
-      document.body.classList.add("reduced-motion");
-    }
+    /* 3D 市集行人維持預設啟動，僅由「更多 → 減少動態」手動切換 */
     renderGlowAndRings();
     renderChainRail();
     restoreProgress();
