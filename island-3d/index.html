@@ -2861,7 +2861,7 @@ p.risk-line,
 </style>
 <script src="./island3d.js"></script>
 </head>
-<body data-flowers="device" data-counter-endpoint="">
+<body data-flowers="device" data-counter-endpoint="https://sinopac-us-stock-island-counters.ejijp6cl4.workers.dev">
 <header class="topbar">
   <div class="brand">
     <span class="preview-badge">內部試看樣式，非正式對客內容</span>
@@ -5011,7 +5011,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function recordUnifiedClick({ clicksDelta = 1, flowersDelta = 0, animateFlower = false } = {}) {
     if (!counterAdapter && window.Island3DEngine?.createCounterAdapter) {
       counterAdapter = window.Island3DEngine.createCounterAdapter({
-        endpointBaseUrl: document.body.dataset.counterEndpoint || window.__ISLAND_COUNTER_ENDPOINT__ || "",
+        endpointBaseUrl: window.__ISLAND_COUNTER_ENDPOINT__ !== undefined ? window.__ISLAND_COUNTER_ENDPOINT__ : (document.body.dataset.counterEndpoint || ""),
         onSync: (snap) => applyCounterSnapshot(snap, false),
         onDiagnostic: (err) => { lastCounterError = err; },
       });
@@ -5284,7 +5284,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     counterAdapter = window.Island3DEngine.createCounterAdapter({
-      endpointBaseUrl: document.body.dataset.counterEndpoint || window.__ISLAND_COUNTER_ENDPOINT__ || "",
+      endpointBaseUrl: window.__ISLAND_COUNTER_ENDPOINT__ !== undefined ? window.__ISLAND_COUNTER_ENDPOINT__ : (document.body.dataset.counterEndpoint || ""),
       onSync: (snap) => applyCounterSnapshot(snap, false),
       onDiagnostic: (err) => { lastCounterError = err; },
     });
