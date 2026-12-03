@@ -2195,6 +2195,7 @@ body.reduced-motion #flowerBed .garden-flower > .garden-flower-body { animation:
   position: absolute;
   left: 0;
   top: 0;
+  will-change: transform;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
@@ -2311,35 +2312,37 @@ body.is-route-mode .life-stalls button.cabin-badge.is-zone-cabin {
 
 /* 樹前花園一鍵獻花按鈕與「紀念說明」次按鈕 */
 .garden-plates {
+  will-change: transform;
   flex-direction: row !important;
   align-items: center;
   gap: 6px !important;
 }
 
 #mapOffer {
-  min-width: 56px;
+  min-width: 58px;
   min-height: 44px !important;
-  padding: 6px 13px !important;
+  padding: 6px 14px !important;
   border-radius: 999px !important;
   background: var(--red) !important;
   border: 2px solid var(--gold) !important;
   color: var(--white) !important;
-  font-size: 13px !important;
+  font-size: 13.5px !important;
   font-weight: 700 !important;
-  box-shadow: 0 4px 14px rgba(8, 13, 24, 0.58);
+  box-shadow: 0 5px 16px rgba(8, 13, 24, 0.62);
 }
 
 #gardenPlate {
   min-width: 44px;
   min-height: 44px !important;
   height: auto !important;
-  padding: 6px 10px !important;
+  padding: 6px 12px !important;
   border-radius: 999px !important;
-  background: rgba(23, 36, 57, 0.9);
-  border: 1.5px solid rgba(218, 163, 96, 0.72);
-  color: var(--ice);
-  font-size: 12.5px !important;
-  box-shadow: 0 4px 12px rgba(8, 13, 24, 0.5);
+  background: rgba(23, 36, 57, 0.94);
+  border: 1.5px solid var(--gold);
+  color: #FFF5DE;
+  font-size: 13px !important;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(8, 13, 24, 0.56);
 }
 
 #gardenPlate::before {
@@ -2454,6 +2457,7 @@ body.is-route-mode .flower-toast {
   position: absolute;
   left: 0;
   top: 0;
+  will-change: transform;
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
@@ -2802,12 +2806,592 @@ p.risk-line,
     overflow: hidden;
   }
 
-  .stall-detail {
+  .stall-detail,
+  .garden-panel {
     width: min(390px, 46%);
   }
 
   .stall-detail.is-tool-wide {
     width: min(490px, 56%);
+  }
+}
+
+/* 巴菲特紀念花園面板：永豐金深藍頂欄 ＋ 金邊累計獻花卡 ＋ 雙動作主鍵 ＋ 乾淨合規說明 */
+.garden-panel {
+  background: var(--ice) !important;
+  border: 1px solid rgba(218, 163, 96, 0.75) !important;
+}
+
+.garden-panel-head {
+  background: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  border-radius: 13px 13px 0 0;
+  padding: 4px 10px 4px 14px !important;
+  min-height: 44px;
+}
+
+.garden-panel .sheet-handle::before {
+  background: var(--bluegrey);
+}
+
+#gardenClose {
+  min-width: 60px;
+  min-height: 44px !important;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(218, 163, 96, 0.8);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#gardenClose:hover,
+#gardenClose:focus-visible {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+#gardenPanel .garden-panel-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px 12px !important;
+  background: transparent !important;
+}
+
+#buffett-garden .garden-plaque-card {
+  display: grid;
+  gap: 8px;
+}
+
+#buffett-garden .garden-hero-banner {
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #172439 0%, #24395c 100%);
+  border: 1.5px solid var(--gold);
+  color: var(--white);
+}
+
+#buffett-garden .garden-kicker {
+  margin: 0 0 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+#buffett-garden h2 {
+  grid-row: auto;
+  grid-column: auto;
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.25;
+  color: var(--white);
+}
+
+#buffett-garden .garden-subtitle {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ice);
+}
+
+#buffett-garden .garden-counter-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid #c5d2e2;
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 2px 8px rgba(23, 36, 57, 0.06);
+}
+
+#buffett-garden .garden-flower-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--navy);
+  flex: none;
+}
+
+#buffett-garden .garden-counter-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+#buffett-garden .garden-counter-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--steel);
+}
+
+#buffett-garden #garden-count.memorial-total {
+  grid-row: auto;
+  grid-column: auto;
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--navy);
+  transition: transform 0.28s ease, color 0.28s ease;
+  transform-origin: left center;
+}
+
+#buffett-garden #garden-count.is-bloomed {
+  transform: scale(1.06);
+  color: var(--red);
+}
+
+#buffett-garden .garden-actions-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 8px;
+}
+
+#buffett-garden #garden-offer.garden-btn-primary,
+#buffett-garden #garden-read.garden-btn-secondary {
+  grid-row: auto;
+  grid-column: auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+#buffett-garden #garden-offer.garden-btn-primary {
+  background: var(--red);
+  border: 2px solid var(--gold);
+  color: var(--white);
+  box-shadow: 0 3px 10px rgba(196, 56, 38, 0.28);
+}
+
+#buffett-garden #garden-offer.garden-btn-primary:hover,
+#buffett-garden #garden-offer.garden-btn-primary:focus-visible {
+  background: #ad2f20;
+}
+
+#buffett-garden #garden-read.garden-btn-secondary {
+  background: var(--white);
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+}
+
+#buffett-garden #garden-read.garden-btn-secondary:hover,
+#buffett-garden #garden-read.garden-btn-secondary:focus-visible {
+  background: #fffdf6;
+  border-color: var(--gold);
+}
+
+#buffett-garden .memorial-notice {
+  grid-row: auto;
+  grid-column: auto;
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #fff8e7;
+  border: 1px solid var(--gold);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#buffett-garden .memorial-notice:empty {
+  display: none;
+}
+
+#buffett-garden .garden-compliance-box {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #c5d2e2;
+  display: grid;
+  gap: 4px;
+}
+
+#buffett-garden .memorial-context {
+  grid-row: auto;
+  grid-column: auto;
+  margin: 0 !important;
+  color: var(--steel);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* 巴菲特 96 年傳奇小傳對話框：深藍金字頭圖 ＋ 四里程碑卡 ＋ 垂直金軸時間線 */
+#garden-biography {
+  width: min(640px, calc(100% - 20px));
+  max-height: min(88dvh, 800px);
+  margin: auto;
+  padding: 0;
+  color: var(--navy);
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  background: var(--ice);
+  box-shadow: 0 24px 80px rgba(10, 17, 30, 0.62);
+  overscroll-behavior: contain;
+}
+
+#garden-biography::backdrop {
+  background: rgba(14, 22, 38, 0.78);
+}
+
+#garden-biography .bio-hero {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 18px 20px 16px;
+  background: linear-gradient(135deg, #172439 0%, #24385a 100%);
+  border-bottom: 2px solid var(--gold);
+  color: var(--white);
+}
+
+#garden-biography .bio-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#garden-biography .bio-hero-top form {
+  margin: 0;
+}
+
+#garden-biography .bio-hero-top button {
+  flex: none;
+  white-space: nowrap;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--gold);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#garden-biography .bio-hero-top button:hover,
+#garden-biography .bio-hero-top button:focus-visible {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+#garden-biography .garden-years {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+#garden-biography h2 {
+  margin: 6px 0 0;
+  font-size: clamp(22px, 4.2vw, 29px);
+  line-height: 1.25;
+  color: var(--white);
+}
+
+#garden-biography .garden-dates {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ice);
+}
+
+#garden-biography .garden-story {
+  padding: 16px 18px 22px;
+  display: grid;
+  gap: 14px;
+}
+
+#garden-biography .bio-milestones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#garden-biography .bio-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 62px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid #c5d2e2;
+  border-top: 3px solid var(--gold);
+  text-align: left;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+#garden-biography .bio-stat strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+#garden-biography .bio-stat span {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--steel);
+}
+
+#garden-biography .bio-stat:hover,
+#garden-biography .bio-stat:focus-visible {
+  border-color: var(--gold);
+  background: #fffdf6;
+}
+
+#garden-biography .bio-timeline {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-left: 16px;
+}
+
+#garden-biography .bio-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: rgba(218, 163, 96, 0.65);
+}
+
+#garden-biography .bio-chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid #c5d2e2;
+  box-shadow: 0 2px 8px rgba(23, 36, 57, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#garden-biography .bio-chapter::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 22px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--navy);
+}
+
+#garden-biography .bio-chapter.is-focused {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(218, 163, 96, 0.45), 0 6px 18px rgba(23, 36, 57, 0.12);
+}
+
+#garden-biography .bio-chapter-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--navy);
+  border: 1px solid rgba(218, 163, 96, 0.72);
+  flex: none;
+}
+
+#garden-biography .bio-chapter-content {
+  min-width: 0;
+}
+
+#garden-biography .bio-chapter-era {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f5ebd4;
+  color: #6b4914;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+#garden-biography .bio-chapter h3 {
+  margin: 5px 0 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+#garden-biography .bio-chapter p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--steel);
+}
+
+#garden-biography .bio-chapter p.bio-takeaway {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f4f7fc;
+  border-left: 3px solid var(--gold);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--navy);
+}
+
+#garden-biography .bio-cta-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--navy);
+  border: 1.5px solid var(--gold);
+  color: var(--white);
+}
+
+#garden-biography .bio-cta-copy {
+  display: grid;
+  gap: 3px;
+}
+
+#garden-biography .bio-cta-copy strong {
+  font-size: 15.5px;
+  color: var(--white);
+}
+
+#garden-biography .bio-flower-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+#garden-biography .bio-offer-btn {
+  min-height: 46px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  background: var(--red);
+  border: 2px solid var(--gold);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#garden-biography .bio-offer-btn:hover,
+#garden-biography .bio-offer-btn:focus-visible {
+  background: #ad2f20;
+}
+
+#garden-biography .bio-offer-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFE49E;
+}
+
+#garden-biography .bio-offer-status:empty {
+  display: none;
+}
+
+#garden-biography .bio-sources-box {
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--white);
+  border: 1px solid #c5d2e2;
+  display: grid;
+  gap: 8px;
+}
+
+#garden-biography .garden-sources {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--steel);
+}
+
+#garden-biography .bio-source-links-label {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+#garden-biography .bio-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+#garden-biography .bio-source-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f4f7fc;
+  border: 1px solid var(--bluegrey);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#garden-biography .bio-source-links a:hover,
+#garden-biography .bio-source-links a:focus-visible {
+  border-color: var(--gold);
+  background: #fff8e7;
+}
+
+@media (max-width: 599px) {
+  #garden-biography .bio-hero {
+    padding: 14px 16px 12px;
+  }
+
+  #garden-biography .garden-story {
+    padding: 14px 14px 18px;
+  }
+
+  #garden-biography .bio-milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #garden-biography .bio-chapter {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+    padding: 11px 12px;
+  }
+
+  #garden-biography .bio-chapter-badge {
+    width: 36px;
+    height: 36px;
+  }
+
+  #garden-biography .bio-cta-card {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2834,7 +3418,7 @@ p.risk-line,
   }
 
   body.is-garden-open .flower-toast {
-    bottom: calc(var(--nav-h) + 46dvh + 10px);
+    bottom: calc(var(--nav-h) + 52dvh + 10px);
   }
 
   .stall-detail[data-sheet="half"] {
@@ -2850,12 +3434,13 @@ p.risk-line,
   }
 
   .garden-panel[data-sheet="half"] {
-    height: min(43dvh, var(--sheet-fit, 43dvh));
+    height: min(52dvh, var(--sheet-fit, 50dvh));
+    max-height: 52dvh;
   }
 
-  .garden-panel-body p.memorial-context {
-    font-size: 15px !important;
-    line-height: 1.45 !important;
+  #buffett-garden .memorial-context {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
   }
 }
 </style>
@@ -3059,14 +3644,28 @@ p.risk-line,
         </div>
         <div class="explorer-scroll garden-panel-body">
 <section id="buffett-garden" aria-labelledby="garden-heading">
-  <div class="memorial-plaque">
-    <h2 id="garden-heading">巴菲特紀念花園</h2>
-    <p class="memorial-context">攤位公司是本專案為介紹產業選用的生活與科技案例，與巴菲特或波克夏的持股無關，也不構成本公司對任何個股的推薦。</p>
-    <p class="memorial-context">本花園為永豐金證券製作的紀念互動，未獲波克夏或巴菲特家族授權或背書。</p>
-    <p id="garden-count" class="memorial-total" role="status">讀取獻花次數中</p>
-    <button id="garden-offer" type="button" aria-describedby="garden-count">獻花</button>
+  <div class="garden-plaque-card">
+    <div class="garden-hero-banner">
+      <p class="garden-kicker">WARREN BUFFETT · 1930 至 2026</p>
+      <h2 id="garden-heading">巴菲特紀念花園</h2>
+      <p class="garden-subtitle">在中央聖誕樹下點一朵花，向 96 年的投資智慧致意。</p>
+    </div>
+    <div class="garden-counter-card">
+      <span class="garden-flower-emblem" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32" focusable="false"><circle cx="18" cy="9" r="5.2" fill="#FFF5DE" stroke="#DAA360" stroke-width="1.3"/><circle cx="26.5" cy="15.2" r="5.2" fill="#E4E9F4" stroke="#DAA360" stroke-width="1.3"/><circle cx="23.2" cy="25.2" r="5.2" fill="#FFF5DE" stroke="#DAA360" stroke-width="1.3"/><circle cx="12.8" cy="25.2" r="5.2" fill="#E4E9F4" stroke="#DAA360" stroke-width="1.3"/><circle cx="9.5" cy="15.2" r="5.2" fill="#FFF5DE" stroke="#DAA360" stroke-width="1.3"/><circle cx="18" cy="18" r="4.6" fill="#DAA360" stroke="#172439" stroke-width="1.2"/></svg></span>
+      <div class="garden-counter-meta">
+        <span class="garden-counter-label">全站跨裝置共賞</span>
+        <p id="garden-count" class="memorial-total" role="status">讀取獻花次數中</p>
+      </div>
+    </div>
+    <div class="garden-actions-grid">
+      <button id="garden-offer" class="garden-btn-primary" type="button" aria-describedby="garden-count">獻上一朵花</button>
+      <button id="garden-read" class="garden-btn-secondary" type="button" aria-haspopup="dialog" aria-controls="garden-biography">看 96 年傳奇小傳</button>
+    </div>
     <p id="garden-notice" class="memorial-notice" role="status"></p>
-    <button id="garden-read" type="button" aria-haspopup="dialog" aria-controls="garden-biography">讀巴菲特小傳</button>
+    <div class="garden-compliance-box">
+      <p class="memorial-context">攤位公司是本專案為介紹產業選用的生活與科技案例，與巴菲特或波克夏的持股無關，也不構成本公司對任何個股的推薦。</p>
+      <p class="memorial-context">本花園為永豐金證券製作的紀念互動，未獲波克夏或巴菲特家族授權或背書。</p>
+    </div>
   </div>
 </section>
 <script>
@@ -3085,7 +3684,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 </script>
-
         </div>
       </section>
       <div id="flowerToast" class="flower-toast" role="status" hidden></div>
@@ -3271,38 +3869,79 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
   <p class="everyday-note">品牌與企業案例僅為說明，非投資建議。文中品牌、商標與角色名稱的相關權利歸各權利人所有。案例由本專案編寫，列舉品牌不表示相關公司或台北捷運參與合作、推薦或背書。</p>
 </template>
-<style>
-  #garden-biography { width:min(590px,calc(100% - 28px)); max-height:min(84dvh,760px); margin:auto; padding:0; color:var(--navy); border:1px solid var(--gold); border-radius:15px; background:var(--white); box-shadow:0 20px 75px rgba(23,36,57,.5); overscroll-behavior:contain; }
-  #garden-biography::backdrop { background:rgba(23,36,57,.72); }
-  #garden-biography .memorial-heading { padding:22px 24px 16px; border-bottom:1px solid var(--bluegrey); }
-  #garden-biography .memorial-heading form { float:right; margin:0; }
-  #garden-biography .memorial-heading button { min-height:44px; padding:5px 11px; color:var(--navy); border:1px solid var(--bluegrey); background:var(--white); border-radius:5px; cursor:pointer; }
-  #garden-biography .garden-years { margin:0 0 4px; color:var(--steel); font-size:var(--note-size); font-weight:500; }
-  #garden-biography h2 { margin:0; color:var(--navy); font-size:clamp(24px,4vw,31px); }
-  #garden-biography .garden-dates, #garden-biography .garden-story p { margin:8px 0 0; color:var(--steel); font-size:16px; line-height:1.7; }
-  #garden-biography .garden-story { padding:20px 24px 24px; }
-  #garden-biography .garden-story h3 { margin:0; color:#172439; font-size:18px; }
-  #garden-biography article + article { border-top:1px solid var(--bluegrey); margin-top:14px; padding-top:14px; }
-  #garden-biography .garden-story .garden-sources { margin-top:18px; font-size:14px; }
-  #garden-biography a { color:#3f5372; text-decoration:underline; }
-  #garden-biography :focus-visible { outline:3px solid #3f5372; outline-offset:2px; }
-</style>
 <dialog id="garden-biography" aria-labelledby="garden-title">
-  <header class="memorial-heading">
-    <form method="dialog"><button type="submit" autofocus>回到花園</button></form>
-    <p class="garden-years">Warren Buffett　1930 至 2026</p>
-    <h2 id="garden-title">巴菲特小傳</h2>
+  <header class="memorial-heading bio-hero">
+    <div class="bio-hero-top">
+      <p class="garden-years">WARREN BUFFETT · 1930 至 2026</p>
+      <form method="dialog"><button type="submit" autofocus>回到花園</button></form>
+    </div>
+    <h2 id="garden-title">巴菲特 96 年傳奇小傳</h2>
     <p class="garden-dates">巴菲特於美國時間 2026 年 12 月 1 日辭世，享壽 96 歲。</p>
   </header>
   <div class="garden-story">
-      <article><h3>騎著單車送報的少年</h3><p>巴菲特出生於美國奧馬哈，少年時靠送報賺錢。14 歲第一次報稅，他連送報用的腳踏車費用也記了進去。</p></article>
-      <article><h3>從紡織廠到鐵路與保險</h3><p>1965 年，他接手經營困難的紡織公司波克夏海瑟威。後來，波克夏的生意從替人保險，到用貨運列車送貨，都和生活有關。</p></article>
-      <article><h3>一張支票以外的心意</h3><p>2010 年，巴菲特承諾把超過 99% 的財富用於公益。他在信裡舉例，一個遇到困難的孩子，如果有人願意陪伴、引導他，這份幫助會比一張支票更珍貴。</p></article>
-      <article><h3>先弄懂一門生意</h3><p>巴菲特在 1996 年的股東信裡談到「能力圈」。在他看來，一個人不必懂很多家公司，但要清楚自己看得懂哪些生意，能力的邊界在哪裡。</p></article><p class="garden-sources">本區為永豐金證券製作的追思內容，與波克夏海瑟威公司及巴菲特家族無關，不代表其推薦或背書。</p>
-      <p class="garden-sources">生平資料取自<a href="https://www.berkshirehathaway.com/news/dec0126.pdf" target="_blank" rel="noopener noreferrer">波克夏公告與追思文</a>、<a href="https://www.givingpledge.org/pledger/warren-buffett/" target="_blank" rel="noopener noreferrer">巴菲特的公益承諾信</a>與<a href="https://www.berkshirehathaway.com/letters/1996.html" target="_blank" rel="noopener noreferrer">1996 年股東信</a>。</p>
+    <div class="bio-milestones" role="group" aria-label="四個重要年份與關鍵概念">
+      <button type="button" class="bio-stat" data-bio-target="bio-ch-1"><strong>14 歲</strong><span>首次報稅記單車費</span></button>
+      <button type="button" class="bio-stat" data-bio-target="bio-ch-2"><strong>1965 年</strong><span>接手波克夏海瑟威</span></button>
+      <button type="button" class="bio-stat" data-bio-target="bio-ch-3"><strong>1996 年</strong><span>股東信談能力圈</span></button>
+      <button type="button" class="bio-stat" data-bio-target="bio-ch-4"><strong>超過 99%</strong><span>承諾財富投入公益</span></button>
     </div>
-</dialog>
-<div class="done-overlay" id="doneOverlay" role="dialog" aria-modal="true" aria-labelledby="doneTitle" aria-hidden="true">
+    <div class="bio-timeline">
+      <article class="bio-chapter" id="bio-ch-1" tabindex="-1">
+        <div class="bio-chapter-badge" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="11.5" cy="27" r="6" fill="none" stroke="#DAA360" stroke-width="2.2"/><circle cx="28.5" cy="27" r="6" fill="none" stroke="#DAA360" stroke-width="2.2"/><path d="M11.5 27L17.5 16H24L28.5 27M17.5 16L14 12.5M21 16L18 27" fill="none" stroke="#FFF5DE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="bio-chapter-content">
+          <span class="bio-chapter-era">14 歲 · 奧馬哈少年</span>
+          <h3>騎著單車送報的少年</h3>
+          <p>巴菲特出生於美國奧馬哈，少年時靠送報賺錢。14 歲第一次報稅，他連送報用的腳踏車費用也記了進去。</p>
+          <p class="bio-takeaway">重點：從日常收支與記帳開始認識生意。</p>
+        </div>
+      </article>
+      <article class="bio-chapter" id="bio-ch-2" tabindex="-1">
+        <div class="bio-chapter-badge" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" focusable="false"><rect x="7" y="13" width="26" height="14" rx="3" fill="none" stroke="#DAA360" stroke-width="2.2"/><path d="M7 22H33M14 13V22M26 13V22M10 31L14 27M30 31L26 27M8 31H32" fill="none" stroke="#FFF5DE" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="bio-chapter-content">
+          <span class="bio-chapter-era">1965 · 實業轉型</span>
+          <h3>從紡織廠到鐵路與保險</h3>
+          <p>1965 年，他接手經營困難的紡織公司波克夏海瑟威。後來，波克夏的生意從替人保險，到用貨運列車送貨，都和生活有關。</p>
+          <p class="bio-takeaway">重點：企業長久運作往往貼近真實生活需求。</p>
+        </div>
+      </article>
+      <article class="bio-chapter" id="bio-ch-3" tabindex="-1">
+        <div class="bio-chapter-badge" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14" fill="none" stroke="#ABBCCF" stroke-width="1.8" stroke-dasharray="3.5 3"/><circle cx="20" cy="20" r="9.2" fill="none" stroke="#DAA360" stroke-width="2.4"/><circle cx="20" cy="20" r="4" fill="#C43826" stroke="#FFF5DE" stroke-width="1.5"/></svg></div>
+        <div class="bio-chapter-content">
+          <span class="bio-chapter-era">1996 · 投資哲學</span>
+          <h3>先弄懂一門生意</h3>
+          <p>巴菲特在 1996 年的股東信裡談到「能力圈」。在他看來，一個人不必懂很多家公司，但要清楚自己看得懂哪些生意，能力的邊界在哪裡。</p>
+          <p class="bio-takeaway">重點：劃出能力圈，比追逐不熟悉的標的更重要。</p>
+        </div>
+      </article>
+      <article class="bio-chapter" id="bio-ch-4" tabindex="-1">
+        <div class="bio-chapter-badge" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" focusable="false"><rect x="6" y="11" width="28" height="19" rx="3" fill="none" stroke="#DAA360" stroke-width="2.2"/><path d="M7 13L20 22.5L33 13" fill="none" stroke="#FFF5DE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="11" r="4" fill="#C43826" stroke="#DAA360" stroke-width="1.4"/></svg></div>
+        <div class="bio-chapter-content">
+          <span class="bio-chapter-era">2010 · 公益承諾</span>
+          <h3>一張支票以外的心意</h3>
+          <p>2010 年，巴菲特承諾把超過 99% 的財富用於公益。他在信裡舉例，一個遇到困難的孩子，如果有人願意陪伴、引導他，這份幫助會比一張支票更珍貴。</p>
+          <p class="bio-takeaway">重點：把資源留給社會，也重視人的陪伴與引導。</p>
+        </div>
+      </article>
+    </div>
+    <div class="bio-cta-card">
+      <div class="bio-cta-copy">
+        <strong>讀完故事，也替花園留下一朵花</strong>
+        <span id="bioFlowerCount" class="bio-flower-count">目前全站累計 0 次獻花</span>
+      </div>
+      <button type="button" id="bioOfferBtn" class="bio-offer-btn">向花園獻一朵花</button>
+      <p id="bioOfferStatus" class="bio-offer-status" role="status"></p>
+    </div>
+    <div class="bio-sources-box">
+      <p class="garden-sources">本區為永豐金證券製作的追思內容，與波克夏海瑟威公司及巴菲特家族無關，不代表其推薦或背書。</p>
+      <p class="garden-sources bio-source-links-label">公開官方資料來源（另開視窗）</p>
+      <nav class="bio-source-links" aria-label="巴菲特生平公開官方來源">
+        <a href="https://www.berkshirehathaway.com/news/dec0126.pdf" target="_blank" rel="noopener noreferrer">波克夏公告與追思文</a>
+        <a href="https://www.givingpledge.org/pledger/warren-buffett/" target="_blank" rel="noopener noreferrer">巴菲特的公益承諾信</a>
+        <a href="https://www.berkshirehathaway.com/letters/1996.html" target="_blank" rel="noopener noreferrer">1996 年股東信</a>
+      </nav>
+    </div>
+  </div>
+</dialog><div class="done-overlay" id="doneOverlay" role="dialog" aria-modal="true" aria-labelledby="doneTitle" aria-hidden="true">
   <div class="done-card">
     <span class="done-ribbon">探索完成</span>
     <h2 id="doneTitle">七個街區都逛完了</h2>
@@ -4384,6 +5023,31 @@ document.addEventListener('DOMContentLoaded', () => {
   let gardenOpen = false;
   let toastTimer = 0;
   let crowdBumpTimer = 0;
+  let gardenBloomTimer = 0;
+  const badgeMetricCache = new WeakMap();
+  const badgeTransformCache = new WeakMap();
+
+  function clearBadgeMetrics() {
+    badgeMetricCache.delete(must("gardenPlates"));
+    cabinButtons.forEach((btn) => badgeMetricCache.delete(btn));
+    badgeMetricCache.delete(spotPin1);
+    badgeMetricCache.delete(spotPin2);
+  }
+
+  function getCachedNodeBox(node, fallbackW, fallbackH) {
+    let box = badgeMetricCache.get(node);
+    if (!box) {
+      const w = node.offsetWidth;
+      const h = node.offsetHeight;
+      if (w > 0 && h > 0) {
+        box = { w, h };
+        badgeMetricCache.set(node, box);
+      } else {
+        return { w: fallbackW, h: fallbackH };
+      }
+    }
+    return box;
+  }
 
   function normalizeSearch(text) {
     return text.normalize("NFKC").toLowerCase().trim();
@@ -4682,6 +5346,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!gardenPanel.hidden) fitGardenSheet();
     syncGardenCompliance();
     sync3DHostRect();
+    if (island3d) island3d.invalidateOverlays();
   }
 
   function setSheetSize(panel, size) {
@@ -4934,18 +5599,29 @@ document.addEventListener('DOMContentLoaded', () => {
       pin.querySelector(".spot-num").textContent = String(idx + 1);
       pin.querySelector(".spot-code").textContent = c.id;
       pin.setAttribute("aria-label", "查看 " + (idx + 1) + " 號公司 " + c.id + " " + c.name);
+      badgeMetricCache.delete(pin);
+      badgeTransformCache.delete(pin);
     });
   }
 
   function placeCentered(node, x, y, hiddenFlag) {
+    const prev = badgeTransformCache.get(node);
     if (hiddenFlag) {
-      node.classList.add("is-clipped");
+      if (!prev || !prev.clipped) {
+        node.classList.add("is-clipped");
+        badgeTransformCache.set(node, { clipped: true, tx: prev ? prev.tx : -9999, ty: prev ? prev.ty : -9999 });
+      }
       return;
     }
-    node.classList.remove("is-clipped");
-    const w = node.offsetWidth || 92;
-    const h = node.offsetHeight || 38;
-    node.style.transform = "translate(" + Math.round(x - w / 2) + "px," + Math.round(y - h / 2) + "px)";
+    const wasClipped = !prev || prev.clipped;
+    if (wasClipped) node.classList.remove("is-clipped");
+    const box = getCachedNodeBox(node, 92, 38);
+    const tx = Math.round(x - box.w / 2);
+    const ty = Math.round(y - box.h / 2);
+    if (!prev || wasClipped || Math.abs(tx - prev.tx) >= 1 || Math.abs(ty - prev.ty) >= 1) {
+      node.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
+      badgeTransformCache.set(node, { clipped: false, tx, ty });
+    }
   }
 
   function handleOverlays(frame) {
@@ -4967,12 +5643,21 @@ document.addEventListener('DOMContentLoaded', () => {
       [spotPin1, spotPin2].forEach((pin, idx) => {
         const m = frame.cabinMarkers[idx];
         if (!m || !m.visible) {
-          pin.hidden = true;
+          if (!pin.hidden) {
+            pin.hidden = true;
+            badgeTransformCache.delete(pin);
+          }
         } else {
-          pin.hidden = false;
-          const w = pin.offsetWidth || 86;
-          const h = pin.offsetHeight || 44;
-          pin.style.transform = "translate(" + Math.round(m.x - w / 2) + "px," + Math.round(m.y - h / 2) + "px)";
+          const wasHidden = pin.hidden;
+          if (wasHidden) pin.hidden = false;
+          const box = getCachedNodeBox(pin, 86, 44);
+          const tx = Math.round(m.x - box.w / 2);
+          const ty = Math.round(m.y - box.h / 2);
+          const prev = badgeTransformCache.get(pin);
+          if (wasHidden || !prev || Math.abs(tx - prev.tx) >= 1 || Math.abs(ty - prev.ty) >= 1) {
+            pin.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
+            badgeTransformCache.set(pin, { clipped: false, tx, ty });
+          }
         }
       });
     }
@@ -4988,8 +5673,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const flw = currentSnapshot.flowers_total;
     const clk = currentSnapshot.clicks_total;
     must("garden-count").textContent = "累積獻花 " + flw.toLocaleString("zh-TW") + " 次";
+    const bioCount = document.getElementById("bioFlowerCount");
+    if (bioCount) bioCount.textContent = "目前全站累計 " + flw.toLocaleString("zh-TW") + " 次獻花";
     must("mapOffer").textContent = flw > 0 ? "獻花 " + flw + " 次" : "獻花";
     must("mapOffer").setAttribute("aria-label", flw > 0 ? "向巴菲特紀念碑獻花，目前已累積 " + flw + " 次" : "向巴菲特紀念碑獻花");
+    badgeMetricCache.delete(must("gardenPlates"));
     const crowdEl = must("crowdCounter");
     if (island3d) {
       island3d.setFlowerCount(flw, animateFlower);
@@ -5037,13 +5725,27 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function performFlowerOffer(keepPanelOpen = false) {
+    const wasGardenOpen = gardenOpen;
     if (!keepPanelOpen) {
       gardenOpen = false;
       syncListVisibility();
+      if (wasGardenOpen && island3d) island3d.resetCamera(false);
     }
     recordUnifiedClick({ clicksDelta: 1, flowersDelta: 1, animateFlower: true });
     if (island3d) island3d.triggerFlowerSparkle();
     must("garden-notice").textContent = "謝謝你，花已留在樹下的花園。";
+    const bioStatus = document.getElementById("bioOfferStatus");
+    if (bioStatus) {
+      bioStatus.textContent = "謝謝你，花已留在樹下的花園（目前已累積 " + currentSnapshot.flowers_total.toLocaleString("zh-TW") + " 次）。";
+    }
+    if (keepPanelOpen) {
+      const gCount = must("garden-count");
+      gCount.classList.remove("is-bloomed");
+      void gCount.offsetWidth;
+      gCount.classList.add("is-bloomed");
+      clearTimeout(gardenBloomTimer);
+      gardenBloomTimer = setTimeout(() => gCount.classList.remove("is-bloomed"), 380);
+    }
     showFlowerToast("謝謝你，花已留在樹下的花園。");
   }
 
@@ -5056,12 +5758,16 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileListOpen = false;
     gardenOpen = true;
     syncListVisibility();
+    if (island3d) island3d.flyToGarden(false);
     focusMarketControl(must("garden-read"), must("gardenClose"));
   }
 
   function closeGarden() {
     gardenOpen = false;
     syncListVisibility();
+    if (island3d && island3d.getState().mode === "garden") {
+      island3d.resetCamera(false);
+    }
     focusMarketControl(must("gardenPlate"), mapViewport);
   }
 
@@ -5259,6 +5965,12 @@ document.addEventListener('DOMContentLoaded', () => {
           height: box.height > 0 ? box.height : window.innerHeight
         };
       },
+      isRenderPaused: () => Boolean(
+        must("drawer").open ||
+        document.getElementById("garden-biography")?.open ||
+        must("riskDialog").open ||
+        (!desktopExplorer.matches && !listPanel.hidden && listPanel.dataset.sheet === "full")
+      ),
       onSelectCabin: (index) => {
         if (cabinButtons[index]) cabinButtons[index].click();
       },
@@ -5306,6 +6018,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).observe(must("stage"), {attributes: true, attributeFilter: ["data-market-state"]});
 
     const ro = new ResizeObserver(() => {
+      clearBadgeMetrics();
       syncRiskBarMetrics();
       sync3DHostRect();
       applyCounterSnapshot(currentSnapshot, false);
@@ -5313,6 +6026,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ro.observe(mapViewport);
     ro.observe(must("riskBar"));
     window.addEventListener("resize", () => {
+      clearBadgeMetrics();
       syncRiskBarMetrics();
       sync3DHostRect();
       applyCounterSnapshot(currentSnapshot, false);
@@ -5373,6 +6087,9 @@ document.addEventListener('DOMContentLoaded', () => {
     must("mobileList").addEventListener("click", () => {
       if (!mobileListOpen) {
         gardenOpen = false;
+        if (island3d && island3d.getState().mode === "garden") {
+          island3d.resetCamera(true);
+        }
         recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
       }
       setMobileList(!mobileListOpen);
@@ -5383,6 +6100,27 @@ document.addEventListener('DOMContentLoaded', () => {
     must("mobileFlowers").addEventListener("click", triggerDirectOffer);
     must("gardenPlate").addEventListener("click", openGardenNote);
     must("gardenClose").addEventListener("click", closeGarden);
+
+    const biography = document.getElementById("garden-biography");
+    if (biography) {
+      biography.querySelectorAll(".bio-stat[data-bio-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.bioTarget);
+          if (!target) return;
+          target.scrollIntoView({
+            behavior: state.reducedMotion ? "auto" : "smooth",
+            block: "nearest"
+          });
+          biography.querySelectorAll(".bio-chapter.is-focused").forEach((el) => el.classList.remove("is-focused"));
+          target.classList.add("is-focused");
+          setTimeout(() => target.classList.remove("is-focused"), 1200);
+        });
+      });
+      const bioOfferBtn = document.getElementById("bioOfferBtn");
+      if (bioOfferBtn) {
+        bioOfferBtn.addEventListener("click", () => performFlowerOffer(true));
+      }
+    }
 
     bindSheet(listPanel, () => must("marketListClose").click());
     bindSheet(stallDetail, () => must("stallDetailClose").click());
