@@ -2513,6 +2513,272 @@ p.risk-line,
   white-space: nowrap;
 }
 
+/* 統一 11 棟木屋三層精簡抽屜樣式（深藍頂欄 ＋ 冰藍底 ＋ 純白公司卡 ＋ 單一上下站切換列） */
+.explorer-head-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.stall-detail-sub {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+#stallDetail .risk-line {
+  padding: 5px 12px 7px;
+  font-size: 13px !important;
+  line-height: 1.4;
+  border-top: 1px solid rgba(171, 188, 207, 0.22);
+}
+
+#stallDetailClose {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-weight: 700;
+}
+
+#stallDetailBody {
+  background: transparent;
+  padding: 8px 12px 12px;
+}
+
+.cabin-section-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--steel);
+}
+
+.cabin-company-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.cabin-company-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  min-height: 52px;
+  text-align: left;
+  background: var(--white);
+  color: var(--navy);
+  border: 1px solid #c5d2e2;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(23, 36, 57, 0.06);
+  cursor: pointer;
+}
+
+.cabin-company-card:hover,
+.cabin-company-card:focus-visible {
+  border-color: var(--gold);
+  background: #fffdf8;
+}
+
+.cc-main {
+  min-width: 0;
+}
+
+.cc-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.cc-ticker {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  flex: none;
+}
+
+.cc-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.cc-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--steel);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cc-arrow {
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--steel);
+}
+
+.cabin-extra {
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #c5d2e2;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.cabin-extra > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--steel);
+  cursor: pointer;
+  list-style: none;
+}
+
+.cabin-extra > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cabin-extra > summary::after {
+  content: "▾";
+  font-size: 14px;
+  color: var(--steel);
+}
+
+.cabin-extra[open] > summary::after {
+  content: "▴";
+}
+
+.cabin-extra-body {
+  padding: 6px 12px 12px;
+  border-top: 1px solid rgba(171, 188, 207, 0.45);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--navy);
+}
+
+.cabin-extra-body p {
+  margin: 0 0 8px;
+}
+
+.cabin-extra-body .zone-reading {
+  margin: 4px 0 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.cabin-extra-body .zone-reading h3 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  color: var(--navy);
+}
+
+.cabin-official-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cabin-complete-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.cabin-complete-bar button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+}
+
+.cabin-foot-nav {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--white);
+  border-top: 1px solid #c5d2e2;
+}
+
+.cabin-foot-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f4f7fc;
+  border: 1px solid var(--bluegrey);
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.cabin-foot-btn.is-prev {
+  text-align: left;
+}
+
+.cabin-foot-btn.is-next {
+  text-align: right;
+}
+
+.cabin-foot-btn:hover,
+.cabin-foot-btn:focus-visible {
+  border-color: var(--gold);
+  background: #fffdf7;
+}
+
+#stallDetailBody .card,
+#stallDetailBody .wave-box,
+#stallDetailBody .lev2x-box {
+  margin-top: 10px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#stallDetailBody .lev2x-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
 /* 互動面板與工具維持可點擊 */
 .map-toolbar,
 .map-tools,
@@ -2527,6 +2793,14 @@ p.risk-line,
   body.is-map #scene3dHost {
     border-radius: 12px;
     overflow: hidden;
+  }
+
+  .stall-detail {
+    width: min(390px, 46%);
+  }
+
+  .stall-detail.is-tool-wide {
+    width: min(490px, 56%);
   }
 }
 
@@ -2557,7 +2831,15 @@ p.risk-line,
   }
 
   .stall-detail[data-sheet="half"] {
-    height: 42dvh;
+    height: 48dvh;
+  }
+
+  .stall-detail[data-sheet="tall"] {
+    height: 64dvh;
+  }
+
+  .stall-detail[data-sheet="full"] {
+    height: var(--sheet-full);
   }
 
   .garden-panel[data-sheet="half"] {
@@ -2753,11 +3035,15 @@ p.risk-line,
       <section id="stallDetail" class="stall-detail sheet" aria-labelledby="stallDetailTitle" hidden>
         <button type="button" class="sheet-handle" aria-labelledby="stallDetailTitle" aria-expanded="false"></button>
         <header class="explorer-head">
-          <h2 id="stallDetailTitle" tabindex="-1"></h2>
+          <div class="explorer-head-main">
+            <h2 id="stallDetailTitle" tabindex="-1"></h2>
+            <p id="stallDetailSub" class="stall-detail-sub" hidden></p>
+          </div>
           <button type="button" id="stallDetailClose">關閉</button>
         </header>
         <p class="risk-line">所有標的僅為產業說明，非投資建議。美股投資有價格、匯率及境外市場風險，可能損失本金。</p>
         <div id="stallDetailBody" class="explorer-scroll"></div>
+        <nav id="stallDetailFoot" class="cabin-foot-nav" aria-label="切換上一棟或下一棟木屋" hidden></nav>
       </section>
       <section id="gardenPanel" class="garden-panel sheet" aria-labelledby="garden-heading" hidden>
         <div class="garden-panel-head">
@@ -3467,7 +3753,8 @@ document.addEventListener('DOMContentLoaded', () => {
       throw new Error("找不到 2 倍槓桿 ETF 對照表：" + key);
     }
     det.open = true;
-    must("drawerBody").scrollTop = Math.max(0, det.offsetTop - 14);
+    const scrollHost = !must("stallDetail").hidden ? must("stallDetailBody") : must("drawerBody");
+    scrollHost.scrollTop = Math.max(0, det.offsetTop - 14);
     det.classList.add("flash");
     setTimeout(function () { det.classList.remove("flash"); }, 1500);
   }
@@ -4013,7 +4300,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function companySummary(company) {
-    return companySummaries[company.id] || company.oneLiner || company.profile.position.split("。")[0] + "。";
+    if (companySummaries[company.id]) return companySummaries[company.id];
+    if (company.oneLiner) return company.oneLiner;
+    const src = company.profile?.position || company.fund?.position || "";
+    return src ? src.split("。")[0] + "。" : "";
   }
 
   const mapViewport = must("mapViewport");
@@ -4050,17 +4340,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const zones = STORY_ORDER.map((id, index) => {
     const btn = zoneButtons.find(b => b.dataset.zoneId === id);
+    const zData = zoneById(id);
     return {
       id,
       button: btn,
       cabinIndex: btn ? Number(btn.dataset.cabinIdx) : -1,
       hash: "#b" + (index + 1),
       number: btn ? btn.querySelector(".stall-number").textContent : numberLabel(index + 4),
-      name: zoneById(id).name,
-      subtitle: zoneById(id).sub,
+      name: zData.name,
+      subtitle: zData.sub,
+      badge: zData.badge || zData.sub,
       items: TICKERS.filter(company => company.zone === id)
     };
   });
+  const orderedCabins = [...stalls, ...zones];
 
   const stallRoutes = new Map(stalls.map(stall => [stall.hash, stall]));
   const zoneRoutes = new Map(zones.map(zone => [zone.hash, zone]));
@@ -4172,6 +4465,23 @@ document.addEventListener('DOMContentLoaded', () => {
       el("span", {}, company.name, button);
       if (showSummary) el("span", {className: "stall-company-summary"}, companySummary(company), button);
       button.addEventListener("click", () => openCompany(company.id));
+    }
+  }
+
+  function addCleanCabinCompanies(items, parent) {
+    if (!items.length) return;
+    const list = el("ul", {className: "cabin-company-list"}, null, parent);
+    for (const company of items) {
+      const row = el("li", {}, null, list);
+      const card = el("button", {type: "button", className: "cabin-company-card", "data-company": company.id}, null, row);
+      const main = el("div", {className: "cc-main"}, null, card);
+      const top = el("div", {className: "cc-top"}, null, main);
+      el("span", {className: "cc-ticker"}, company.id, top);
+      el("strong", {className: "cc-name"}, company.name, top);
+      const summaryText = companySummary(company);
+      if (summaryText) el("p", {className: "cc-summary"}, summaryText, main);
+      el("span", {className: "cc-arrow", "aria-hidden": "true"}, "›", card);
+      card.addEventListener("click", () => openCompany(company.id));
     }
   }
 
@@ -4340,6 +4650,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (island3d) island3d.setRouteMode(routeMode);
   }
 
+  function isCabinHash(hash) {
+    return stallRoutes.has(hash) || zoneRoutes.has(hash);
+  }
+
   function syncListVisibility() {
     const desktop = desktopExplorer.matches;
     const open = desktop ? desktopListOpen : mobileListOpen;
@@ -4348,11 +4662,14 @@ document.addEventListener('DOMContentLoaded', () => {
     must("mapListOpen").hidden = !desktop || open;
     must("mapListOpen").setAttribute("aria-expanded", String(desktop && open));
     must("mobileList").setAttribute("aria-expanded", String(!desktop && open));
-    stallDetail.hidden = !stallRoutes.has(baseMarketLocation(marketLocation)?.hash) || (!desktop && mobileListOpen);
+    stallDetail.hidden = !isCabinHash(baseMarketLocation(marketLocation)?.hash) || (!desktop && mobileListOpen);
     gardenPanel.hidden = !gardenOpen || !stallDetail.hidden || (!desktop && mobileListOpen);
     for (const panel of sheets) {
       if (panel.hidden) delete panel.dataset.sheet;
-      else if (!panel.dataset.sheet) setSheetSize(panel, panel === listPanel ? "full" : "half");
+      else if (!panel.dataset.sheet) {
+        const defaultSize = panel === listPanel ? "full" : (panel.dataset.defaultSheet || "half");
+        setSheetSize(panel, defaultSize);
+      }
     }
     if (!gardenPanel.hidden) fitGardenSheet();
     syncGardenCompliance();
@@ -4381,7 +4698,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const top = document.querySelector(".topbar").offsetHeight;
     const full = Math.min(innerHeight * 0.88, innerHeight - nav - top - 8);
     const fit = parseFloat(panel.style.getPropertyValue("--sheet-fit")) || 0;
-    return {half: Math.min(full, fit || innerHeight * 0.46), full};
+    return {
+      half: Math.min(full, fit || innerHeight * 0.46),
+      tall: Math.min(full, innerHeight * 0.64),
+      full
+    };
   }
 
   function bindSheet(panel, close) {
@@ -4408,13 +4729,17 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.classList.remove("is-dragging");
       if (!dragged) return;
       const height = panel.offsetHeight;
-      const {half, full} = sheetHeights(panel);
+      const {half, tall, full} = sheetHeights(panel);
       if (height < half - 80) {
         panel.style.removeProperty("height");
         close();
         return;
       }
-      setSheetSize(panel, height > (half + full) / 2 ? "full" : "half");
+      const restSize = panel.dataset.defaultSheet === "tall" ? "tall" : "half";
+      const restHeight = restSize === "tall" ? tall : half;
+      if (height > (restHeight + full) / 2) setSheetSize(panel, "full");
+      else if (restSize === "tall" && height > (half + tall) / 2) setSheetSize(panel, "tall");
+      else setSheetSize(panel, "half");
     };
     handle.addEventListener("pointerup", finish);
     handle.addEventListener("pointercancel", finish);
@@ -4423,10 +4748,12 @@ document.addEventListener('DOMContentLoaded', () => {
         dragged = false;
         return;
       }
-      setSheetSize(panel, panel.dataset.sheet === "full" ? "half" : "full");
+      const restSize = panel.dataset.defaultSheet === "tall" ? "tall" : "half";
+      setSheetSize(panel, panel.dataset.sheet === "full" ? restSize : "full");
     });
     handle.addEventListener("keydown", event => {
-      const sizes = {ArrowUp: "full", ArrowDown: "half"};
+      const restSize = panel.dataset.defaultSheet === "tall" ? "tall" : "half";
+      const sizes = {ArrowUp: "full", ArrowDown: restSize};
       if (!sizes[event.key]) return;
       event.preventDefault();
       setSheetSize(panel, sizes[event.key]);
@@ -4438,30 +4765,120 @@ document.addEventListener('DOMContentLoaded', () => {
     syncListVisibility();
   }
 
+  function openCabinEntry(entry) {
+    if (!entry) return;
+    if (entry.kind === "life") openStall(entry.button);
+    else openZone(entry.id);
+  }
+
+  function renderCabinFootNav(currentEntry) {
+    const foot = must("stallDetailFoot");
+    foot.replaceChildren();
+    const idx = orderedCabins.indexOf(currentEntry);
+    const prev = idx > 0 ? orderedCabins[idx - 1] : null;
+    const next = idx >= 0 && idx < orderedCabins.length - 1 ? orderedCabins[idx + 1] : null;
+    if (prev) {
+      const prevBtn = el("button", {type: "button", className: "cabin-foot-btn is-prev"}, "← " + prev.name, foot);
+      prevBtn.addEventListener("click", () => openCabinEntry(prev));
+    } else {
+      el("span", {className: "cabin-foot-spacer", "aria-hidden": "true"}, "", foot);
+    }
+    if (next) {
+      const nextBtn = el("button", {type: "button", className: "cabin-foot-btn is-next"}, next.name + " →", foot);
+      nextBtn.addEventListener("click", () => openCabinEntry(next));
+    } else {
+      const overviewBtn = el("button", {type: "button", className: "cabin-foot-btn is-next"}, "回到全景", foot);
+      overviewBtn.addEventListener("click", showOverview);
+    }
+    foot.hidden = false;
+  }
+
   function renderStallDetail(stall) {
+    stallDetail.classList.remove("is-tool-wide");
     const title = must("stallDetailTitle");
     title.replaceChildren();
     el("span", {className: "stall-number"}, stall.number, title);
     el("span", {}, stall.name, title);
+
+    const sub = must("stallDetailSub");
+    sub.textContent = "生活消費木屋 · " + stall.subtitle;
+    sub.hidden = false;
+
     const body = must("stallDetailBody");
     body.replaceChildren();
-    el("p", {}, stall.button.dataset.intro, body);
-    const labels = el("div", {className: "stall-labels"}, null, body);
-    el("span", {}, countLabel(stall.items.length), labels);
-    el("span", {}, "生活消費木屋", labels);
-    el("h3", {}, "這攤有哪些公司", body);
-    addCompanyChoices(stall.items, body, true);
-    el("h3", {}, "看相關產業街區與木屋", body);
-    const related = el("div", {className: "stall-related"}, null, body);
-    for (const zone of relatedZones(stall)) {
-      const button = el("button", {type: "button"}, zone.name, related);
-      button.addEventListener("click", () => openZone(zone.id));
+    el("p", {className: "cabin-section-label"}, "這棟木屋的代表公司（點擊看詳情與下單）", body);
+    addCleanCabinCompanies(stall.items, body);
+
+    const extra = el("details", {className: "cabin-extra"}, null, body);
+    el("summary", {}, "木屋小問題與背景說明", extra);
+    const extraBody = el("div", {className: "cabin-extra-body"}, null, extra);
+    el("p", {}, stall.button.dataset.intro, extraBody);
+    el("p", {className: "everyday-note"}, storyTemplate.content.querySelector(".everyday-note").textContent, extraBody);
+
+    renderCabinFootNav(stall);
+    body.scrollTop = 0;
+  }
+
+  function renderZoneDetail(zone, tool) {
+    const isLeverage = zone.id === "leverage" || tool === "leverage";
+    stallDetail.classList.toggle("is-tool-wide", isLeverage);
+    const zMeta = zoneById(zone.id);
+
+    const title = must("stallDetailTitle");
+    title.replaceChildren();
+    el("span", {className: "stall-number"}, zone.number, title);
+    el("span", {}, tool ? MODE_META[tool].title : zone.name, title);
+
+    const sub = must("stallDetailSub");
+    sub.textContent = tool ? MODE_META[tool].desc : (zMeta.badge || zone.subtitle);
+    sub.hidden = false;
+
+    const body = must("stallDetailBody");
+    body.replaceChildren();
+
+    if (zone.items.length) {
+      const sectionLabel = zone.id === "select_etf" || tool === "etf"
+        ? "這棟木屋的代表 ETF（點擊看拆箱與下單）"
+        : zone.id === "leverage"
+          ? "代表槓桿 ETF（點擊看風險與規格）"
+          : "這棟木屋的代表公司（點擊看詳情與下單）";
+      el("p", {className: "cabin-section-label"}, sectionLabel, body);
+      addCleanCabinCompanies(zone.items, body);
     }
-    for (const other of stalls.filter(item => item !== stall)) {
-      const button = el("button", {type: "button"}, other.name, related);
-      button.addEventListener("click", () => openStall(other.button));
+
+    if (zone.id === "camp") {
+      el("p", {className: "cabin-section-label"}, "美股入門四個基本規則", body);
+      CAMP.forEach(item => buildCampCard(item, body));
     }
-    el("p", {className: "everyday-note"}, storyTemplate.content.querySelector(".everyday-note").textContent, body);
+
+    if (zone.id === "leverage") {
+      buildWaveCalculator(body);
+      buildLev2xTable(body);
+    }
+
+    if (allVisited()) {
+      const bar = el("div", {className: "cabin-complete-bar"}, null, body);
+      el("span", {}, "七大產業街區已全部逛完", bar);
+      const showBtn = el("button", {type: "button", id: "nsShowDone"}, "查看完成畫面", bar);
+      showBtn.addEventListener("click", () => {
+        state.doneShown = true;
+        clearMarketSelection(zone.button, false);
+        showDoneOverlay();
+      });
+    }
+
+    const extra = el("details", {className: "cabin-extra"}, null, body);
+    el("summary", {}, "延伸閱讀與複委託下單說明", extra);
+    const extraBody = el("div", {className: "cabin-extra-body"}, null, extra);
+    buildZoneReading(zone.id, extraBody);
+    el("a", {
+      className: "cabin-official-link",
+      href: OFFICIAL_URL,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, "認識永豐金證券複委託下單（另開視窗）", extraBody);
+
+    renderCabinFootNav(zone);
     body.scrollTop = 0;
   }
 
@@ -4630,11 +5047,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const base = baseMarketLocation(route);
     const stall = stallRoutes.get(base.hash);
     const zone = zoneRoutes.get(base.hash);
+    const activeEntry = stall || zone || null;
     const company = route.hash.startsWith("#c-") ? route.hash.slice(3) : null;
     const drawer = must("drawer");
-    const modalZone = Boolean(zone);
     const drawerWasOpen = drawer.open;
-    if (drawerWasOpen && !company && !modalZone) drawer.close();
+    if (drawerWasOpen && !company) drawer.close();
 
     marketLocation = route;
     document.body.classList.add("is-map");
@@ -4664,12 +5081,23 @@ document.addEventListener('DOMContentLoaded', () => {
         visitedStalls.add(stall.name);
         saveProgress();
       }
-      if (previous?.hash !== stall.hash) renderStallDetail(stall);
+      stallDetail.dataset.defaultSheet = "half";
+      if (previous?.hash !== stall.hash) {
+        delete stallDetail.dataset.sheet;
+        renderStallDetail(stall);
+      }
     } else if (zone) {
       selectListTab(1);
+      if (!company && !(drawerWasOpen && previous?.hash === zone.hash)) mobileListOpen = false;
       if (!state.visited[zone.id]) {
         state.visited[zone.id] = true;
         saveProgress();
+      }
+      const isTall = zone.id === "camp" || zone.id === "leverage" || Boolean(base.tool);
+      stallDetail.dataset.defaultSheet = base.tool ? "full" : (isTall ? "tall" : "half");
+      if (previous?.hash !== zone.hash || previous?.tool !== base.tool) {
+        delete stallDetail.dataset.sheet;
+        renderZoneDetail(zone, base.tool);
       }
     } else {
       mobileListOpen = false;
@@ -4684,9 +5112,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (focus && (!drawerWasOpen || !drawerTrigger?.getClientRects().length)) {
         must("stallDetailTitle").focus({preventScroll: true});
       }
-    } else if (zone && !company) {
+    } else if (zone && !stallDetail.hidden && !company) {
       activeCabinIndex = zone.cabinIndex;
       if (island3d) island3d.flyToZone(zone.id, !animate);
+      if (focus && (!drawerWasOpen || !drawerTrigger?.getClientRects().length)) {
+        must("stallDetailTitle").focus({preventScroll: true});
+      }
     } else if (!stall && !zone && !company && previous?.hash) {
       activeCabinIndex = -1;
       if (island3d) island3d.resetCamera(!animate);
@@ -4695,11 +5126,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (company) {
       if (!drawerWasOpen) drawerTrigger = document.activeElement;
       showCompany(company);
-    } else if (modalZone) {
-      if (!drawerWasOpen) drawerTrigger = document.activeElement;
-      showZone(zone.id, base.tool);
     } else if (drawerWasOpen && !must("doneOverlay").classList.contains("show")) {
-      const fallback = stall ? (stallDetail.hidden ? stall.toggle : must("stallDetailTitle")) : must("marketTab");
+      const fallback = activeEntry ? (stallDetail.hidden ? activeEntry.toggle : must("stallDetailTitle")) : must("marketTab");
       focusMarketControl(drawerTrigger, fallback);
       drawerTrigger = null;
     }
@@ -4909,7 +5337,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     desktopExplorer.addEventListener("change", syncListVisibility);
 
-    must("stallDetailClose").addEventListener("click", () => clearMarketSelection(stallRoutes.get(marketLocation.hash)?.button));
+    must("stallDetailClose").addEventListener("click", () => {
+      const baseHash = baseMarketLocation(marketLocation)?.hash;
+      const entry = stallRoutes.get(baseHash) || zoneRoutes.get(baseHash);
+      clearMarketSelection(entry?.button);
+    });
     must("mapReset").addEventListener("click", showOverview);
     must("mobileOverview").addEventListener("click", showOverview);
     must("mobileList").addEventListener("click", () => {
