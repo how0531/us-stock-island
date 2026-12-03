@@ -5702,6 +5702,7 @@ document.addEventListener('DOMContentLoaded', () => {
         endpointBaseUrl: window.__ISLAND_COUNTER_ENDPOINT__ !== undefined ? window.__ISLAND_COUNTER_ENDPOINT__ : (document.body.dataset.counterEndpoint || ""),
         onSync: (snap) => applyCounterSnapshot(snap, false),
         onDiagnostic: (err) => { lastCounterError = err; },
+        onRateLimit: () => notifyFlowerLimit(),
       });
     }
     if (!counterAdapter) return;
@@ -5711,6 +5712,14 @@ document.addEventListener('DOMContentLoaded', () => {
       onOptimisticUpdate: (snap) => applyCounterSnapshot(snap, animateFlower),
     });
     if (island3d) island3d.pulseCrowd();
+  }
+
+  let flowerLimitNotifiedAt = 0;
+  function notifyFlowerLimit() {
+    const now = Date.now();
+    if (now - flowerLimitNotifiedAt < 5000) return;
+    flowerLimitNotifiedAt = now;
+    showFlowerToast("每分鐘最多計入 300 次獻花，稍候再計入。");
   }
 
   function showFlowerToast(msg) {
@@ -5999,6 +6008,7 @@ document.addEventListener('DOMContentLoaded', () => {
       endpointBaseUrl: window.__ISLAND_COUNTER_ENDPOINT__ !== undefined ? window.__ISLAND_COUNTER_ENDPOINT__ : (document.body.dataset.counterEndpoint || ""),
       onSync: (snap) => applyCounterSnapshot(snap, false),
       onDiagnostic: (err) => { lastCounterError = err; },
+        onRateLimit: () => notifyFlowerLimit(),
     });
     window.__ISLAND_COUNTER_DEBUG__ = { getLastError: () => lastCounterError };
 
