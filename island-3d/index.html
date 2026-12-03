@@ -5489,12 +5489,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (island3d) island3d.pulseCrowd();
   }
 
+  const FLOWER_LIMIT_MSG = "每分鐘最多計入 300 次獻花，稍候再計入。";
   let flowerLimitNotifiedAt = 0;
+  // 本機限流在 recordInteraction 內同步回呼，performFlowerOffer 依此判斷這一下是否未計入。
+  let flowerLimitHit = false;
   function notifyFlowerLimit() {
+    flowerLimitHit = true;
     const now = Date.now();
     if (now - flowerLimitNotifiedAt < 5000) return;
     flowerLimitNotifiedAt = now;
-    showFlowerToast("每分鐘最多計入 300 次獻花，稍候再計入。");
+    showFlowerToast(FLOWER_LIMIT_MSG);
   }
 
   function showFlowerToast(msg) {
@@ -5515,7 +5519,15 @@ document.addEventListener('DOMContentLoaded', () => {
       syncListVisibility();
       if (wasGardenOpen && island3d) island3d.resetCamera(false);
     }
+    flowerLimitHit = false;
     recordUnifiedClick({ clicksDelta: 1, flowersDelta: 1, animateFlower: true });
+    if (flowerLimitHit) {
+      must("garden-notice").textContent = FLOWER_LIMIT_MSG;
+      const limitStatus = document.getElementById("bioOfferStatus");
+      if (limitStatus) limitStatus.textContent = FLOWER_LIMIT_MSG;
+      showFlowerToast(FLOWER_LIMIT_MSG);
+      return;
+    }
     if (island3d) island3d.triggerFlowerSparkle();
     must("garden-notice").textContent = "謝謝你，花已留在樹下的花園。";
     const bioStatus = document.getElementById("bioOfferStatus");
