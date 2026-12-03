@@ -2511,6 +2511,13 @@ p.risk-line,
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
+  transition: color 0.25s ease, transform 0.25s ease;
+  transform-origin: left center;
+}
+
+#crowdCounter.is-bumped {
+  color: #FFF5DE;
+  transform: scale(1.06);
 }
 
 /* 統一 11 棟木屋三層精簡抽屜樣式（深藍頂欄 ＋ 冰藍底 ＋ 純白公司卡 ＋ 單一上下站切換列） */
@@ -4376,6 +4383,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let drawerTrigger;
   let gardenOpen = false;
   let toastTimer = 0;
+  let crowdBumpTimer = 0;
 
   function normalizeSearch(text) {
     return text.normalize("NFKC").toLowerCase().trim();
@@ -4810,6 +4818,9 @@ document.addEventListener('DOMContentLoaded', () => {
     addCleanCabinCompanies(stall.items, body);
 
     const extra = el("details", {className: "cabin-extra"}, null, body);
+    extra.addEventListener("toggle", () => {
+      if (extra.open) recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
+    });
     el("summary", {}, "木屋小問題與背景說明", extra);
     const extraBody = el("div", {className: "cabin-extra-body"}, null, extra);
     el("p", {}, stall.button.dataset.intro, extraBody);
@@ -4868,6 +4879,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const extra = el("details", {className: "cabin-extra"}, null, body);
+    extra.addEventListener("toggle", () => {
+      if (extra.open) recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
+    });
     el("summary", {}, "延伸閱讀與複委託下單說明", extra);
     const extraBody = el("div", {className: "cabin-extra-body"}, null, extra);
     buildZoneReading(zone.id, extraBody);
@@ -4966,6 +4980,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyCounterSnapshot(snap, animateFlower = false) {
     if (!snap) return;
+    const prevClicks = currentSnapshot.clicks_total;
     currentSnapshot = {
       clicks_total: Math.max(0, Number(snap.clicks_total) || 0),
       flowers_total: Math.max(0, Number(snap.flowers_total) || 0),
@@ -4975,13 +4990,21 @@ document.addEventListener('DOMContentLoaded', () => {
     must("garden-count").textContent = "累積獻花 " + flw.toLocaleString("zh-TW") + " 次";
     must("mapOffer").textContent = flw > 0 ? "獻花 " + flw + " 次" : "獻花";
     must("mapOffer").setAttribute("aria-label", flw > 0 ? "向巴菲特紀念碑獻花，目前已累積 " + flw + " 次" : "向巴菲特紀念碑獻花");
+    const crowdEl = must("crowdCounter");
     if (island3d) {
       island3d.setFlowerCount(flw, animateFlower);
       const crowdN = island3d.setCrowdFromClicks(clk);
-      must("crowdCounter").textContent = "街上 " + crowdN + " 人 · 互動 " + clk + " 次";
+      crowdEl.textContent = "街上 " + crowdN + " 人 · 互動 " + clk + " 次";
     } else if (window.Island3DEngine?.calculateStreetCrowdCount) {
       const crowdN = window.Island3DEngine.calculateStreetCrowdCount(clk, !desktopExplorer.matches);
-      must("crowdCounter").textContent = "街上 " + crowdN + " 人 · 互動 " + clk + " 次";
+      crowdEl.textContent = "街上 " + crowdN + " 人 · 互動 " + clk + " 次";
+    }
+    if (clk > prevClicks) {
+      crowdEl.classList.remove("is-bumped");
+      void crowdEl.offsetWidth;
+      crowdEl.classList.add("is-bumped");
+      clearTimeout(crowdBumpTimer);
+      crowdBumpTimer = setTimeout(() => crowdEl.classList.remove("is-bumped"), 320);
     }
   }
 
@@ -5200,11 +5223,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function toggleRouteMode() {
     routeMode = !routeMode;
+    if (routeMode) recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
     syncRouteModeUI();
     updateZoneVisualState();
   }
 
   function openMarketTime() {
+    recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
     goMarket("", {focus: false});
     setMobileList(false);
     must("marketMore").open = false;
@@ -5332,6 +5357,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     must("mapListOpen").addEventListener("click", () => {
       desktopListOpen = true;
+      recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
       syncListVisibility();
       searchInput.focus({preventScroll: true});
     });
@@ -5345,7 +5371,10 @@ document.addEventListener('DOMContentLoaded', () => {
     must("mapReset").addEventListener("click", showOverview);
     must("mobileOverview").addEventListener("click", showOverview);
     must("mobileList").addEventListener("click", () => {
-      if (!mobileListOpen) gardenOpen = false;
+      if (!mobileListOpen) {
+        gardenOpen = false;
+        recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
+      }
       setMobileList(!mobileListOpen);
       if (mobileListOpen) listTabs[activeListTab].focus({preventScroll: true});
     });
@@ -5378,7 +5407,20 @@ document.addEventListener('DOMContentLoaded', () => {
       document.dispatchEvent(new CustomEvent("tour:open"));
     });
     document.addEventListener("click", event => {
-      if (event.target instanceof Element && event.target.closest("#islandTourNext")) {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest("#islandTourNext")) {
+        recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
+      } else if (
+        event.target.closest(
+          "#drawer .order-btn, #drawer .btn-order, #drawer .cabin-official-link, #stallDetail .order-btn, #stallDetail .btn-order, #stallDetail .cabin-official-link"
+        )
+      ) {
+        recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
+      }
+    });
+
+    must("marketTime").addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest(".preset-btn")) {
         recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
       }
     });
