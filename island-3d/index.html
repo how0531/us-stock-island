@@ -3899,6 +3899,18 @@ h2[tabindex="-1"]:focus-visible {
   outline: 2px solid #3F5372;
   outline-offset: 2px;
 }
+
+/* 入門攻略展開後的「閱讀更多」是整列主按鈕，前往豐雲學堂文章 */
+#stallDetailBody a.camp-guide-link.ns-btn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  font-size: 15px;
+  color: #FFFFFF;
+  text-decoration: none;
+}
 </style>
 <script src="./island3d.js"></script>
 </head>
@@ -5549,25 +5561,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (zone.id === "camp") {
       el("p", {className: "cabin-section-label"}, "豐雲學堂美股入門 " + cardSpec.guides.length + " 篇", body);
       const list = el("ol", {className: "camp-guide-list"}, null, body);
-      cardSpec.guides.forEach((guide, index) => {
+      cardSpec.guides.forEach(guide => {
         const {toggle, panel} = buildAccordionItem(list, "camp-guide-card", "camp-guide-toggle");
         el("span", {className: "camp-guide-title"}, guide.title, toggle);
         el("span", {className: "camp-guide-intro"}, guide.intro, toggle);
         el("span", {className: "cc-arrow", "aria-hidden": "true"}, "›", toggle);
         buildSummary(guide.summary, panel);
-        el("a", {className: "camp-guide-link", href: guide.url, target: "_blank", rel: "noopener noreferrer"}, "到豐雲學堂閱讀", panel);
-        // 營地「前往大戶投」只放在最後一篇的展開內容，避免每篇重複堆疊
-        if (index === cardSpec.guides.length - 1) {
-          const order = el("div", {className: "card-order camp-order"}, null, panel);
-          el("a", {
-            className: "ns-btn primary order-btn",
-            href: cardSpec.campOrder,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            "data-order": "camp"
-          }, "前往大戶投", order);
-          el("span", {className: "card-order-note"}, ORDER_NOTE, order);
-        }
+        // 2026-12-04 使用者指定：入門攻略展開後的主按鈕直接前往豐雲學堂閱讀全文，不放「前往大戶投」
+        el("a", {className: "ns-btn primary camp-guide-link", href: guide.url, target: "_blank", rel: "noopener noreferrer"}, "閱讀更多", panel);
       });
     }
 
