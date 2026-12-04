@@ -3,6 +3,8 @@
 <head>
 <link rel="icon" href="data:,">
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-f2qX7+UDummEPuH9WxOkIKWIOwiXOcO06M581K61s/A=' 'sha256-xSY5NmWPFCZvCKxVaCVsNcsVOn8DQkMcvzVwvOKmhvo=' 'sha256-kibKetSvtWjbtbbUlt4VZyTN/YqGm1AJ5RhOeVD+b+g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://sinopac-us-stock-island-counters.ejijp6cl4.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
@@ -6056,7 +6058,6 @@ document.addEventListener('DOMContentLoaded', () => {
       onDiagnostic: (err) => { lastCounterError = err; },
         onRateLimit: () => notifyFlowerLimit(),
     });
-    window.__ISLAND_COUNTER_DEBUG__ = { getLastError: () => lastCounterError };
 
     const seedLocal = counterAdapter.localAdapter ? counterAdapter.localAdapter.readState() : counterAdapter.readState();
     applyCounterSnapshot({
