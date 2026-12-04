@@ -3780,14 +3780,14 @@ p.risk-line,
   color: var(--navy);
 }
 
-/* 2026-12-04：展開標的後，「前往大戶投」放在標的列正下方 */
+/* 2026-12-04：展開標的後，「前往大戶投」放在豐雲學堂文章下面 */
 .order-btn.order-mini {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: auto;
   min-height: 44px;
-  margin: 0 0 12px;
+  margin: 12px 0 0;
   padding: 0 18px;
   font-size: 14px;
   white-space: nowrap;
@@ -4873,25 +4873,21 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
   const PERSON_STOCKS = ["AMZN", "META", "NFLX", "DIS", "WMT", "COST", "MA", "V", "AVGO", "MU", "TSM", "NVDA", "AMD", "TSLA"];
   const PERSON_ETFS = ["VOO", "VT", "QQQ", "SOXX", "XLP", "XLV"];
-  const PERSON_POOL = [...PERSON_STOCKS, ...PERSON_ETFS];
-  const PERSON_WEIGHTS = [
-    [50, 30, 20], [40, 35, 25],
-    [40, 25, 20, 15], [30, 30, 25, 15],
-    [30, 25, 20, 15, 10], [35, 20, 20, 15, 10]
-  ];
-
-  // 每人 3 到 5 支持股與占比（虛構組合，依編號固定產生）
+  // 2026-12-04 使用者指定：名牌不顯示持股占比，改回有故事感的持有狀態敘述（虛構情境，依編號固定產生）
   function personHolding(index) {
-    const weights = PERSON_WEIGHTS[index % PERSON_WEIGHTS.length];
-    const picked = [];
-    let cursor = (index * 7 + 3) % PERSON_POOL.length;
-    while (picked.length < weights.length) {
-      const ticker = PERSON_POOL[cursor];
-      if (!picked.includes(ticker)) picked.push(ticker);
-      // 步進 7 與標的池長度 20 互質，保證能走遍全部標的，不會湊不滿而卡住
-      cursor = (cursor + 7) % PERSON_POOL.length;
+    // 以每 6 人一輪的輪次挑標的，同一種敘述在不同人身上會換標的
+    const round = Math.floor(index / 6);
+    const s1 = PERSON_STOCKS[(round * 5 + index % 6 * 2) % PERSON_STOCKS.length];
+    const e1 = PERSON_ETFS[(round + index % 6) % PERSON_ETFS.length];
+    const e2 = PERSON_ETFS[(round + index % 6 + 3) % PERSON_ETFS.length];
+    switch (index % 6) {
+      case 0: return "還沒有持股，先來認識產業";
+      case 1: return "持有 " + s1;
+      case 2: return "持有 " + s1 + "、" + e1;
+      case 3: return "每月定期定額 " + e1;
+      case 4: return "觀望中，今天只逛不買";
+      default: return "持有 " + e1 + "、" + e2;
     }
-    return picked.map((ticker, i) => ticker + " " + weights[i] + "%").join("、");
   }
 
   function personActivity(status) {
@@ -4923,7 +4919,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     personTagName.textContent = PERSON_NAMES[index % PERSON_NAMES.length];
-    personTagHold.textContent = "持股：" + personHolding(index);
+    personTagHold.textContent = "持有狀態：" + personHolding(index);
     personTagNow.textContent = "";
     personTag.dataset.person = String(index);
     recordUnifiedClick({ clicksDelta: 1, flowersDelta: 0, animateFlower: false });
@@ -5195,11 +5191,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (summaryText) el("span", {className: "cc-summary"}, summaryText, main);
       el("span", {className: "cc-arrow", "aria-hidden": "true"}, "›", toggle);
       panel.classList.add("cc-actions");
-      // 展開後「前往大戶投」放在標的列正下方，不必捲到面板底部
-      buildOrderButton(company.id, panel).classList.add("order-mini");
       buildProfile(company.id, panel);
       const article = cardSpec.articles[company.id] || zoneArticle;
       if (article) buildArticleLink(article, panel);
+      // 2026-12-04 使用者指定：「前往大戶投」放在豐雲學堂文章下面，不接在標的列下方
+      buildOrderButton(company.id, panel).classList.add("order-mini");
     }
   }
 
