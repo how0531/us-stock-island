@@ -3941,7 +3941,8 @@ h2[tabindex="-1"]:focus-visible {
   box-shadow: 0 0 0 3px rgba(218,163,96,.22);
 }
 .campaign-countdown .cd-label { font-weight: 700; }
-.campaign-countdown .cd-time { font-variant-numeric: tabular-nums; font-weight: 800; color: #DAA360; letter-spacing: .02em; }
+/* 2026-12-07 使用者指定：倒數時間改亮黃色，在紅底上更清楚 */
+.campaign-countdown .cd-time { font-variant-numeric: tabular-nums; font-weight: 800; color: #FFE45C; letter-spacing: .02em; }
 .campaign-countdown:hover { border-color: #fff; }
 .campaign-countdown:focus-visible { outline: 2px solid #DAA360; outline-offset: 2px; }
 .campaign-countdown.ended { background: #3F5372; }
@@ -4306,7 +4307,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <h3>注意事項</h3>
   <ol>
     <li>參加者應提供真實、完整的資料。每位符合資格的客戶限領一份獎項，獎項不得兌換現金或轉讓。</li>
-    <li>受邀資格、活動頁登入時間、美股成交紀錄及領獎資格，均以永豐金證券系統紀錄為準。</li>
+    <li>受邀資格、美股成交紀錄及領獎資格，均以永豐金證券系統紀錄為準。</li>
     <li>如參加者有不正當參與或提供不實資料等情形，永豐金證券得取消其參加及領獎資格。</li>
     <li>永豐金證券保有取消、終止、修改或提前終止本活動的權利；活動異動以官方公告為準。</li>
   </ol>
