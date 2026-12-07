@@ -3913,6 +3913,12 @@ h2[tabindex="-1"]:focus-visible {
   color: #FFFFFF;
   text-decoration: none;
 }
+
+/* 2026-12-07 使用者指定：頂列只留「逛市集」「產業路線」，移除「更多」與「完整風險說明」；元件保留在 DOM 供程式內部呼叫 */
+#marketMore,
+#mobileMore,
+#riskBar { display: none !important; }
+.market-bottom-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 </style>
 <script src="./island3d.js"></script>
 </head>
