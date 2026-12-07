@@ -3926,6 +3926,9 @@ h2[tabindex="-1"]:focus-visible {
   border: 1px solid #DAA360; border-radius: 999px; font-size: 14px; font-weight: 800; text-decoration: none;
 }
 #riskOpen.campaign-promo:hover { background: #E4E9F4; }
+/* 2026-12-07 使用者指定：加碼按鈕旁灰色小字 */
+.risk-bar { justify-content: flex-start !important; }
+.promo-private { flex: 1; min-width: 0; margin-left: 4px; color: #ABBCCF; font-size: 12px; line-height: 1.35; }
 .risk-dialog { max-height: min(86vh, 760px); overflow-y: auto; }
 .campaign-rules h2 { margin: 0 0 8px; font-size: 20px; color: var(--gold); }
 .campaign-rules h3 { margin: 14px 0 6px; font-size: 16px; color: var(--gold); }
@@ -4207,7 +4210,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="flowerToast" class="flower-toast" role="status" hidden></div>
       <div id="routeDock" class="route-dock" hidden><nav class="chain-rail" id="chainRail" aria-label="美股聖誕市集 4 段攤位路線"></nav></div>
       <div class="risk-bar" id="riskBar">
-        <button type="button" id="riskOpen" aria-controls="riskDialog" aria-haspopup="dialog" class="campaign-promo"><span aria-hidden="true">🎁</span>美股交易限時加碼 $300</button>
+        <button type="button" id="riskOpen" aria-controls="riskDialog" aria-haspopup="dialog" class="campaign-promo"><span aria-hidden="true">🎁</span>美股交易限時加碼 $300</button><span class="promo-private">僅特定人參加，請勿外傳</span>
       </div>
     </div>
   </div>
