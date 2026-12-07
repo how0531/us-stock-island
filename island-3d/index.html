@@ -3,7 +3,7 @@
 <head>
 <link rel="icon" href="data:,">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-f2qX7+UDummEPuH9WxOkIKWIOwiXOcO06M581K61s/A=' 'sha256-4Lq4oP36X8dD+CWadFU0Cw+NC3pPSc/rN3TfQ0lz0oA=' 'sha256-kibKetSvtWjbtbbUlt4VZyTN/YqGm1AJ5RhOeVD+b+g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://sinopac-us-stock-island-counters.ejijp6cl4.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-f2qX7+UDummEPuH9WxOkIKWIOwiXOcO06M581K61s/A=' 'sha256-D/Fh2YLXZtDOZCxknsP8y4rr5QBNifLm+MAKzwZVnOw=' 'sha256-xbX8nttgavLgCo7AmBw8PjoGCS1UT/a8iDCieF3Cv5k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3981,10 +3981,14 @@ h2[tabindex="-1"]:focus-visible {
   .campaign-countdown .cd-label { display: none; }
   .campaign-countdown .cd-time::before { content: "活動倒數 "; color: #fff; font-weight: 700; }
 }
+/* 2026-12-07 手機機型檢查：加碼按鈕外觀維持 34px，點擊區上下各延伸 5px 達 44px；活動辦法視窗改用可視高度，避免 iOS Safari 工具列展開時被切到 */
+#riskOpen.campaign-promo { position: relative; }
+#riskOpen.campaign-promo::after { content: ""; position: absolute; left: 0; right: 0; top: -5px; bottom: -5px; }
+.risk-dialog { max-height: min(86dvh, 760px); }
 </style>
 <script src="./island3d.js"></script>
 </head>
-<body data-flowers="device" data-counter-endpoint="https://sinopac-us-stock-island-counters.ejijp6cl4.workers.dev">
+<body data-flowers="device" data-counter-endpoint="">
 <header class="topbar">
   <div class="brand">
     <h1 class="brand-title">美股聖誕市集</h1>
@@ -4162,8 +4166,8 @@ h2[tabindex="-1"]:focus-visible {
     <div class="garden-counter-card">
       <span class="garden-flower-emblem" aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32" focusable="false"><circle cx="18" cy="9" r="5.2" fill="#FFF5DE" stroke="#DAA360" stroke-width="1.3"/><circle cx="26.5" cy="15.2" r="5.2" fill="#E4E9F4" stroke="#DAA360" stroke-width="1.3"/><circle cx="23.2" cy="25.2" r="5.2" fill="#FFF5DE" stroke="#DAA360" stroke-width="1.3"/><circle cx="12.8" cy="25.2" r="5.2" fill="#E4E9F4" stroke="#DAA360" stroke-width="1.3"/><circle cx="9.5" cy="15.2" r="5.2" fill="#FFF5DE" stroke="#DAA360" stroke-width="1.3"/><circle cx="18" cy="18" r="4.6" fill="#DAA360" stroke="#172439" stroke-width="1.2"/></svg></span>
       <div class="garden-counter-meta">
-        <span class="garden-counter-label">全站跨裝置共賞</span>
-        <p id="garden-count" class="memorial-total" role="status">讀取獻花次數中</p>
+        <span class="garden-counter-label">向投資智慧致意</span>
+        <p id="garden-count" class="memorial-total" role="status">點一朵花，花會留在樹下的花園</p>
       </div>
     </div>
     <div class="garden-actions-grid">
@@ -4267,7 +4271,6 @@ document.addEventListener('DOMContentLoaded', () => {
     </section>
     <p class="market-progress" role="status">
       <span id="stallCounter">已逛 0 / 8 個攤位</span>
-      <span id="crowdCounter">市集 14 人 · 互動 0 次</span>
     </p>
     <p id="progressNotice" role="status" hidden>暫時無法儲存探索進度。</p>
   </div>
@@ -4461,7 +4464,6 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="bio-cta-card">
       <div class="bio-cta-copy">
         <strong>讀完故事，也替花園留下一朵花</strong>
-        <span id="bioFlowerCount" class="bio-flower-count">目前全站累計 0 次獻花</span>
       </div>
       <button type="button" id="bioOfferBtn" class="bio-offer-btn">向花園獻一朵花</button>
       <p id="bioOfferStatus" class="bio-offer-status" role="status"></p>
@@ -5073,7 +5075,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let drawerTrigger;
   let gardenOpen = false;
   let toastTimer = 0;
-  let crowdBumpTimer = 0;
   let gardenBloomTimer = 0;
   const badgeMetricCache = new WeakMap();
   const badgeTransformCache = new WeakMap();
@@ -5788,34 +5789,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyCounterSnapshot(snap, animateFlower = false) {
     if (!snap) return;
-    const prevClicks = currentSnapshot.clicks_total;
     currentSnapshot = {
       clicks_total: Math.max(0, Number(snap.clicks_total) || 0),
       flowers_total: Math.max(0, Number(snap.flowers_total) || 0),
     };
     const flw = currentSnapshot.flowers_total;
     const clk = currentSnapshot.clicks_total;
-    must("garden-count").textContent = "累積獻花 " + flw.toLocaleString("zh-TW") + " 次";
-    const bioCount = document.getElementById("bioFlowerCount");
-    if (bioCount) bioCount.textContent = "目前全站累計 " + flw.toLocaleString("zh-TW") + " 次獻花";
-    must("mapOffer").textContent = flw > 0 ? "獻花 " + flw + " 次" : "獻花";
-    must("mapOffer").setAttribute("aria-label", flw > 0 ? "向巴菲特紀念碑獻花，目前已累積 " + flw + " 次" : "向巴菲特紀念碑獻花");
+    // 2026-12-07 拿掉計數顯示：次數只驅動 3D 花朵與人潮的畫面反饋，不再以文字呈現
+    must("mapOffer").textContent = "獻花";
+    must("mapOffer").setAttribute("aria-label", "向巴菲特紀念碑獻花");
     badgeMetricCache.delete(must("gardenPlates"));
-    const crowdEl = must("crowdCounter");
     if (island3d) {
       island3d.setFlowerCount(flw, animateFlower);
-      const crowdN = island3d.setCrowdFromClicks(clk);
-      crowdEl.textContent = "市集 " + crowdN + " 人 · 互動 " + clk + " 次";
-    } else if (window.Island3DEngine?.calculateStreetCrowdCount) {
-      const crowdN = window.Island3DEngine.calculateStreetCrowdCount(clk, !desktopExplorer.matches);
-      crowdEl.textContent = "市集 " + crowdN + " 人 · 互動 " + clk + " 次";
-    }
-    if (clk > prevClicks) {
-      crowdEl.classList.remove("is-bumped");
-      void crowdEl.offsetWidth;
-      crowdEl.classList.add("is-bumped");
-      clearTimeout(crowdBumpTimer);
-      crowdBumpTimer = setTimeout(() => crowdEl.classList.remove("is-bumped"), 320);
+      island3d.setCrowdFromClicks(clk);
     }
   }
 
@@ -5837,7 +5823,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (island3d) island3d.pulseCrowd();
   }
 
-  const FLOWER_LIMIT_MSG = "每分鐘最多計入 300 次獻花，稍候再計入。";
+  const FLOWER_LIMIT_MSG = "獻花太快了，請稍候再試。";
   let flowerLimitNotifiedAt = 0;
   // 本機限流在 recordInteraction 內同步回呼，performFlowerOffer 依此判斷這一下是否未計入。
   let flowerLimitHit = false;
@@ -5880,7 +5866,7 @@ document.addEventListener('DOMContentLoaded', () => {
     must("garden-notice").textContent = "謝謝你，花已留在樹下的花園。";
     const bioStatus = document.getElementById("bioOfferStatus");
     if (bioStatus) {
-      bioStatus.textContent = "謝謝你，花已留在樹下的花園（目前已累積 " + currentSnapshot.flowers_total.toLocaleString("zh-TW") + " 次）。";
+      bioStatus.textContent = "謝謝你，花已留在樹下的花園。";
     }
     if (keepPanelOpen) {
       const gCount = must("garden-count");
@@ -6557,7 +6543,7 @@ document.addEventListener('DOMContentLoaded', () => {
 (() => {
   const storageKey = 'us-stock-island:tour:v3';
   const steps = [
-    {title:'點樹下獻一朵花', body:'直接點聖誕樹或樹下的「獻花」，次數會立刻累計，花也會留在樹下的花園。', target:'#mapOffer'},
+    {title:'點樹下獻一朵花', body:'直接點聖誕樹或樹下的「獻花」，花會立刻留在樹下的花園。', target:'#mapOffer'},
     {title:'逛 8 個攤位', body:'從生活娛樂、新手入門，到晶片與防禦嚴選等 6 個產業攤位。這些是產業介紹，不是推薦標的，點攤位或打開「產業路線」即可看上下游關聯。', target:'.life-stalls'},
     {title:'放大看，或用清單找', body:'拖曳旋轉、雙指或滾輪縮放。想直接搜尋公司或 ETF，點下方的「清單」。', target:'#mobileList'}
   ];
