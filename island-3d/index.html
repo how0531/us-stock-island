@@ -3,7 +3,7 @@
 <head>
 <link rel="icon" href="data:,">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-f2qX7+UDummEPuH9WxOkIKWIOwiXOcO06M581K61s/A=' 'sha256-xSY5NmWPFCZvCKxVaCVsNcsVOn8DQkMcvzVwvOKmhvo=' 'sha256-kibKetSvtWjbtbbUlt4VZyTN/YqGm1AJ5RhOeVD+b+g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://sinopac-us-stock-island-counters.ejijp6cl4.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-f2qX7+UDummEPuH9WxOkIKWIOwiXOcO06M581K61s/A=' 'sha256-d7fCP4MrOCF0ak6ae32/NO+QeFiG8KGKdS7z/1bVMvs=' 'sha256-kibKetSvtWjbtbbUlt4VZyTN/YqGm1AJ5RhOeVD+b+g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://sinopac-us-stock-island-counters.ejijp6cl4.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3916,9 +3916,58 @@ h2[tabindex="-1"]:focus-visible {
 
 /* 2026-12-07 使用者指定：頂列只留「逛市集」「產業路線」，移除「更多」與「完整風險說明」；元件保留在 DOM 供程式內部呼叫 */
 #marketMore,
-#mobileMore,
-#riskBar { display: none !important; }
+#mobileMore { display: none !important; }
 .market-bottom-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+
+/* 2026-12-07 活動辦法彈窗與左上角活動倒數 */
+#riskOpen { font-weight: 700; }
+.risk-dialog { max-height: min(86vh, 760px); overflow-y: auto; }
+.campaign-rules h2 { margin: 0 0 8px; font-size: 20px; color: var(--gold); }
+.campaign-rules h3 { margin: 14px 0 6px; font-size: 16px; color: var(--gold); }
+.campaign-rules table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.campaign-rules th, .campaign-rules td { padding: 7px 8px; border: 1px solid rgba(171,188,207,.35); vertical-align: top; text-align: left; }
+.campaign-rules th { width: 6.5em; white-space: nowrap; color: var(--ice); background: rgba(63,83,114,.55); font-weight: 700; }
+.campaign-rules td strong { color: var(--gold); }
+.campaign-rules ol { margin: 0 0 12px; padding-left: 1.4em; font-size: 14px; line-height: 1.6; }
+.campaign-countdown {
+  display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 36px; padding: 4px 12px;
+  color: #fff; background: #C43826; border: 1px solid #DAA360; border-radius: 999px;
+  font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 0 0 3px rgba(218,163,96,.22);
+}
+.campaign-countdown .cd-label { font-weight: 700; }
+.campaign-countdown .cd-time { font-variant-numeric: tabular-nums; font-weight: 800; color: #DAA360; letter-spacing: .02em; }
+.campaign-countdown:hover { border-color: #fff; }
+.campaign-countdown:focus-visible { outline: 2px solid #DAA360; outline-offset: 2px; }
+.campaign-countdown.ended { background: #3F5372; }
+.campaign-group { display: flex; align-items: center; gap: 8px; flex: none; }
+.campaign-promo {
+  display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 36px; padding: 4px 14px;
+  color: #172439; background: #DAA360; border: 1px solid #DAA360; border-radius: 999px;
+  font: inherit; font-size: 14px; font-weight: 800; line-height: 1.2; white-space: nowrap; cursor: pointer;
+}
+.campaign-promo:hover { background: #E4E9F4; }
+.campaign-promo:focus-visible { outline: 2px solid #E4E9F4; outline-offset: 2px; }
+.promo-note {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 8px; width: 100%;
+  margin: 8px 0 4px; padding: 4px 6px; color: #C43826; background: transparent; border: 0;
+  font: inherit; font-size: 12px; line-height: 1.4; cursor: pointer; text-align: center;
+}
+.promo-note-title { font-weight: 800; }
+.promo-note .promo-time { color: #3F5372; font-weight: 700; font-variant-numeric: tabular-nums; }
+.promo-note:hover .promo-note-title { text-decoration: underline; text-underline-offset: 2px; }
+.promo-note:focus-visible { outline: 2px solid #DAA360; outline-offset: 1px; border-radius: 4px; }
+@media (min-width: 960px) and (max-width: 1359px) {
+  .brand .market-intro { display: none; }
+}
+@media (max-width: 959px) {
+  .campaign-group { flex-direction: column; align-items: stretch; gap: 3px; flex: 1; min-width: 0; }
+  .campaign-promo, .campaign-countdown {
+    justify-content: center; min-height: 23px; padding: 1px 8px; gap: 3px; font-size: 11.5px; box-shadow: none;
+  }
+  .campaign-countdown .cd-label { display: none; }
+  .campaign-countdown .cd-time::before { content: "活動倒數 "; color: #fff; font-weight: 700; }
+}
 </style>
 <script src="./island3d.js"></script>
 </head>
@@ -3926,6 +3975,7 @@ h2[tabindex="-1"]:focus-visible {
 <header class="topbar">
   <div class="brand">
     <h1 class="brand-title">美股聖誕市集</h1>
+    <div class="campaign-group"><button type="button" id="campaignPromo" class="campaign-promo" aria-controls="riskDialog" aria-haspopup="dialog"><span aria-hidden="true">🎁</span>美股交易限時加碼 $300</button><button type="button" id="campaignCountdown" class="campaign-countdown" aria-controls="riskDialog" aria-haspopup="dialog"><span class="cd-label">美股加碼活動倒數</span><span class="cd-time" id="campaignCountdownTime">計算中</span></button></div>
     <p class="market-intro">在中央花園獻花，逛攤位、看產業，認識市集裡的公司。</p>
   </div>
   <div class="market-controls">
@@ -4115,12 +4165,12 @@ h2[tabindex="-1"]:focus-visible {
     <section class="garden-holdings" aria-labelledby="garden-holdings-title">
       <h3 id="garden-holdings-title">豐雲學堂整理的巴菲特代表持股</h3>
       <ul class="garden-holding-list">
-      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-KO" data-company="KO"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">KO</span><strong class="gh-name">可口可樂</strong></span><span class="gh-intro">可口可樂公司經營可口可樂、雪碧、芬達等飲料品牌，負責製作濃縮液與糖漿，再由各地裝瓶夥伴調製、裝瓶並送到通路。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-KO" hidden><a class="ns-btn primary order-btn order-mini" data-order="KO" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=KO&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
-      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-AXP" data-company="AXP"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">AXP</span><strong class="gh-name">美國運通</strong></span><span class="gh-intro">美國運通發行信用卡與簽帳卡，也自己經營支付網路，同時和持卡人與特約商店往來，收入包含商店手續費與卡片年費。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-AXP" hidden><a class="ns-btn primary order-btn order-mini" data-order="AXP" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=AXP&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
-      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-MCO" data-company="MCO"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">MCO</span><strong class="gh-name">穆迪</strong></span><span class="gh-intro">穆迪是信用評等與數據分析公司，穆迪評級替企業、金融機構與政府發行的債務評定信用等級，也提供數據、研究與決策工具。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-MCO" hidden><a class="ns-btn primary order-btn order-mini" data-order="MCO" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=MCO&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
-      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-BAC" data-company="BAC"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">BAC</span><strong class="gh-name">美國銀行</strong></span><span class="gh-intro">美國銀行在全美設有 3,600 多家分行，提供存款、房貸與信用卡等個人金融服務，也透過美林提供投資理財，並經營投資銀行業務。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-BAC" hidden><a class="ns-btn primary order-btn order-mini" data-order="BAC" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=BAC&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
-      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-AAPL" data-company="AAPL"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">AAPL</span><strong class="gh-name">蘋果</strong></span><span class="gh-intro">蘋果設計、製造並銷售 iPhone、Mac、iPad 與穿戴裝置，也提供 App Store 與雲端儲存等服務，讓內容在多台裝置間同步。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-AAPL" hidden><a class="ns-btn primary order-btn order-mini" data-order="AAPL" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=AAPL&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
-      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-GOOGL" data-company="GOOGL"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">GOOGL</span><strong class="gh-name">Alphabet</strong></span><span class="gh-intro">Google 母公司，經營搜尋廣告與雲端</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-GOOGL" hidden><a class="ns-btn primary order-btn order-mini" data-order="GOOGL" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=GOOGL&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
+      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-KO" data-company="KO"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">KO</span><strong class="gh-name">可口可樂</strong></span><span class="gh-intro">可口可樂公司經營可口可樂、雪碧、芬達等飲料品牌，負責製作濃縮液與糖漿，再由各地裝瓶夥伴調製、裝瓶並送到通路。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-KO" hidden><button type="button" class="promo-note" aria-controls="riskDialog" aria-haspopup="dialog"><span class="promo-note-title">美股交易限時加碼 $300</span><span class="promo-time">活動倒數</span></button><a class="ns-btn primary order-btn order-mini" data-order="KO" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=KO&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
+      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-AXP" data-company="AXP"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">AXP</span><strong class="gh-name">美國運通</strong></span><span class="gh-intro">美國運通發行信用卡與簽帳卡，也自己經營支付網路，同時和持卡人與特約商店往來，收入包含商店手續費與卡片年費。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-AXP" hidden><button type="button" class="promo-note" aria-controls="riskDialog" aria-haspopup="dialog"><span class="promo-note-title">美股交易限時加碼 $300</span><span class="promo-time">活動倒數</span></button><a class="ns-btn primary order-btn order-mini" data-order="AXP" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=AXP&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
+      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-MCO" data-company="MCO"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">MCO</span><strong class="gh-name">穆迪</strong></span><span class="gh-intro">穆迪是信用評等與數據分析公司，穆迪評級替企業、金融機構與政府發行的債務評定信用等級，也提供數據、研究與決策工具。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-MCO" hidden><button type="button" class="promo-note" aria-controls="riskDialog" aria-haspopup="dialog"><span class="promo-note-title">美股交易限時加碼 $300</span><span class="promo-time">活動倒數</span></button><a class="ns-btn primary order-btn order-mini" data-order="MCO" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=MCO&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
+      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-BAC" data-company="BAC"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">BAC</span><strong class="gh-name">美國銀行</strong></span><span class="gh-intro">美國銀行在全美設有 3,600 多家分行，提供存款、房貸與信用卡等個人金融服務，也透過美林提供投資理財，並經營投資銀行業務。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-BAC" hidden><button type="button" class="promo-note" aria-controls="riskDialog" aria-haspopup="dialog"><span class="promo-note-title">美股交易限時加碼 $300</span><span class="promo-time">活動倒數</span></button><a class="ns-btn primary order-btn order-mini" data-order="BAC" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=BAC&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
+      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-AAPL" data-company="AAPL"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">AAPL</span><strong class="gh-name">蘋果</strong></span><span class="gh-intro">蘋果設計、製造並銷售 iPhone、Mac、iPad 與穿戴裝置，也提供 App Store 與雲端儲存等服務，讓內容在多台裝置間同步。</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-AAPL" hidden><button type="button" class="promo-note" aria-controls="riskDialog" aria-haspopup="dialog"><span class="promo-note-title">美股交易限時加碼 $300</span><span class="promo-time">活動倒數</span></button><a class="ns-btn primary order-btn order-mini" data-order="AAPL" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=AAPL&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
+      <li class="garden-holding-card acc-item"><button type="button" class="gh-toggle acc-toggle" data-acc-toggle="" aria-expanded="false" aria-controls="gh-panel-GOOGL" data-company="GOOGL"><span class="gh-main"><span class="gh-top"><span class="gh-ticker">GOOGL</span><strong class="gh-name">Alphabet</strong></span><span class="gh-intro">Google 母公司，經營搜尋廣告與雲端</span></span><span class="cc-arrow" aria-hidden="true">›</span></button><div class="acc-panel gh-actions" id="gh-panel-GOOGL" hidden><button type="button" class="promo-note" aria-controls="riskDialog" aria-haspopup="dialog"><span class="promo-note-title">美股交易限時加碼 $300</span><span class="promo-time">活動倒數</span></button><a class="ns-btn primary order-btn order-mini" data-order="GOOGL" href="https://fintech.sinotrade.com.tw/dwt/subBkge/stock?code=GOOGL&amp;mkt=US&amp;utm_source=us-stock-island&amp;utm_medium=web&amp;utm_campaign=industry-island" target="_blank" rel="noopener noreferrer">前往大戶投</a></div></li>
       </ul>
       <p class="rc-article"><span class="rc-article-label">豐雲學堂文章</span><a class="garden-article-link" href="https://www.sinotrade.com.tw/richclub/hotstock/%E8%82%A1%E7%A5%9E%E5%B7%B4%E8%8F%B2%E7%89%B9%E8%BE%AD%E4%B8%96%E4%BA%AB%E8%80%86%E5%A3%BD-96-%E6%AD%B2-%E5%9B%9E%E9%A1%A7%E5%82%B3%E5%A5%87%E4%B8%80%E7%94%9F-%E4%BA%94%E5%A4%A7%E6%8A%95%E8%B3%87%E5%BD%B1%E9%9F%BF%E8%88%87-%E8%87%B4%E8%82%A1%E6%9D%B1%E4%BF%A1-%E7%B6%93%E5%85%B8%E5%90%8D%E8%A8%80-%E7%BE%8E%E8%82%A1%E8%A7%80%E5%AF%9F-6b0f5c88870b0f00badcacff?strProd=0068&amp;strWeb=0090" target="_blank" rel="noopener noreferrer">股神巴菲特辭世享耆壽 96 歲！回顧傳奇一生、五大投資影響、《致股東信》經典名言與巴菲特愛股名單｜美股觀察</a></p>
     </section>
@@ -4147,7 +4197,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="flowerToast" class="flower-toast" role="status" hidden></div>
       <div id="routeDock" class="route-dock" hidden><nav class="chain-rail" id="chainRail" aria-label="美股聖誕市集 4 段攤位路線"></nav></div>
       <div class="risk-bar" id="riskBar">
-        <button type="button" id="riskOpen" aria-controls="riskDialog" aria-haspopup="dialog">完整風險說明</button>
+        <button type="button" id="riskOpen" aria-controls="riskDialog" aria-haspopup="dialog">活動辦法</button>
       </div>
     </div>
   </div>
@@ -4228,7 +4278,30 @@ document.addEventListener('DOMContentLoaded', () => {
   <button type="button" id="mobileIndustry" aria-controls="routeDock" aria-pressed="false">產業路線</button>
   <button type="button" id="mobileMore" aria-controls="marketMore" aria-expanded="false">更多</button>
 </nav>
-<dialog class="risk-dialog" id="riskDialog" aria-labelledby="riskOpen">
+<dialog class="risk-dialog" id="riskDialog" aria-labelledby="campaignRulesTitle">
+<section class="campaign-rules" aria-labelledby="campaignRulesTitle">
+  <h2 id="campaignRulesTitle">活動辦法</h2>
+  <table>
+    <tr><th scope="row">活動期間</th><td>即日起至 <strong>2026 年 12 月 25 日 02:00 止</strong>。</td></tr>
+    <tr><th scope="row">活動對象</th><td>限收到本活動專屬 EDM 或簡訊邀請的永豐金證券客戶參加。</td></tr>
+    <tr><th scope="row">參加方式</th><td>活動期間內，透過本活動專屬 EDM 或簡訊連結前往【美股聖誕市集】，並於 <strong>2026 年 12 月 25 日 02:00 前</strong>透過大戶投 APP 完成至少一筆美股成交交易。</td></tr>
+    <tr><th scope="row">交易計算</th><td>僅計算透過大戶投 APP 完成的美股成交交易。實際交易資格、成交紀錄及時間，以永豐金證券系統紀錄為準；僅委託未成交或已取消的交易不列入計算。</td></tr>
+  </table>
+  <h3>獎項及發放</h3>
+  <table>
+    <tr><th scope="row">活動獎項</th><td>NT$300 宜睿即享券。</td></tr>
+    <tr><th scope="row">獎項名額</th><td>抽出 <strong>300 名</strong>，每人限領一份。</td></tr>
+    <tr><th scope="row">發放時間</th><td>符合活動資格者，獎項將於 <strong>2027 年 1 月 15 日（含）前</strong>發放。</td></tr>
+    <tr><th scope="row">發送方式</th><td>以信件發送中獎通知，客戶可至永豐金證券【票券平台】查詢及領取。</td></tr>
+  </table>
+  <h3>注意事項</h3>
+  <ol>
+    <li>參加者應提供真實、完整的資料。每位符合資格的客戶限領一份獎項，獎項不得兌換現金或轉讓。</li>
+    <li>受邀資格、活動頁登入時間、美股成交紀錄及領獎資格，均以永豐金證券系統紀錄為準。</li>
+    <li>如參加者有不正當參與或提供不實資料等情形，永豐金證券得取消其參加及領獎資格。</li>
+    <li>永豐金證券保有取消、終止、修改或提前終止本活動的權利；活動異動以官方公告為準。</li>
+  </ol>
+</section>
   <form method="dialog">
     <button type="submit" id="riskClose">關閉</button>
   </form>
@@ -5110,9 +5183,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // 活動截止：2026-12-25 02:00（台灣時間）
+  const CAMPAIGN_END = Date.parse("2026-12-25T02:00:00+08:00");
+  function campaignCountdownText() {
+    const left = CAMPAIGN_END - Date.now();
+    if (left <= 0) return "活動已結束";
+    const sec = Math.floor(left / 1000);
+    const pad2 = (n) => String(n).padStart(2, "0");
+    return `活動倒數 ${Math.floor(sec / 86400)} 天 ${pad2(Math.floor(sec % 86400 / 3600))}:${pad2(Math.floor(sec % 3600 / 60))}:${pad2(sec % 60)}`;
+  }
+
   function buildOrderButton(id, parent) {
     const position = cardSpec.positions[id];
     if (!position) throw new Error("缺少大戶投連結：" + id);
+    // 2026-12-07 使用者指定：豐雲學堂文章與「前往大戶投」之間加活動小字與動態倒數，點擊開啟活動辦法
+    const note = el("button", {type: "button", className: "promo-note", "aria-controls": "riskDialog", "aria-haspopup": "dialog"}, null, parent);
+    el("span", {className: "promo-note-title"}, "美股交易限時加碼 $300", note);
+    el("span", {className: "promo-time"}, campaignCountdownText(), note);
     return el("a", {
       className: "ns-btn primary order-btn",
       href: position.order,
@@ -6275,17 +6362,38 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    // 2026-12-07：原「完整風險說明」彈窗改放活動辦法；加碼按鈕、倒數時鐘、標的卡小字與下方按鈕都可開啟。
     const riskDialog = must("riskDialog");
-    const disclaimer = must("disclaimer");
-    const footer = disclaimer.parentElement;
-    must("riskOpen").addEventListener("click", () => {
-      riskDialog.prepend(disclaimer);
+    let rulesOpener = must("riskOpen");
+    const openRules = (event) => {
+      rulesOpener = event.currentTarget;
       riskDialog.showModal();
+      riskDialog.scrollTop = 0;
+    };
+    must("riskOpen").addEventListener("click", openRules);
+    must("campaignCountdown").addEventListener("click", openRules);
+    must("campaignPromo").addEventListener("click", openRules);
+    document.addEventListener("click", (event) => {
+      const note = event.target.closest(".promo-note");
+      if (note) openRules({currentTarget: note});
     });
     riskDialog.addEventListener("close", () => {
-      footer.append(disclaimer);
-      must("riskOpen").focus({preventScroll: true});
+      rulesOpener.focus({preventScroll: true});
     });
+
+    const countdownTime = must("campaignCountdownTime");
+    let countdownTimer = 0;
+    const renderCountdown = () => {
+      const text = campaignCountdownText();
+      countdownTime.textContent = text.replace("活動倒數 ", "");
+      for (const node of document.querySelectorAll(".promo-note .promo-time")) node.textContent = text;
+      if (CAMPAIGN_END <= Date.now()) {
+        must("campaignCountdown").classList.add("ended");
+        window.clearInterval(countdownTimer);
+      }
+    };
+    renderCountdown();
+    countdownTimer = window.setInterval(renderCountdown, 1000);
 
     document.addEventListener("keydown", event => {
       if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
