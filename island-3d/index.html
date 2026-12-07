@@ -3,7 +3,7 @@
 <head>
 <link rel="icon" href="data:,">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-f2qX7+UDummEPuH9WxOkIKWIOwiXOcO06M581K61s/A=' 'sha256-d7fCP4MrOCF0ak6ae32/NO+QeFiG8KGKdS7z/1bVMvs=' 'sha256-kibKetSvtWjbtbbUlt4VZyTN/YqGm1AJ5RhOeVD+b+g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://sinopac-us-stock-island-counters.ejijp6cl4.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-f2qX7+UDummEPuH9WxOkIKWIOwiXOcO06M581K61s/A=' 'sha256-sUCGQb1/8dI6g3eguSbFUahXclFJyKsFUHcTucy5vQ0=' 'sha256-kibKetSvtWjbtbbUlt4VZyTN/YqGm1AJ5RhOeVD+b+g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://sinopac-us-stock-island-counters.ejijp6cl4.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3920,7 +3920,12 @@ h2[tabindex="-1"]:focus-visible {
 .market-bottom-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 
 /* 2026-12-07 活動辦法彈窗與左上角活動倒數 */
-#riskOpen { font-weight: 700; }
+/* 2026-12-07 使用者指定：底部原「活動辦法」位置改為加碼按鈕 */
+#riskOpen.campaign-promo {
+  min-height: 34px; margin: 4px 0; padding: 4px 14px; color: #172439; background: #DAA360;
+  border: 1px solid #DAA360; border-radius: 999px; font-size: 14px; font-weight: 800; text-decoration: none;
+}
+#riskOpen.campaign-promo:hover { background: #E4E9F4; }
 .risk-dialog { max-height: min(86vh, 760px); overflow-y: auto; }
 .campaign-rules h2 { margin: 0 0 8px; font-size: 20px; color: var(--gold); }
 .campaign-rules h3 { margin: 14px 0 6px; font-size: 16px; color: var(--gold); }
@@ -3948,11 +3953,15 @@ h2[tabindex="-1"]:focus-visible {
 }
 .campaign-promo:hover { background: #E4E9F4; }
 .campaign-promo:focus-visible { outline: 2px solid #E4E9F4; outline-offset: 2px; }
+/* 2026-12-07 使用者指定：小字分兩行，上下間距收緊 */
 .promo-note {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 8px; width: 100%;
-  margin: 8px 0 4px; padding: 4px 6px; color: #C43826; background: transparent; border: 0;
-  font: inherit; font-size: 12px; line-height: 1.4; cursor: pointer; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; width: 100%;
+  margin: 0; padding: 2px 6px; color: #C43826; background: transparent; border: 0;
+  font: inherit; font-size: 12px; line-height: 1.3; cursor: pointer; text-align: center;
 }
+.promo-note { min-height: 0 !important; }
+.rc-article:has(+ .promo-note) { margin-bottom: 0 !important; }
+.promo-note + .order-btn { margin-top: 0 !important; }
 .promo-note-title { font-weight: 800; }
 .promo-note .promo-time { color: #3F5372; font-weight: 700; font-variant-numeric: tabular-nums; }
 .promo-note:hover .promo-note-title { text-decoration: underline; text-underline-offset: 2px; }
@@ -3975,7 +3984,7 @@ h2[tabindex="-1"]:focus-visible {
 <header class="topbar">
   <div class="brand">
     <h1 class="brand-title">美股聖誕市集</h1>
-    <div class="campaign-group"><button type="button" id="campaignPromo" class="campaign-promo" aria-controls="riskDialog" aria-haspopup="dialog"><span aria-hidden="true">🎁</span>美股交易限時加碼 $300</button><button type="button" id="campaignCountdown" class="campaign-countdown" aria-controls="riskDialog" aria-haspopup="dialog"><span class="cd-label">美股加碼活動倒數</span><span class="cd-time" id="campaignCountdownTime">計算中</span></button></div>
+    <div class="campaign-group"><button type="button" id="campaignCountdown" class="campaign-countdown" aria-controls="riskDialog" aria-haspopup="dialog"><span class="cd-label">美股加碼活動倒數</span><span class="cd-time" id="campaignCountdownTime">計算中</span></button></div>
     <p class="market-intro">在中央花園獻花，逛攤位、看產業，認識市集裡的公司。</p>
   </div>
   <div class="market-controls">
@@ -4197,7 +4206,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="flowerToast" class="flower-toast" role="status" hidden></div>
       <div id="routeDock" class="route-dock" hidden><nav class="chain-rail" id="chainRail" aria-label="美股聖誕市集 4 段攤位路線"></nav></div>
       <div class="risk-bar" id="riskBar">
-        <button type="button" id="riskOpen" aria-controls="riskDialog" aria-haspopup="dialog">活動辦法</button>
+        <button type="button" id="riskOpen" aria-controls="riskDialog" aria-haspopup="dialog" class="campaign-promo"><span aria-hidden="true">🎁</span>美股交易限時加碼 $300</button>
       </div>
     </div>
   </div>
@@ -5941,7 +5950,8 @@ document.addEventListener('DOMContentLoaded', () => {
         visitedStalls.add(stall.name);
         saveProgress();
       }
-      stallDetail.dataset.defaultSheet = "half";
+      // 2026-12-07 使用者指定：手機看標的卡預設滿版
+      stallDetail.dataset.defaultSheet = "full";
       if (previous?.hash !== stall.hash) {
         delete stallDetail.dataset.sheet;
         renderStallDetail(stall);
@@ -5953,8 +5963,7 @@ document.addEventListener('DOMContentLoaded', () => {
         state.visited[zone.id] = true;
         saveProgress();
       }
-      const isTall = zone.id === "camp" || Boolean(base.tool);
-      stallDetail.dataset.defaultSheet = base.tool ? "full" : (isTall ? "tall" : "half");
+      stallDetail.dataset.defaultSheet = "full";
       if (previous?.hash !== zone.hash || previous?.tool !== base.tool) {
         delete stallDetail.dataset.sheet;
         renderZoneDetail(zone, base.tool);
@@ -6372,7 +6381,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     must("riskOpen").addEventListener("click", openRules);
     must("campaignCountdown").addEventListener("click", openRules);
-    must("campaignPromo").addEventListener("click", openRules);
     document.addEventListener("click", (event) => {
       const note = event.target.closest(".promo-note");
       if (note) openRules({currentTarget: note});
